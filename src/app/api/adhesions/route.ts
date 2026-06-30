@@ -1,8 +1,14 @@
 import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { createAdhesionSchema, validate } from "@/lib/validations"
+import { getSession } from "@/lib/auth"
 
 export async function GET(request: NextRequest) {
+  const session = await getSession()
+  if (!session) {
+    return NextResponse.json({ error: "Non authentifié" }, { status: 401 })
+  }
+
   const { searchParams } = new URL(request.url)
   const campaignId = searchParams.get("campaignId")
   const recruiterId = searchParams.get("recruiterId")
@@ -10,10 +16,21 @@ export async function GET(request: NextRequest) {
   const page = parseInt(searchParams.get("page") || "1")
   const limit = Math.min(parseInt(searchParams.get("limit") || "20"), 100)
 
+  // Build tenant-scoped where clause
   const where: Record<string, unknown> = {}
   if (campaignId) where.campaignId = campaignId
   if (recruiterId) where.recruiterId = recruiterId
   if (status) where.status = status
+
+  // Tenant isolation via campaign relation
+  if (session.role !== "ADMIN" && session.organizationId) {
+    where.campaign = { organizationId: session.organizationId }
+  }
+
+  // FIELD users only see their own adhesions
+  if (session.role === "FIELD") {
+    where.recruiterId = session.id
+  }
 
   const [adhesions, total] = await Promise.all([
     prisma.adhesion.findMany({
@@ -41,6 +58,11 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  const session = await getSession()
+  if (!session) {
+    return NextResponse.json({ error: "Non authentifié" }, { status: 401 })
+  }
+
   const body = await request.json()
 
   const validation = validate(createAdhesionSchema, body)
@@ -50,10 +72,16 @@ export async function POST(request: NextRequest) {
 
   const data = validation.data
 
-  // Verify campaign exists
-  const campaign = await prisma.campaign.findUnique({ where: { id: data.campaignId } })
+  // Verify campaign exists and belongs to tenant
+  const campaign = await prisma.campaign.findUnique({
+    where: { id: data.campaignId },
+    select: { id: true, organizationId: true },
+  })
   if (!campaign) {
     return NextResponse.json({ error: "Campagne introuvable" }, { status: 404 })
+  }
+  if (session.role !== "ADMIN" && campaign.organizationId !== session.organizationId) {
+    return NextResponse.json({ error: "Accès refusé à cette campagne" }, { status: 403 })
   }
 
   // Verify recruiter exists
