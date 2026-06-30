@@ -56,10 +56,10 @@ Facturation mensuelle au réel (PA validés du mois).
 | **Croisière** | Mai — Nov 2027 | 167 PA/mois, reporting hebdo, pilotage qualité |
 | **Clôture** | Décembre 2027 | Bilan, reporting final, transfert données |
 
-Le **différé de 2 mois** (fév-mars) permet :
-- Un recrutement terrain de qualité (pas de précipitation)
-- Une formation complète aux valeurs MdM
-- Une configuration optimale du suivi qualité
+Le **démarrage en avril** inclut une phase de préparation en amont (fév-mars) qui permet :
+- Un recrutement terrain dédié (équipe distincte de nos autres missions)
+- Une formation complète aux valeurs et messages MdM
+- Une configuration de la plateforme aux spécificités MdM
 
 ---
 
