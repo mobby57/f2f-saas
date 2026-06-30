@@ -1,0 +1,385 @@
+openapi: "3.1.0"
+info:
+  title: F2F Manager API
+  version: "0.3.0"
+  description: |
+    API REST pour la plateforme F2F Manager.
+    Gestion terrain, scoring qualité, facturation automatique.
+  contact:
+    name: F2F Manager
+    email: contact@f2f-manager.fr
+
+servers:
+  - url: http://localhost:3000
+    description: Development
+  - url: https://f2f-manager.fr
+    description: Production
+
+tags:
+  - name: Auth
+    description: Authentication & session management
+  - name: Organizations
+    description: Multi-tenant organization management
+  - name: Campaigns
+    description: Fundraising campaign management
+  - name: Adhesions
+    description: Donor adhesion tracking
+  - name: Quality
+    description: Quality Engine & attrition scoring
+  - name: Billing
+    description: Financial overview & invoicing
+  - name: Export
+    description: Data export (CSV)
+  - name: System
+    description: Health checks & monitoring
+
+paths:
+  /api/auth/login:
+    post:
+      tags: [Auth]
+      summary: Login with email/password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  minLength: 4
+      responses:
+        "200":
+          description: Login successful, JWT cookie set
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    $ref: "#/components/schemas/SessionUser"
+        "401":
+          description: Invalid credentials
+        "429":
+          description: Rate limited (10 attempts/min)
+
+  /api/auth/register:
+    post:
+      tags: [Auth]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password, name]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  minLength: 8
+                name:
+                  type: string
+                  minLength: 2
+                role:
+                  type: string
+                  enum: [ADMIN, MANAGER, FIELD, CLIENT]
+                organizationId:
+                  type: string
+      responses:
+        "201":
+          description: User created
+        "409":
+          description: Email already exists
+
+  /api/auth/me:
+    get:
+      tags: [Auth]
+      summary: Get current session user
+      responses:
+        "200":
+          description: Current user
+        "401":
+          description: Not authenticated
+
+  /api/organizations:
+    get:
+      tags: [Organizations]
+      summary: List organizations (scoped by role)
+      responses:
+        "200":
+          description: List of organizations
+    post:
+      tags: [Organizations]
+      summary: Create organization (ADMIN only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateOrganization"
+      responses:
+        "201":
+          description: Organization created
+        "403":
+          description: Not authorized
+
+  /api/campaigns:
+    get:
+      tags: [Campaigns]
+      summary: List campaigns (tenant-scoped)
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [DRAFT, ACTIVE, PAUSED, COMPLETED]
+      responses:
+        "200":
+          description: List of campaigns
+    post:
+      tags: [Campaigns]
+      summary: Create campaign
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCampaign"
+      responses:
+        "201":
+          description: Campaign created
+
+  /api/adhesions:
+    get:
+      tags: [Adhesions]
+      summary: List adhesions (paginated, tenant-scoped)
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+        - name: campaignId
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [PENDING, VALIDATED, REJECTED, CANCELLED]
+      responses:
+        "200":
+          description: Paginated adhesions with metadata
+    post:
+      tags: [Adhesions]
+      summary: Create adhesion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAdhesion"
+      responses:
+        "201":
+          description: Adhesion created
+
+  /api/quality:
+    get:
+      tags: [Quality]
+      summary: Quality Engine scores and attrition prediction
+      parameters:
+        - name: campaignId
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Quality metrics, risk distribution, recruiter performance
+
+  /api/billing:
+    get:
+      tags: [Billing]
+      summary: Financial summary (tenant-scoped)
+      responses:
+        "200":
+          description: Revenue, margin, quality-adjusted metrics
+
+  /api/invoices/{id}/pdf:
+    get:
+      tags: [Billing]
+      summary: Download invoice as PDF
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: PDF file
+          content:
+            application/pdf: {}
+        "404":
+          description: Invoice not found
+
+  /api/export/adhesions:
+    get:
+      tags: [Export]
+      summary: Export adhesions as CSV
+      responses:
+        "200":
+          description: CSV file download
+          content:
+            text/csv: {}
+        "429":
+          description: Rate limited (5/min)
+
+  /api/pricing:
+    get:
+      tags: [System]
+      summary: SaaS pricing simulation
+      parameters:
+        - name: plan
+          in: query
+          schema:
+            type: string
+            enum: [starter, pro, enterprise]
+        - name: adhesions
+          in: query
+          schema:
+            type: integer
+        - name: months
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Pricing plans, simulation, SaaS metrics
+
+  /api/simulation:
+    get:
+      tags: [System]
+      summary: Margin simulation with 3 scenarios
+      parameters:
+        - name: scenario
+          in: query
+          schema:
+            type: string
+            enum: [optimiste, conservateur, stresse]
+      responses:
+        "200":
+          description: Margin results and scenario comparison
+
+  /api/health:
+    get:
+      tags: [System]
+      summary: Health check
+      responses:
+        "200":
+          description: System healthy
+        "503":
+          description: System degraded
+
+components:
+  schemas:
+    SessionUser:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+          enum: [ADMIN, MANAGER, FIELD, CLIENT]
+        organizationId:
+          type: string
+          nullable: true
+
+    CreateOrganization:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          minLength: 2
+        siret:
+          type: string
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        address:
+          type: string
+
+    CreateCampaign:
+      type: object
+      required: [name, client, budget, startDate]
+      properties:
+        name:
+          type: string
+        client:
+          type: string
+        budget:
+          type: number
+          minimum: 0
+        startDate:
+          type: string
+          format: date
+        endDate:
+          type: string
+          format: date
+        organizationId:
+          type: string
+
+    CreateAdhesion:
+      type: object
+      required: [campaignId, recruiterId, donorFirstName, donorLastName, donorEmail, iban, monthlyAmount]
+      properties:
+        campaignId:
+          type: string
+        recruiterId:
+          type: string
+        donorFirstName:
+          type: string
+        donorLastName:
+          type: string
+        donorEmail:
+          type: string
+          format: email
+        donorPhone:
+          type: string
+        iban:
+          type: string
+          minLength: 15
+          maxLength: 34
+        monthlyAmount:
+          type: number
+          minimum: 5
+
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: f2f-token
+
+security:
+  - cookieAuth: []
