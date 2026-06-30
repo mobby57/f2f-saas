@@ -260,6 +260,24 @@ async function main() {
     })
   }
 
+  // ─── CHECKINS ────────────────────────────────────────────────────────────────
+  // Simulate check-ins for completed missions
+  for (const mission of missions.slice(0, 4)) {
+    const teamMembers = mission.teamId === teamIDF.id ? recruiters.slice(0, 3) : recruiters.slice(3)
+    for (const member of teamMembers) {
+      await prisma.checkin.create({
+        data: {
+          userId: member.id,
+          missionId: mission.id,
+          checkInAt: new Date(mission.date.getTime() + 8 * 60 * 60 * 1000), // 8h
+          checkOutAt: new Date(mission.date.getTime() + 16 * 60 * 60 * 1000), // 16h
+          latitude: 48.8566 + (Math.random() - 0.5) * 0.05,
+          longitude: 2.3522 + (Math.random() - 0.5) * 0.05,
+        },
+      })
+    }
+  }
+
   // ─── INVOICES ───────────────────────────────────────────────────────────────
   const invoice = await prisma.invoice.create({
     data: {
@@ -292,10 +310,16 @@ async function main() {
   console.log("   - 11 users (admin, 2 managers, 6 recruiters, 2 clients)")
   console.log("   - 2 teams (IDF, Lyon)")
   console.log("   - 3 campaigns (2 active, 1 completed)")
-  console.log("   - 12 missions")
+  console.log("   - 12 missions + check-ins")
   console.log("   - 50 adhesions with varied attrition")
   console.log("   - 25 legacy donations")
   console.log("   - 1 invoice with line")
+  console.log("")
+  console.log("🔑 Login credentials:")
+  console.log("   admin@f2f-solutions.fr (ADMIN)")
+  console.log("   manager.idf@f2f-solutions.fr (MANAGER)")
+  console.log("   recruiter1@f2f-solutions.fr (FIELD)")
+  console.log("   contact@greenpeace.fr (CLIENT)")
 }
 
 main()
