@@ -1,15 +1,17 @@
+import { NextRequest, NextResponse } from "next/server"
 import { cookies } from "next/headers"
 import { SignJWT, jwtVerify } from "jose"
 
 const SECRET = new TextEncoder().encode(
-  process.env.AUTH_SECRET || "f2f-dev-secret-change-in-production"
+  process.env.AUTH_SECRET || "change-me-in-production-use-openssl-rand-base64-32"
 )
 
 export interface SessionUser {
   id: string
   name: string
   email: string
-  role: "ADMIN" | "MANAGER" | "FIELD"
+  role: "ADMIN" | "MANAGER" | "FIELD" | "CLIENT"
+  organizationId: string | null
 }
 
 export async function createToken(user: SessionUser): Promise<string> {
@@ -34,4 +36,8 @@ export async function getSession(): Promise<SessionUser | null> {
   const token = cookieStore.get("f2f-token")?.value
   if (!token) return null
   return verifyToken(token)
+}
+
+export function getSecretKey() {
+  return SECRET
 }

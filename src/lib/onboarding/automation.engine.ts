@@ -1,5 +1,7 @@
 import { prisma } from "../prisma"
 import { OnboardingService } from "./onboarding.service"
+import { getEmailProvider } from "./providers/email.provider"
+import { getSmsProvider } from "./providers/sms.provider"
 
 /**
  * Moteur d'automation pour l'exécution des étapes d'onboarding.
@@ -328,45 +330,54 @@ export class OnboardingAutomation {
   }
 
   // ─── COMMUNICATION ADAPTERS ─────────────────────────────────────────────
-  // Ces méthodes sont des stubs à connecter à votre provider (Brevo, Resend, Twilio)
 
   /**
-   * Envoie un email via le provider configuré.
-   * TODO: Connecter à Brevo/Resend
+   * Envoie un email via Brevo.
+   * Fallback en mode console.log si le provider n'est pas configuré.
    */
   private static async sendEmail(params: {
     to: string
     template: string
     data: Record<string, unknown>
   }) {
-    // Stub - à implémenter avec votre provider email
-    console.log(`[EMAIL] To: ${params.to}, Template: ${params.template}`, params.data)
+    if (!process.env.BREVO_API_KEY) {
+      console.log(
+        `[EMAIL][DRY-RUN] To: ${params.to}, Template: ${params.template}`,
+        params.data
+      )
+      return
+    }
 
-    // Exemple d'implémentation Brevo :
-    // await brevo.sendTransactionalEmail({
-    //   to: [{ email: params.to }],
-    //   templateId: TEMPLATE_IDS[params.template],
-    //   params: params.data,
-    // })
+    const provider = getEmailProvider()
+    const result = await provider.send(params)
+
+    if (!result.success) {
+      throw new Error(`Email send failed: ${result.error}`)
+    }
   }
 
   /**
-   * Envoie un SMS via le provider configuré.
-   * TODO: Connecter à Twilio
+   * Envoie un SMS via Twilio.
+   * Fallback en mode console.log si le provider n'est pas configuré.
    */
   private static async sendSMS(params: {
     to: string
     template: string
     data: Record<string, unknown>
   }) {
-    // Stub - à implémenter avec votre provider SMS
-    console.log(`[SMS] To: ${params.to}, Template: ${params.template}`, params.data)
+    if (!process.env.TWILIO_ACCOUNT_SID) {
+      console.log(
+        `[SMS][DRY-RUN] To: ${params.to}, Template: ${params.template}`,
+        params.data
+      )
+      return
+    }
 
-    // Exemple d'implémentation Twilio :
-    // await twilio.messages.create({
-    //   body: renderTemplate(params.template, params.data),
-    //   from: process.env.TWILIO_PHONE,
-    //   to: params.to,
-    // })
+    const provider = getSmsProvider()
+    const result = await provider.send(params)
+
+    if (!result.success) {
+      throw new Error(`SMS send failed: ${result.error}`)
+    }
   }
 }
