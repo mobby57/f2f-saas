@@ -1,6 +1,5 @@
 "use client"
 
-import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
@@ -26,8 +25,8 @@ const MOBILE_ITEMS: Record<string, { href: string; label: string; icon: string }
   ],
   ADMIN: [
     { href: "/dashboard", label: "Accueil", icon: "🏠" },
-    { href: "/dashboard/adhesions", label: "Adhésions", icon: "📋" },
-    { href: "/dashboard/invoices", label: "Factures", icon: "🧾" },
+    { href: "/dashboard/campaigns", label: "Campagnes", icon: "🎯" },
+    { href: "/dashboard/billing", label: "Factures", icon: "💰" },
     { href: "/dashboard/alerts", label: "Alertes", icon: "🔔" },
   ],
   CLIENT: [
@@ -44,7 +43,7 @@ export function MobileNav({ user }: MobileNavProps) {
 
   return (
     <nav
-      className="lg:hidden fixed bottom-0 left-0 right-0 z-50 border-t border-slate-200 bg-slate-50/95 backdrop-blur-sm"
+      className="lg:hidden fixed bottom-0 left-0 right-0 z-50 border-t border-white/10 bg-[#0d1117]/95 backdrop-blur-sm"
       aria-label="Navigation mobile"
     >
       <div className="flex items-center justify-around py-2">
@@ -55,7 +54,7 @@ export function MobileNav({ user }: MobileNavProps) {
               key={item.href}
               href={item.href}
               className={`flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-lg transition-colors ${
-                isActive ? "text-blue-400" : "text-slate-400"
+                isActive ? "text-blue-400" : "text-gray-500 hover:text-gray-300"
               }`}
               aria-current={isActive ? "page" : undefined}
             >

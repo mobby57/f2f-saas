@@ -10,7 +10,8 @@ export default function CGUPage() {
             <p>
               Les présentes Conditions Générales d&apos;Utilisation (CGU) régissent
               l&apos;accès et l&apos;utilisation de la plateforme F2F Manager, éditée
-              par F2F Manager SAS.
+              par MS Conseils (SIREN 939 086 773, RCS Metz), dont le siège est
+              situé au 11 Rue du Pigeonnier, 57070 Metz.
             </p>
           </Section>
 

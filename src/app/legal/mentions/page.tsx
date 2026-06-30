@@ -1,51 +1,65 @@
 export default function MentionsLegalesPage() {
   return (
-    <div className="min-h-screen bg-slate-50 text-white">
+    <div className="min-h-screen bg-[#0b0f19] text-white">
       <div className="max-w-3xl mx-auto px-6 py-16">
         <h1 className="text-3xl font-bold mb-8">Mentions légales</h1>
 
-        <div className="space-y-8 text-sm text-slate-600 leading-relaxed">
+        <div className="space-y-8 text-sm text-gray-300 leading-relaxed">
           <Section title="Éditeur du site">
-            <p>F2F Manager SAS</p>
-            <p>Adresse : [Adresse du siège social]</p>
-            <p>SIRET : [Numéro SIRET]</p>
-            <p>RCS : [Ville] B [Numéro]</p>
-            <p>Capital social : [Montant] €</p>
-            <p>Directeur de la publication : [Nom du dirigeant]</p>
+            <p><strong>MS Conseils</strong></p>
+            <p>11 Rue du Pigeonnier, 57070 Metz, France</p>
+            <p>SIREN : 939 086 773</p>
+            <p>RCS Metz</p>
+            <p>Capital social : 2,00 €</p>
+            <p>Co-gérants : Moro SIDIBE &amp; Sarra BOUDJELLAL</p>
             <p>Email : contact@f2f-manager.fr</p>
           </Section>
 
+          <Section title="Activité">
+            <p>
+              Conseil et assistance aux entreprises dans les domaines du digital
+              et de l&apos;insertion sociale et professionnelle.
+            </p>
+          </Section>
+
           <Section title="Hébergement">
-            <p>Le site est hébergé en France par :</p>
-            <p>[Nom de l&apos;hébergeur]</p>
-            <p>[Adresse de l&apos;hébergeur]</p>
-            <p>Les données sont stockées exclusivement sur des serveurs situés en Union Européenne.</p>
+            <p>Le site est hébergé en France / Union Européenne.</p>
+            <p>
+              Les données sont stockées exclusivement sur des serveurs situés
+              en Union Européenne, conformément au RGPD.
+            </p>
           </Section>
 
           <Section title="Propriété intellectuelle">
             <p>
-              L&apos;ensemble des contenus (textes, images, code source, base de données)
-              présents sur ce site est protégé par le droit d&apos;auteur et le droit
-              des bases de données. Toute reproduction sans autorisation préalable
+              L&apos;ensemble des contenus (textes, images, code source, base de données,
+              algorithmes dont le Quality Engine) présents sur ce site est la propriété
+              exclusive de MS Conseils. Toute reproduction sans autorisation préalable
               est interdite.
             </p>
           </Section>
 
           <Section title="Responsabilité">
             <p>
-              F2F Manager s&apos;efforce de fournir des informations exactes et à jour.
+              MS Conseils s&apos;efforce de fournir des informations exactes et à jour.
               Toutefois, la société ne saurait être tenue responsable des erreurs,
               omissions ou résultats obtenus suite à l&apos;utilisation de ces informations.
             </p>
           </Section>
 
           <Section title="Délégué à la Protection des Données (DPO)">
-            <p>Nom : [Nom du DPO]</p>
-            <p>Email : dpo@f2f-manager.fr</p>
+            <p>Contact DPO : dpo@f2f-manager.fr</p>
             <p>
               Pour toute question relative à la protection de vos données personnelles,
-              vous pouvez contacter notre DPO à l&apos;adresse ci-dessus.
+              vous pouvez nous contacter à l&apos;adresse ci-dessus.
             </p>
+          </Section>
+
+          <Section title="Immatriculation">
+            <p>SIREN : 939 086 773</p>
+            <p>RCS : Metz</p>
+            <p>Date d&apos;immatriculation : 13/02/2025</p>
+            <p>Greffe du Tribunal Judiciaire de Metz</p>
           </Section>
         </div>
       </div>

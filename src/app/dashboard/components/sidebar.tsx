@@ -63,15 +63,15 @@ export function Sidebar({ user }: SidebarProps) {
   }
 
   return (
-    <aside className="hidden lg:flex lg:flex-col w-64 border-r border-slate-200 bg-white/[0.02]">
+    <aside className="hidden lg:flex lg:flex-col w-64 border-r border-white/10 bg-[#0d1117]">
       {/* Logo */}
-      <div className="p-5 border-b border-slate-200">
+      <div className="p-5 border-b border-white/10">
         <h1 className="text-lg font-bold tracking-tight">F2F<span className="text-blue-400">OS</span></h1>
-        <p className="text-xs text-slate-400 mt-0.5">Field Fundraising Platform</p>
+        <p className="text-xs text-gray-500 mt-0.5">Field Fundraising Platform</p>
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto p-3 space-y-1" aria-label="Navigation principale">
+      <nav className="flex-1 overflow-y-auto p-3 space-y-0.5" aria-label="Navigation principale">
         {visibleItems.map((item) => {
           const isActive = pathname === item.href ||
             (item.href !== "/dashboard" && pathname.startsWith(item.href))
@@ -82,8 +82,8 @@ export function Sidebar({ user }: SidebarProps) {
               href={item.href}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${
                 isActive
-                  ? "bg-blue-500/10 text-blue-400 font-medium"
-                  : "text-slate-500 hover:text-gray-200 hover:bg-white/[0.04]"
+                  ? "bg-blue-500/15 text-blue-400 font-medium"
+                  : "text-gray-400 hover:text-white hover:bg-white/[0.05]"
               }`}
               aria-current={isActive ? "page" : undefined}
             >
@@ -95,14 +95,14 @@ export function Sidebar({ user }: SidebarProps) {
       </nav>
 
       {/* User info */}
-      <div className="p-4 border-t border-slate-200">
+      <div className="p-4 border-t border-white/10">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center text-sm font-medium text-blue-400">
             {user.name.charAt(0)}
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium truncate">{user.name}</p>
-            <p className="text-xs text-slate-400">{roleLabels[user.role]}</p>
+            <p className="text-xs text-gray-500">{roleLabels[user.role]}</p>
           </div>
         </div>
       </div>

@@ -2,123 +2,218 @@ import Link from "next/link"
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-slate-50 text-white">
+    <div className="min-h-screen flex flex-col">
       {/* Header */}
-      <header className="border-b border-white/5">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <span className="text-lg font-bold tracking-tight">F2F Manager</span>
-          <div className="flex items-center gap-4">
-            <Link href="/login" className="text-sm text-slate-500 hover:text-slate-900 transition">
-              Se connecter
-            </Link>
-            <Link href="/login" className="text-sm px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 transition">
-              Accéder à la plateforme
-            </Link>
-          </div>
-        </div>
+      <header className="flex items-center justify-between px-6 py-4 border-b border-white/10">
+        <h1 className="text-lg font-bold">F2F <span className="text-blue-400">OS</span></h1>
+        <Link
+          href="/login"
+          className="px-4 py-2 rounded-lg bg-blue-600 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
+        >
+          Se connecter
+        </Link>
       </header>
 
       {/* Hero */}
-      <section className="max-w-6xl mx-auto px-6 pt-24 pb-16">
-        <div className="max-w-3xl">
-          <div className="inline-block px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-medium mb-6">
-            Plateforme SaaS pour le Face-to-Face fundraising
-          </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
-            Pilotez la qualité de vos adhésions,{" "}
-            <span className="text-blue-400">pas juste le volume.</span>
-          </h1>
-          <p className="text-lg text-slate-500 mt-6 max-w-2xl leading-relaxed">
-            F2F Manager est la première plateforme qui combine gestion terrain,
-            scoring qualité et pilotage financier pour les agences de collecte
-            face-to-face et les ONG.
+      <main className="flex-1 flex flex-col items-center justify-center px-6 text-center">
+        <div className="max-w-2xl space-y-6">
+          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight leading-tight">
+            Le pilotage
+            <span className="text-blue-400"> temps réel </span>
+            du fundraising terrain
+          </h2>
+          <p className="text-lg text-gray-400 max-w-lg mx-auto">
+            Performance, qualité et durabilité de vos campagnes F2F.
+            Scoring collecteurs, attrition tracking, facturation automatique.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 mt-10">
-            <Link href="/login" className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 font-medium transition">
-              Démarrer gratuitement
+          <div className="flex items-center justify-center gap-4 pt-4">
+            <Link
+              href="/login"
+              className="px-6 py-3 rounded-lg bg-blue-600 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
+            >
+              Accéder au dashboard →
             </Link>
-            <a href="#fonctionnalites" className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-slate-200 hover:bg-slate-50 font-medium transition">
-              Découvrir
-            </a>
           </div>
         </div>
-      </section>
 
-      {/* Metrics */}
-      <section className="border-y border-white/5 bg-white/[0.01]">
-        <div className="max-w-6xl mx-auto px-6 py-10 grid grid-cols-2 sm:grid-cols-4 gap-8 text-center">
-          <div><p className="text-2xl font-bold">260 €</p><p className="text-xs text-slate-400 mt-1">par adhésion</p></div>
-          <div><p className="text-2xl font-bold">&lt; 12%</p><p className="text-xs text-slate-400 mt-1">attrition 1 mois</p></div>
-          <div><p className="text-2xl font-bold">0.78</p><p className="text-xs text-slate-400 mt-1">score qualité</p></div>
-          <div><p className="text-2xl font-bold">48h</p><p className="text-xs text-slate-400 mt-1">onboarding</p></div>
+        {/* Modules */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-16 max-w-4xl w-full">
+          <ModuleCard
+            icon="📋"
+            title="Adhésions"
+            features={[
+              "Formulaire terrain mobile-first",
+              "Validation IBAN automatique",
+              "Workflow PENDING → VALIDATED → TRACKING",
+              "Signature électronique",
+              "Export CSV / audit",
+            ]}
+          />
+          <ModuleCard
+            icon="✅"
+            title="Quality Engine"
+            features={[
+              "Scoring attrition J+30 / J+90 / J+180 / J+365",
+              "Classement collecteurs temps réel",
+              "Détection risque (LOW / MEDIUM / HIGH)",
+              "Coût acquisition ajusté par qualité",
+              "Alertes seuils automatiques",
+            ]}
+          />
+          <ModuleCard
+            icon="💰"
+            title="Facturation"
+            features={[
+              "Génération automatique mensuelle",
+              "260€/adhésion (configurable par org)",
+              "Ventilation : part ONG 230€ + marge 30€",
+              "Workflow DRAFT → ISSUED → PAID",
+              "Export PDF + audit comptable",
+            ]}
+          />
+          <ModuleCard
+            icon="📍"
+            title="Planning Terrain"
+            features={[
+              "Vue calendrier hebdomadaire",
+              "Affectation équipe + campagne",
+              "Check-in / Check-out avec géolocalisation",
+              "Suivi présence temps réel",
+              "Historique missions par collecteur",
+            ]}
+          />
+          <ModuleCard
+            icon="⚡"
+            title="Automation"
+            features={[
+              "Triggers événementiels (adhésion, annulation...)",
+              "Emails automatiques (Resend)",
+              "Notifications manager instantanées",
+              "Escalation qualité si seuil dépassé",
+              "Templates email personnalisables",
+            ]}
+          />
+          <ModuleCard
+            icon="🏢"
+            title="Portail ONG"
+            features={[
+              "KPI transparents temps réel",
+              "Taux de survie par checkpoint",
+              "Performance mensuelle détaillée",
+              "Export rapport RSE",
+              "Accès client dédié (role CLIENT)",
+            ]}
+          />
         </div>
-      </section>
 
-      {/* Features */}
-      <section id="fonctionnalites" className="max-w-6xl mx-auto px-6 py-24">
-        <h2 className="text-3xl font-bold text-center mb-4">Tout pour piloter le F2F</h2>
-        <p className="text-slate-500 text-center max-w-xl mx-auto mb-12">Une plateforme qui remplace Excel, les emails et les outils disparates.</p>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[
-            { icon: "🧠", title: "Quality Engine", desc: "Scoring 1/3/6/12 mois, détection attrition" },
-            { icon: "📊", title: "Dashboard temps réel", desc: "KPIs financiers et performance" },
-            { icon: "🎯", title: "Gestion campagnes", desc: "Multi-ONG, planification missions" },
-            { icon: "💰", title: "Facturation auto", desc: "PDF, suivi paiements, marge" },
-            { icon: "🔒", title: "RGPD natif", desc: "Hébergement FR, chiffrement, DPO" },
-            { icon: "🏢", title: "Multi-tenant", desc: "Isolation données par organisation" },
-          ].map((f) => (
-            <div key={f.title} className="p-6 rounded-xl border border-slate-200 bg-white/[0.02]">
-              <span className="text-2xl">{f.icon}</span>
-              <h3 className="font-bold mt-3">{f.title}</h3>
-              <p className="text-sm text-slate-500 mt-2">{f.desc}</p>
-            </div>
-          ))}
+        {/* Platform stats */}
+        <div className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl w-full">
+          <StatCard label="Routes API" value="24+" />
+          <StatCard label="Pages dashboard" value="32" />
+          <StatCard label="Tests" value="64" />
+          <StatCard label="Modèles DB" value="10" />
         </div>
-      </section>
 
-      {/* Pricing */}
-      <section className="border-t border-white/5 bg-white/[0.01]">
-        <div className="max-w-6xl mx-auto px-6 py-24 text-center">
-          <h2 className="text-3xl font-bold mb-12">Tarification transparente</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              { name: "Starter", price: "199", commission: "5", features: ["10 users", "2 campagnes", "Dashboard"] },
-              { name: "Pro", price: "499", commission: "3", features: ["50 users", "10 campagnes", "Quality Engine", "Facturation", "API"], highlighted: true },
-              { name: "Enterprise", price: "1 499", commission: "2", features: ["Illimité", "Multi-tenant", "IA prédictive", "SLA 99.9%"] },
-            ].map((p) => (
-              <div key={p.name} className={`p-6 rounded-xl border text-left ${p.highlighted ? "border-blue-500/50 bg-blue-500/5" : "border-slate-200 bg-white/[0.02]"}`}>
-                {p.highlighted && <span className="text-xs bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full">Populaire</span>}
-                <h3 className="text-lg font-bold mt-2">{p.name}</h3>
-                <div className="mt-3"><span className="text-3xl font-bold">{p.price} €</span><span className="text-slate-500">/mois</span></div>
-                <p className="text-sm text-slate-500 mt-1">+ {p.commission} €/adhésion</p>
-                <ul className="mt-5 space-y-2 text-sm">
-                  {p.features.map((f) => <li key={f} className="flex gap-2"><span className="text-green-400">✓</span><span className="text-slate-600">{f}</span></li>)}
-                </ul>
-              </div>
-            ))}
+        {/* Pricing preview */}
+        <div className="mt-16 max-w-3xl w-full">
+          <h3 className="text-xl font-bold text-center mb-6">Pricing SaaS</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <PricingCard
+              plan="Starter"
+              price="499"
+              features={["Dashboard + Campagnes", "Équipes + Planning", "Adhésions illimitées", "Support email"]}
+            />
+            <PricingCard
+              plan="Pro"
+              price="1 500"
+              features={["Tout Starter +", "Quality Engine", "Automation complète", "Reporting avancé", "Support prioritaire"]}
+              highlighted
+            />
+            <PricingCard
+              plan="Enterprise"
+              price="3 000+"
+              features={["Tout Pro +", "Multi-pays", "API publique", "SLA garanti", "Account manager dédié"]}
+            />
           </div>
         </div>
-      </section>
-
-      {/* CTA */}
-      <section className="max-w-6xl mx-auto px-6 py-24 text-center">
-        <h2 className="text-3xl font-bold">Prêt à transformer votre gestion F2F ?</h2>
-        <p className="text-slate-500 mt-3">Démarrez en 48h. Aucune carte requise.</p>
-        <Link href="/login" className="inline-flex mt-8 px-8 py-4 rounded-lg bg-blue-600 hover:bg-blue-500 text-lg font-medium transition">
-          Commencer maintenant
-        </Link>
-      </section>
+      </main>
 
       {/* Footer */}
-      <footer className="border-t border-white/5">
-        <div className="max-w-6xl mx-auto px-6 py-10 grid grid-cols-1 sm:grid-cols-4 gap-8 text-sm">
-          <div><p className="font-bold">F2F Manager</p><p className="text-slate-400 mt-2">La plateforme de référence pour le F2F fundraising.</p></div>
-          <div><p className="font-medium text-slate-500 mb-3">Produit</p><ul className="space-y-2 text-slate-400"><li><a href="#fonctionnalites">Fonctionnalités</a></li><li><Link href="/login">Tarifs</Link></li></ul></div>
-          <div><p className="font-medium text-slate-500 mb-3">Légal</p><ul className="space-y-2 text-slate-400"><li><Link href="/legal/mentions">Mentions légales</Link></li><li><Link href="/legal/privacy">Confidentialité</Link></li><li><Link href="/legal/cgu">CGU</Link></li></ul></div>
-          <div><p className="font-medium text-slate-500 mb-3">Contact</p><ul className="space-y-2 text-slate-400"><li>contact@f2f-manager.fr</li><li>Paris, France 🇫🇷</li></ul></div>
+      <footer className="border-t border-white/10 px-6 py-6 mt-16">
+        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-gray-500">
+            F2F Manager — MS Conseils (SIREN 939 086 773) © 2025-2027
+          </p>
+          <div className="flex gap-4 text-xs text-gray-500">
+            <Link href="/legal/privacy" className="hover:text-gray-300 transition-colors">Confidentialité</Link>
+            <Link href="/legal/cgu" className="hover:text-gray-300 transition-colors">CGU</Link>
+            <Link href="/legal/mentions" className="hover:text-gray-300 transition-colors">Mentions légales</Link>
+          </div>
         </div>
-        <div className="border-t border-white/5 py-6 text-center text-xs text-slate-400">© 2027 F2F Manager. Tous droits réservés.</div>
       </footer>
+    </div>
+  )
+}
+
+function ModuleCard({ icon, title, features }: { icon: string; title: string; features: string[] }) {
+  return (
+    <div className="p-5 rounded-xl border border-white/10 bg-white/[0.02] text-left hover:border-blue-500/30 transition-colors">
+      <div className="flex items-center gap-3 mb-3">
+        <span className="text-2xl">{icon}</span>
+        <h3 className="text-sm font-bold">{title}</h3>
+      </div>
+      <ul className="space-y-1.5">
+        {features.map((f, i) => (
+          <li key={i} className="text-xs text-gray-400 flex items-start gap-2">
+            <span className="text-blue-400/70 mt-0.5">•</span>
+            <span>{f}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+function StatCard({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="p-4 rounded-xl border border-white/10 bg-white/[0.02] text-center">
+      <p className="text-2xl font-bold text-blue-400">{value}</p>
+      <p className="text-xs text-gray-500 mt-1">{label}</p>
+    </div>
+  )
+}
+
+function PricingCard({
+  plan,
+  price,
+  features,
+  highlighted,
+}: {
+  plan: string
+  price: string
+  features: string[]
+  highlighted?: boolean
+}) {
+  return (
+    <div
+      className={`p-5 rounded-xl border text-left ${
+        highlighted
+          ? "border-blue-500/50 bg-blue-500/5"
+          : "border-white/10 bg-white/[0.02]"
+      }`}
+    >
+      <p className="text-sm font-medium text-gray-300">{plan}</p>
+      <p className="text-2xl font-bold mt-1">
+        {price} <span className="text-sm font-normal text-gray-500">€/mois</span>
+      </p>
+      <ul className="mt-4 space-y-2">
+        {features.map((f, i) => (
+          <li key={i} className="text-xs text-gray-400 flex items-center gap-2">
+            <span className="text-green-400">✓</span>
+            <span>{f}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }

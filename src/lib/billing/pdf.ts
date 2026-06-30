@@ -40,9 +40,10 @@ export async function generateInvoicePDF(data: InvoicePDFData): Promise<Buffer> 
       .fontSize(20)
       .font("Helvetica-Bold")
       .text("F2F Manager", 50, 50)
-      .fontSize(10)
+      .fontSize(9)
       .font("Helvetica")
-      .text("Plateforme de gestion Face-to-Face", 50, 75)
+      .text("MS Conseils — SIREN 939 086 773", 50, 75)
+      .text("11 Rue du Pigeonnier, 57070 Metz", 50, 87)
 
     // Invoice info (right side)
     doc
@@ -136,13 +137,13 @@ export async function generateInvoicePDF(data: InvoicePDFData): Promise<Buffer> 
       .fontSize(8)
       .font("Helvetica")
       .text(
-        "F2F Manager SAS — TVA non applicable, art. 293 B du CGI (si applicable)",
+        "MS Conseils — SIREN 939 086 773 — RCS Metz — 11 Rue du Pigeonnier, 57070 Metz",
         50,
         750,
         { align: "center" }
       )
       .text(
-        "Paiement à 30 jours — RIB disponible sur demande",
+        "TVA non applicable, art. 293 B du CGI — Paiement à 30 jours",
         50,
         762,
         { align: "center" }

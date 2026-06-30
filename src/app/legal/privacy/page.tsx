@@ -8,9 +8,10 @@ export default function PrivacyPolicyPage() {
         <div className="space-y-8 text-sm text-slate-600 leading-relaxed">
           <Section title="1. Responsable du traitement">
             <p>
-              F2F Manager SAS est responsable du traitement des données personnelles
-              collectées via la plateforme f2f-manager.fr.
+              MS Conseils (SIREN 939 086 773, RCS Metz) est responsable du traitement
+              des données personnelles collectées via la plateforme F2F Manager.
             </p>
+            <p>Siège : 11 Rue du Pigeonnier, 57070 Metz</p>
             <p>Contact DPO : dpo@f2f-manager.fr</p>
           </Section>
 
