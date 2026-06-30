@@ -1,0 +1,395 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// ─── ORGANISATIONS (MULTI-TENANCY) ─────────────────────────────────────────
+
+model Organization {
+  id          String @id @default(cuid())
+  name        String
+  siret       String?
+  address     String?
+  email       String?
+  phone       String?
+
+  users       User[]
+  campaigns   Campaign[]
+  teams       Team[]
+  invoices    Invoice[]
+
+  // Pricing config
+  revenuePerAdhesion Float @default(260)
+  orgShare           Float @default(230)
+  agencyShare        Float @default(30)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ─── USERS ──────────────────────────────────────────────────────────────────
+
+model User {
+  id             String  @id @default(cuid())
+  email          String  @unique
+  passwordHash   String?
+  name           String
+  role           Role    @default(FIELD)
+  organizationId String?
+  organization   Organization? @relation(fields: [organizationId], references: [id])
+  teamId         String?
+  team           Team?   @relation(fields: [teamId], references: [id])
+
+  adhesions      Adhesion[]
+  checkins       Checkin[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum Role {
+  ADMIN
+  MANAGER
+  FIELD
+  CLIENT
+}
+
+// ─── TEAMS ──────────────────────────────────────────────────────────────────
+
+model Team {
+  id             String @id @default(cuid())
+  name           String
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  managerId      String?
+
+  members  User[]
+  missions Mission[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ─── CAMPAIGNS ──────────────────────────────────────────────────────────────
+
+model Campaign {
+  id             String   @id @default(cuid())
+  name           String
+  client         String
+  budget         Float
+  startDate      DateTime
+  endDate        DateTime?
+  status         CampaignStatus @default(ACTIVE)
+  organizationId String?
+  organization   Organization? @relation(fields: [organizationId], references: [id])
+
+  adhesions Adhesion[]
+  missions  Mission[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum CampaignStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+  COMPLETED
+}
+
+// ─── MISSIONS (PLANNING TERRAIN) ───────────────────────────────────────────
+
+model Mission {
+  id         String   @id @default(cuid())
+  date       DateTime
+  location   String
+  teamId     String
+  team       Team     @relation(fields: [teamId], references: [id])
+  campaignId String
+  campaign   Campaign @relation(fields: [campaignId], references: [id])
+  status     MissionStatus @default(PLANNED)
+
+  checkins Checkin[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum MissionStatus {
+  PLANNED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+// ─── CHECKINS (PRÉSENCE TERRAIN) ────────────────────────────────────────────
+
+model Checkin {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  missionId String
+  mission   Mission  @relation(fields: [missionId], references: [id])
+  checkInAt DateTime @default(now())
+  checkOutAt DateTime?
+  latitude  Float?
+  longitude Float?
+
+  createdAt DateTime @default(now())
+}
+
+// ─── ADHÉSIONS (CORE BUSINESS) ──────────────────────────────────────────────
+
+model Adhesion {
+  id           String   @id @default(cuid())
+  campaignId   String
+  campaign     Campaign @relation(fields: [campaignId], references: [id])
+  recruiterId  String
+  recruiter    User     @relation(fields: [recruiterId], references: [id])
+
+  // Donateur
+  donorFirstName String
+  donorLastName  String
+  donorEmail     String
+  donorPhone     String?
+  donorAddress   String?
+
+  // Paiement
+  iban           String
+  ibanValid      Boolean @default(false)
+  monthlyAmount  Float
+  signatureUrl   String?
+
+  // Statut & qualité
+  status         AdhesionStatus @default(PENDING)
+  validatedAt    DateTime?
+  cancelledAt    DateTime?
+  cancellationReason String?
+
+  // Tracking attrition
+  oneMonthOk     Boolean?
+  threeMonthOk   Boolean?
+  sixMonthOk     Boolean?
+  twelveMonthOk  Boolean?
+
+  // Facturation
+  invoiceLineId  String?
+
+  // Onboarding
+  onboarding     DonorOnboarding?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum AdhesionStatus {
+  PENDING
+  VALIDATED
+  REJECTED
+  CANCELLED
+}
+
+// ─── FACTURATION ────────────────────────────────────────────────────────────
+
+model Invoice {
+  id             String   @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  number         String   @unique
+  periodStart    DateTime
+  periodEnd      DateTime
+  status         InvoiceStatus @default(DRAFT)
+
+  // Montants
+  totalGross     Float    // Total brut (260 × nb adhésions)
+  totalOrgShare  Float    // Part ONG (230 × nb)
+  totalAgency    Float    // Marge agence (30 × nb)
+  adhesionCount  Int      // Nombre d'adhésions facturées
+
+  lines          InvoiceLine[]
+
+  issuedAt       DateTime?
+  paidAt         DateTime?
+  pdfUrl         String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum InvoiceStatus {
+  DRAFT
+  ISSUED
+  PAID
+  CANCELLED
+}
+
+model InvoiceLine {
+  id          String  @id @default(cuid())
+  invoiceId   String
+  invoice     Invoice @relation(fields: [invoiceId], references: [id])
+  description String
+  quantity    Int
+  unitPrice   Float
+  total       Float
+  type        InvoiceLineType
+
+  createdAt DateTime @default(now())
+}
+
+enum InvoiceLineType {
+  ADHESION_REVENUE
+  ORG_SHARE
+  AGENCY_MARGIN
+}
+
+// ─── DONOR ONBOARDING (SUIVI ACCORD → 1ER PRÉLÈVEMENT) ─────────────────────
+
+model DonorOnboarding {
+  id          String   @id @default(cuid())
+  adhesionId  String   @unique
+  adhesion    Adhesion @relation(fields: [adhesionId], references: [id])
+
+  // État du parcours
+  status      OnboardingStatus @default(SIGNED)
+
+  // Jalons avec horodatage
+  signedAt          DateTime  @default(now())
+  confirmationSentAt DateTime?
+  welcomeCallAt     DateTime?
+  welcomeCallResult WelcomeCallResult?
+  welcomeCallNotes  String?
+  kitSentAt         DateTime?
+  reminderSentAt    DateTime?
+  firstDebitDate    DateTime?  // date prévue du 1er prélèvement
+  firstDebitResult  DebitResult?
+  firstDebitAt      DateTime?  // date effective
+  secondAttemptAt   DateTime?
+  
+  // Métriques
+  daysToFirstDebit  Int?      // jours entre signature et prélèvement réussi
+  touchpoints       Int       @default(0) // nombre d'interactions
+
+  steps     OnboardingStep[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum OnboardingStatus {
+  SIGNED            // Mandat signé sur le terrain
+  CONFIRMATION_SENT // Email de confirmation envoyé
+  WELCOME_CALLED    // Appel de bienvenue effectué
+  KIT_SENT          // Kit de bienvenue envoyé
+  REMINDER_SENT     // Rappel pré-prélèvement envoyé
+  FIRST_DEBIT_OK    // 1er prélèvement réussi
+  FIRST_DEBIT_FAILED // 1er prélèvement échoué
+  RECOVERED         // Récupéré après échec
+  LOST              // Perdu (annulation ou échecs multiples)
+}
+
+enum WelcomeCallResult {
+  REACHED           // Donateur joint, échange positif
+  VOICEMAIL         // Message laissé
+  NO_ANSWER         // Pas de réponse
+  CALLBACK_REQUESTED // Rappel demandé
+  CANCELLED         // Donateur souhaite annuler
+}
+
+enum DebitResult {
+  SUCCESS
+  INSUFFICIENT_FUNDS
+  ACCOUNT_CLOSED
+  MANDATE_CANCELLED
+  TECHNICAL_ERROR
+  DISPUTED
+}
+
+model OnboardingStep {
+  id            String   @id @default(cuid())
+  onboardingId  String
+  onboarding    DonorOnboarding @relation(fields: [onboardingId], references: [id])
+
+  stepType      StepType
+  channel       Channel
+  status        StepStatus @default(PENDING)
+  scheduledAt   DateTime
+  executedAt    DateTime?
+  result        String?    // résultat libre (JSON ou texte)
+
+  createdAt DateTime @default(now())
+}
+
+enum StepType {
+  CONFIRMATION_EMAIL
+  WELCOME_CALL
+  WELCOME_KIT
+  PRE_DEBIT_REMINDER_EMAIL
+  PRE_DEBIT_REMINDER_SMS
+  FIRST_DEBIT
+  POST_DEBIT_THANKS
+  FAILURE_EMAIL
+  FAILURE_CALL
+  RECOVERY_SMS
+  IMPACT_REPORT
+}
+
+enum Channel {
+  EMAIL
+  SMS
+  PHONE
+  POSTAL
+  SYSTEM
+}
+
+enum StepStatus {
+  PENDING
+  SCHEDULED
+  EXECUTED
+  SKIPPED
+  FAILED
+}
+
+// ─── AUTOMATION TEMPLATES ───────────────────────────────────────────────────
+
+model AutomationTemplate {
+  id          String   @id @default(cuid())
+  name        String   @unique  // ex: "onboarding_standard"
+  description String?
+  isActive    Boolean  @default(true)
+
+  // Séquence d'étapes (JSON structuré)
+  // Format: [{ stepType, channel, delayDays, delayHours, config }]
+  stepsConfig String   // JSON stocké en texte (SQLite compat)
+
+  organizationId String?
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ─── LEGACY COMPAT (à migrer) ───────────────────────────────────────────────
+
+model Donation {
+  id         String   @id @default(cuid())
+  campaignId String
+  amount     Float
+  status     DonationStatus @default(PENDING)
+  signedAt   DateTime?
+  oneMonthAt   DateTime?
+  threeMonthAt DateTime?
+  sixMonthAt   DateTime?
+  twelveMonthAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum DonationStatus {
+  PENDING
+  VALIDATED
+  REJECTED
+  CANCELLED
+}

@@ -1,0 +1,28 @@
+"use client"
+
+export default function GlobalError({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string }
+  reset: () => void
+}) {
+  return (
+    <html lang="fr">
+      <body className="bg-[#0b0f19] text-white flex items-center justify-center min-h-screen">
+        <div className="p-8 rounded-xl border border-red-500/20 bg-red-500/5 max-w-md text-center">
+          <h1 className="text-2xl font-bold text-red-400">Erreur critique</h1>
+          <p className="text-sm text-gray-400 mt-2">
+            {error.message || "L'application a rencontré un problème."}
+          </p>
+          <button
+            onClick={reset}
+            className="mt-4 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-sm transition"
+          >
+            Recharger
+          </button>
+        </div>
+      </body>
+    </html>
+  )
+}
