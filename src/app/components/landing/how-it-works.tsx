@@ -5,7 +5,7 @@ export function HowItWorks() {
         <div className="text-center mb-16">
           <span className="text-xs uppercase tracking-widest text-blue-400 font-medium">Workflow</span>
           <h2 className="text-4xl font-bold mt-4">Du terrain à la facture, automatiquement</h2>
-          <p className="text-gray-400 mt-4 max-w-2xl mx-auto text-lg">
+          <p className="text-slate-500 mt-4 max-w-2xl mx-auto text-lg">
             4 étapes. Zéro friction. Votre équipe se concentre sur la collecte, F2F OS gère le reste.
           </p>
         </div>
@@ -53,7 +53,7 @@ function Step({ number, title, description, color }: { number: string; title: st
         {number}
       </div>
       <h3 className="text-xl font-bold">{title}</h3>
-      <p className="text-sm text-gray-400 mt-3 leading-relaxed">{description}</p>
+      <p className="text-sm text-slate-500 mt-3 leading-relaxed">{description}</p>
     </div>
   )
 }

@@ -68,7 +68,7 @@ export default async function MissionsPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Missions</h1>
-          <p className="text-sm text-gray-400 mt-1">
+          <p className="text-sm text-slate-500 mt-1">
             Planning terrain et suivi des sorties
           </p>
         </div>
@@ -91,12 +91,12 @@ export default async function MissionsPage() {
       </div>
 
       {/* Weekly planning view */}
-      <div className="border border-white/10 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-white/10 bg-white/[0.02] flex items-center justify-between">
+      <div className="border border-slate-200 rounded-xl overflow-hidden">
+        <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02] flex items-center justify-between">
           <h2 className="text-sm font-medium">
             Semaine du {monday.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}
           </h2>
-          <span className="text-xs text-gray-500">{weekMissions.length} missions</span>
+          <span className="text-xs text-slate-400">{weekMissions.length} missions</span>
         </div>
 
         <div className="grid grid-cols-7 divide-x divide-white/5 min-h-[200px]">
@@ -108,7 +108,7 @@ export default async function MissionsPage() {
                 className={`p-2 ${isToday ? "bg-blue-500/5" : ""}`}
               >
                 <div className="text-center mb-2">
-                  <p className={`text-xs font-medium ${isToday ? "text-blue-400" : "text-gray-400"}`}>
+                  <p className={`text-xs font-medium ${isToday ? "text-blue-400" : "text-slate-500"}`}>
                     {day.label}
                   </p>
                   <p className={`text-sm font-bold ${isToday ? "text-blue-400" : ""}`}>
@@ -120,10 +120,10 @@ export default async function MissionsPage() {
                     <Link
                       key={mission.id}
                       href={`/dashboard/missions/${mission.id}`}
-                      className="block p-1.5 rounded-md bg-white/[0.03] border border-white/5 hover:border-blue-500/30 transition-colors"
+                      className="block p-1.5 rounded-md bg-white border border-white/5 hover:border-blue-500/30 transition-colors"
                     >
                       <p className="text-[10px] font-medium truncate">{mission.location}</p>
-                      <p className="text-[9px] text-gray-500 truncate">{mission.team.name}</p>
+                      <p className="text-[9px] text-slate-400 truncate">{mission.team.name}</p>
                       <MissionDot status={mission.status} />
                     </Link>
                   ))}
@@ -135,14 +135,14 @@ export default async function MissionsPage() {
       </div>
 
       {/* All missions table */}
-      <div className="border border-white/10 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+      <div className="border border-slate-200 rounded-xl overflow-hidden">
+        <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
           <h2 className="text-sm font-medium">Toutes les missions</h2>
         </div>
         {missions.length === 0 ? (
           <div className="p-8 text-center">
-            <p className="text-gray-400">Aucune mission planifiée</p>
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="text-slate-500">Aucune mission planifiée</p>
+            <p className="text-sm text-slate-400 mt-1">
               Créez votre première mission pour organiser le terrain
             </p>
           </div>
@@ -150,18 +150,18 @@ export default async function MissionsPage() {
           <table className="w-full text-sm">
             <thead className="bg-white/[0.02] border-b border-white/5">
               <tr>
-                <th className="text-left px-4 py-2 font-medium text-gray-400">Date</th>
-                <th className="text-left px-4 py-2 font-medium text-gray-400">Lieu</th>
-                <th className="text-left px-4 py-2 font-medium text-gray-400">Équipe</th>
-                <th className="text-left px-4 py-2 font-medium text-gray-400">Campagne</th>
-                <th className="text-left px-4 py-2 font-medium text-gray-400">Statut</th>
-                <th className="text-right px-4 py-2 font-medium text-gray-400">Check-ins</th>
+                <th className="text-left px-4 py-2 font-medium text-slate-500">Date</th>
+                <th className="text-left px-4 py-2 font-medium text-slate-500">Lieu</th>
+                <th className="text-left px-4 py-2 font-medium text-slate-500">Équipe</th>
+                <th className="text-left px-4 py-2 font-medium text-slate-500">Campagne</th>
+                <th className="text-left px-4 py-2 font-medium text-slate-500">Statut</th>
+                <th className="text-right px-4 py-2 font-medium text-slate-500">Check-ins</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
               {missions.map((mission) => (
                 <tr key={mission.id} className="hover:bg-white/[0.02] transition-colors">
-                  <td className="px-4 py-3 text-gray-300">
+                  <td className="px-4 py-3 text-slate-600">
                     {new Date(mission.date).toLocaleDateString("fr-FR", {
                       weekday: "short",
                       day: "numeric",
@@ -171,17 +171,17 @@ export default async function MissionsPage() {
                   <td className="px-4 py-3">
                     <Link
                       href={`/dashboard/missions/${mission.id}`}
-                      className="font-medium text-white hover:text-blue-400 transition-colors"
+                      className="font-medium text-slate-800 hover:text-blue-400 transition-colors"
                     >
                       {mission.location}
                     </Link>
                   </td>
-                  <td className="px-4 py-3 text-gray-300">{mission.team.name}</td>
-                  <td className="px-4 py-3 text-gray-300">{mission.campaign.name}</td>
+                  <td className="px-4 py-3 text-slate-600">{mission.team.name}</td>
+                  <td className="px-4 py-3 text-slate-600">{mission.campaign.name}</td>
                   <td className="px-4 py-3">
                     <StatusBadge status={mission.status} />
                   </td>
-                  <td className="px-4 py-3 text-right text-gray-300">
+                  <td className="px-4 py-3 text-right text-slate-600">
                     {mission._count.checkins}
                   </td>
                 </tr>
@@ -196,8 +196,8 @@ export default async function MissionsPage() {
 
 function StatCard({ label, value, color }: { label: string; value: number; color?: string }) {
   return (
-    <div className="p-4 rounded-xl border border-white/10 bg-white/[0.03]">
-      <p className="text-xs text-gray-400">{label}</p>
+    <div className="p-4 rounded-xl border border-slate-200 bg-white">
+      <p className="text-xs text-slate-500">{label}</p>
       <p className={`text-xl font-bold mt-1 ${color || ""}`}>{value}</p>
     </div>
   )
@@ -205,7 +205,7 @@ function StatCard({ label, value, color }: { label: string; value: number; color
 
 function StatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
-    PLANNED: "bg-gray-500/10 text-gray-400 border-gray-500/20",
+    PLANNED: "bg-gray-500/10 text-slate-500 border-gray-500/20",
     IN_PROGRESS: "bg-blue-500/10 text-blue-400 border-blue-500/20",
     COMPLETED: "bg-green-500/10 text-green-400 border-green-500/20",
     CANCELLED: "bg-red-500/10 text-red-400 border-red-500/20",

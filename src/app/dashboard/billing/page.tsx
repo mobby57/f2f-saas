@@ -63,7 +63,7 @@ export default async function BillingPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Facturation</h1>
-          <p className="text-sm text-gray-400 mt-1">
+          <p className="text-sm text-slate-500 mt-1">
             Suivi financier, revenus et génération de factures
           </p>
         </div>
@@ -79,15 +79,15 @@ export default async function BillingPage() {
 
       {/* Generate invoice form */}
       {(session.role === "ADMIN" || session.role === "MANAGER") && (
-        <div className="p-6 rounded-xl border border-white/10 bg-white/[0.02]">
-          <h2 className="text-sm font-medium text-gray-300 mb-4">Générer une facture</h2>
+        <div className="p-6 rounded-xl border border-slate-200 bg-white/[0.02]">
+          <h2 className="text-sm font-medium text-slate-600 mb-4">Générer une facture</h2>
           <form action={handleGenerateInvoice} className="flex flex-wrap items-end gap-4">
             <div className="space-y-1">
-              <label className="text-xs text-gray-400">Organisation</label>
+              <label className="text-xs text-slate-500">Organisation</label>
               <select
                 name="organizationId"
                 required
-                className="px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                className="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
               >
                 <option value="">Sélectionner...</option>
                 {organizations.map((org) => (
@@ -96,21 +96,21 @@ export default async function BillingPage() {
               </select>
             </div>
             <div className="space-y-1">
-              <label className="text-xs text-gray-400">Début période</label>
+              <label className="text-xs text-slate-500">Début période</label>
               <input
                 name="periodStart"
                 type="date"
                 required
-                className="px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                className="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs text-gray-400">Fin période</label>
+              <label className="text-xs text-slate-500">Fin période</label>
               <input
                 name="periodEnd"
                 type="date"
                 required
-                className="px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                className="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
               />
             </div>
             <button
@@ -124,14 +124,14 @@ export default async function BillingPage() {
       )}
 
       {/* Invoices table */}
-      <div className="border border-white/10 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+      <div className="border border-slate-200 rounded-xl overflow-hidden">
+        <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
           <h2 className="text-sm font-medium">Factures ({invoices.length})</h2>
         </div>
         {invoices.length === 0 ? (
           <div className="p-8 text-center">
-            <p className="text-gray-400">Aucune facture générée</p>
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="text-slate-500">Aucune facture générée</p>
+            <p className="text-sm text-slate-400 mt-1">
               Utilisez le formulaire ci-dessus pour générer votre première facture
             </p>
           </div>
@@ -139,14 +139,14 @@ export default async function BillingPage() {
           <table className="w-full text-sm">
             <thead className="bg-white/[0.02] border-b border-white/5">
               <tr>
-                <th className="text-left px-4 py-2 font-medium text-gray-400">N° Facture</th>
-                <th className="text-left px-4 py-2 font-medium text-gray-400">Organisation</th>
-                <th className="text-left px-4 py-2 font-medium text-gray-400">Période</th>
-                <th className="text-right px-4 py-2 font-medium text-gray-400">Adhésions</th>
-                <th className="text-right px-4 py-2 font-medium text-gray-400">Total</th>
-                <th className="text-right px-4 py-2 font-medium text-gray-400">Marge</th>
-                <th className="text-left px-4 py-2 font-medium text-gray-400">Statut</th>
-                <th className="text-left px-4 py-2 font-medium text-gray-400">Actions</th>
+                <th className="text-left px-4 py-2 font-medium text-slate-500">N° Facture</th>
+                <th className="text-left px-4 py-2 font-medium text-slate-500">Organisation</th>
+                <th className="text-left px-4 py-2 font-medium text-slate-500">Période</th>
+                <th className="text-right px-4 py-2 font-medium text-slate-500">Adhésions</th>
+                <th className="text-right px-4 py-2 font-medium text-slate-500">Total</th>
+                <th className="text-right px-4 py-2 font-medium text-slate-500">Marge</th>
+                <th className="text-left px-4 py-2 font-medium text-slate-500">Statut</th>
+                <th className="text-left px-4 py-2 font-medium text-slate-500">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
@@ -154,7 +154,7 @@ export default async function BillingPage() {
                 <tr key={inv.id} className="hover:bg-white/[0.02] transition-colors">
                   <td className="px-4 py-3 font-mono text-xs">{inv.number}</td>
                   <td className="px-4 py-3">{inv.organization.name}</td>
-                  <td className="px-4 py-3 text-gray-400 text-xs">
+                  <td className="px-4 py-3 text-slate-500 text-xs">
                     {new Date(inv.periodStart).toLocaleDateString("fr-FR")} →{" "}
                     {new Date(inv.periodEnd).toLocaleDateString("fr-FR")}
                   </td>
@@ -193,8 +193,8 @@ export default async function BillingPage() {
 
 function KpiCard({ label, value, color }: { label: string; value: string; color?: string }) {
   return (
-    <div className="p-4 rounded-xl border border-white/10 bg-white/[0.03]">
-      <p className="text-xs text-gray-400">{label}</p>
+    <div className="p-4 rounded-xl border border-slate-200 bg-white">
+      <p className="text-xs text-slate-500">{label}</p>
       <p className={`text-xl font-bold mt-1 ${color || ""}`}>{value}</p>
     </div>
   )
@@ -202,7 +202,7 @@ function KpiCard({ label, value, color }: { label: string; value: string; color?
 
 function InvoiceBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
-    DRAFT: "bg-gray-500/10 text-gray-400 border-gray-500/20",
+    DRAFT: "bg-gray-500/10 text-slate-500 border-gray-500/20",
     ISSUED: "bg-blue-500/10 text-blue-400 border-blue-500/20",
     PAID: "bg-green-500/10 text-green-400 border-green-500/20",
     CANCELLED: "bg-red-500/10 text-red-400 border-red-500/20",

@@ -3,9 +3,9 @@ import Link from "next/link"
 export default function DashboardNotFound() {
   return (
     <div className="flex flex-col items-center justify-center min-h-[50vh] space-y-4">
-      <div className="p-6 rounded-xl border border-white/10 bg-white/[0.02] max-w-md text-center">
+      <div className="p-6 rounded-xl border border-slate-200 bg-white/[0.02] max-w-md text-center">
         <h2 className="text-xl font-bold">Page introuvable</h2>
-        <p className="text-sm text-gray-400 mt-2">
+        <p className="text-sm text-slate-500 mt-2">
           Cette page n&apos;existe pas ou a été déplacée.
         </p>
         <Link

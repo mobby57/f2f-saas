@@ -65,12 +65,12 @@ export default async function ClientPortalPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Portail Client</h1>
-          <p className="text-sm text-gray-400 mt-1">
+          <p className="text-sm text-slate-500 mt-1">
             KPIs transparents de vos campagnes de collecte terrain
           </p>
         </div>
         <div className="text-right">
-          <p className="text-xs text-gray-500">Connecté en tant que</p>
+          <p className="text-xs text-slate-400">Connecté en tant que</p>
           <p className="text-sm font-medium">{session.name}</p>
         </div>
       </div>
@@ -90,7 +90,7 @@ export default async function ClientPortalPage() {
           <span className="text-lg">🔍</span>
           <div>
             <p className="text-sm font-medium text-blue-300">Transparence totale</p>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-slate-500">
               Toutes les données sont mises à jour en temps réel. Suivi qualité à J+30, J+90, J+180, J+365.
             </p>
           </div>
@@ -101,7 +101,7 @@ export default async function ClientPortalPage() {
       <div className="space-y-4">
         <h2 className="text-lg font-semibold">Vos campagnes</h2>
         {campaigns.length === 0 ? (
-          <p className="text-gray-500">Aucune campagne trouvée</p>
+          <p className="text-slate-400">Aucune campagne trouvée</p>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {campaigns.map((campaign) => {
@@ -112,7 +112,7 @@ export default async function ClientPortalPage() {
                 : 0
 
               return (
-                <div key={campaign.id} className="p-5 rounded-xl border border-white/10 bg-white/[0.02]">
+                <div key={campaign.id} className="p-5 rounded-xl border border-slate-200 bg-white/[0.02]">
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="font-semibold">{campaign.name}</h3>
                     <StatusBadge status={campaign.status} />
@@ -120,22 +120,22 @@ export default async function ClientPortalPage() {
 
                   <div className="grid grid-cols-3 gap-3 mb-4">
                     <div>
-                      <p className="text-xs text-gray-400">Adhésions</p>
+                      <p className="text-xs text-slate-500">Adhésions</p>
                       <p className="text-lg font-bold">{campaign.adhesions.length}</p>
                     </div>
                     <div>
-                      <p className="text-xs text-gray-400">Validées</p>
+                      <p className="text-xs text-slate-500">Validées</p>
                       <p className="text-lg font-bold text-green-400">{campValidated.length}</p>
                     </div>
                     <div>
-                      <p className="text-xs text-gray-400">Attrition</p>
+                      <p className="text-xs text-slate-500">Attrition</p>
                       <p className={`text-lg font-bold ${campAttrition > 0.15 ? "text-red-400" : "text-green-400"}`}>
                         {(campAttrition * 100).toFixed(0)}%
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between text-xs text-gray-500">
+                  <div className="flex items-center justify-between text-xs text-slate-400">
                     <span>{campaign._count.missions} missions</span>
                     <span>
                       {new Date(campaign.startDate).toLocaleDateString("fr-FR")}
@@ -151,16 +151,16 @@ export default async function ClientPortalPage() {
 
       {/* Monthly performance */}
       {monthlyData.size > 0 && (
-        <div className="border border-white/10 rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+        <div className="border border-slate-200 rounded-xl overflow-hidden">
+          <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
             <h2 className="text-sm font-medium">Performance mensuelle</h2>
           </div>
           <table className="w-full text-sm">
             <thead className="bg-white/[0.02] border-b border-white/5">
               <tr>
-                <th className="text-left px-4 py-2 font-medium text-gray-400">Mois</th>
-                <th className="text-right px-4 py-2 font-medium text-gray-400">Adhésions</th>
-                <th className="text-right px-4 py-2 font-medium text-gray-400">Investissement</th>
+                <th className="text-left px-4 py-2 font-medium text-slate-500">Mois</th>
+                <th className="text-right px-4 py-2 font-medium text-slate-500">Adhésions</th>
+                <th className="text-right px-4 py-2 font-medium text-slate-500">Investissement</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
@@ -177,8 +177,8 @@ export default async function ClientPortalPage() {
       )}
 
       {/* Quality details */}
-      <div className="border border-white/10 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+      <div className="border border-slate-200 rounded-xl overflow-hidden">
+        <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
           <h2 className="text-sm font-medium">Suivi qualité — Checkpoints</h2>
         </div>
         <div className="p-4">
@@ -209,10 +209,10 @@ export default async function ClientPortalPage() {
 
       {/* Export */}
       <div className="flex gap-3">
-        <button className="px-4 py-2 rounded-lg border border-white/10 text-sm text-gray-300 hover:bg-white/[0.05] transition-colors">
+        <button className="px-4 py-2 rounded-lg border border-slate-200 text-sm text-slate-600 hover:bg-slate-50 transition-colors">
           📊 Exporter rapport (CSV)
         </button>
-        <button className="px-4 py-2 rounded-lg border border-white/10 text-sm text-gray-300 hover:bg-white/[0.05] transition-colors">
+        <button className="px-4 py-2 rounded-lg border border-slate-200 text-sm text-slate-600 hover:bg-slate-50 transition-colors">
           📄 Rapport RSE (PDF)
         </button>
       </div>
@@ -222,8 +222,8 @@ export default async function ClientPortalPage() {
 
 function KpiCard({ label, value, color }: { label: string; value: string; color?: string }) {
   return (
-    <div className="p-4 rounded-xl border border-white/10 bg-white/[0.03]">
-      <p className="text-xs text-gray-400">{label}</p>
+    <div className="p-4 rounded-xl border border-slate-200 bg-white">
+      <p className="text-xs text-slate-500">{label}</p>
       <p className={`text-xl font-bold mt-1 ${color || ""}`}>{value}</p>
     </div>
   )
@@ -232,7 +232,7 @@ function KpiCard({ label, value, color }: { label: string; value: string; color?
 function StatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
     ACTIVE: "bg-green-500/10 text-green-400 border-green-500/20",
-    DRAFT: "bg-gray-500/10 text-gray-400 border-gray-500/20",
+    DRAFT: "bg-gray-500/10 text-slate-500 border-gray-500/20",
     PAUSED: "bg-yellow-500/10 text-yellow-400 border-yellow-500/20",
     COMPLETED: "bg-blue-500/10 text-blue-400 border-blue-500/20",
   }
@@ -248,9 +248,9 @@ function CheckpointCard({ label, value, total }: { label: string; value: number;
   const color = pct >= 80 ? "text-green-400" : pct >= 50 ? "text-yellow-400" : "text-red-400"
   return (
     <div className="p-3 rounded-lg border border-white/5 bg-white/[0.02]">
-      <p className="text-xs text-gray-400">{label}</p>
+      <p className="text-xs text-slate-500">{label}</p>
       <p className={`text-2xl font-bold mt-1 ${color}`}>{pct}%</p>
-      <p className="text-[10px] text-gray-500 mt-1">{value}/{total}</p>
+      <p className="text-[10px] text-slate-400 mt-1">{value}/{total}</p>
     </div>
   )
 }

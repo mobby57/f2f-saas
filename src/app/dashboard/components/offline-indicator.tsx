@@ -29,7 +29,7 @@ export function OfflineIndicator() {
         </div>
       )}
       {isOnline && pendingCount > 0 && (
-        <div className="bg-blue-500/90 text-white text-center py-1.5 text-xs font-medium">
+        <div className="bg-blue-500/90 text-slate-800 text-center py-1.5 text-xs font-medium">
           🔄 Synchronisation en cours — {pendingCount} adhésion{pendingCount > 1 ? "s" : ""} en attente
         </div>
       )}

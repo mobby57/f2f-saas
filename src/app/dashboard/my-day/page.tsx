@@ -38,25 +38,25 @@ export default async function MyDayPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-bold">Ma journée</h1>
-          <p className="text-sm text-gray-400 mt-0.5">
+          <p className="text-sm text-slate-500 mt-0.5">
             {today.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}
           </p>
         </div>
         <Link
           href="/dashboard/adhesions/new"
-          className="px-4 py-2.5 rounded-lg bg-blue-500 text-white text-sm font-medium hover:bg-blue-600 transition-colors"
+          className="px-4 py-2.5 rounded-lg bg-blue-500 text-slate-800 text-sm font-medium hover:bg-blue-600 transition-colors"
         >
           + Adhésion
         </Link>
       </div>
 
       {/* Objectif progress */}
-      <div className="p-5 rounded-xl border border-white/10 bg-white/[0.03]">
+      <div className="p-5 rounded-xl border border-slate-200 bg-white">
         <div className="flex items-center justify-between mb-3">
-          <span className="text-sm text-gray-400">Objectif du jour</span>
+          <span className="text-sm text-slate-500">Objectif du jour</span>
           <span className="text-sm font-medium">{validated}/{dailyTarget}</span>
         </div>
-        <div className="w-full h-3 rounded-full bg-white/10 overflow-hidden">
+        <div className="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
           <div
             className={`h-full rounded-full transition-all duration-500 ${
               progressPercent >= 100 ? "bg-green-500" : progressPercent >= 60 ? "bg-blue-500" : "bg-yellow-500"
@@ -81,25 +81,25 @@ export default async function MyDayPage() {
       </div>
 
       {/* Revenu généré */}
-      <div className="p-4 rounded-xl border border-white/10 bg-white/[0.03] flex items-center justify-between">
+      <div className="p-4 rounded-xl border border-slate-200 bg-white flex items-center justify-between">
         <div>
-          <p className="text-sm text-gray-400">Revenu généré aujourd&apos;hui</p>
+          <p className="text-sm text-slate-500">Revenu généré aujourd&apos;hui</p>
           <p className="text-2xl font-bold mt-1">{(validated * 260).toLocaleString("fr-FR")} €</p>
         </div>
         <div className="text-right">
-          <p className="text-xs text-gray-500">Marge agence</p>
+          <p className="text-xs text-slate-400">Marge agence</p>
           <p className="text-lg font-semibold text-green-400">{(validated * 30).toLocaleString("fr-FR")} €</p>
         </div>
       </div>
 
       {/* Liste adhésions du jour */}
-      <div className="border border-white/10 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+      <div className="border border-slate-200 rounded-xl overflow-hidden">
+        <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
           <h2 className="text-sm font-medium">Adhésions du jour ({total})</h2>
         </div>
         {todayAdhesions.length === 0 ? (
           <div className="p-8 text-center">
-            <p className="text-gray-500 text-sm">Aucune adhésion aujourd&apos;hui</p>
+            <p className="text-slate-400 text-sm">Aucune adhésion aujourd&apos;hui</p>
             <Link
               href="/dashboard/adhesions/new"
               className="inline-block mt-3 text-sm text-blue-400 hover:text-blue-300"
@@ -113,7 +113,7 @@ export default async function MyDayPage() {
               <div key={a.id} className="px-4 py-3 flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium">{a.donorFirstName} {a.donorLastName}</p>
-                  <p className="text-xs text-gray-500">{a.campaign.client} · {a.monthlyAmount}€/mois</p>
+                  <p className="text-xs text-slate-400">{a.campaign.client} · {a.monthlyAmount}€/mois</p>
                 </div>
                 <StatusPill status={a.status} />
               </div>
@@ -127,9 +127,9 @@ export default async function MyDayPage() {
 
 function MiniKpi({ label, value, color }: { label: string; value: number | string; color: string }) {
   return (
-    <div className="p-3 rounded-lg border border-white/10 bg-white/[0.03] text-center">
+    <div className="p-3 rounded-lg border border-slate-200 bg-white text-center">
       <p className={`text-xl font-bold ${color}`}>{value}</p>
-      <p className="text-xs text-gray-500 mt-0.5">{label}</p>
+      <p className="text-xs text-slate-400 mt-0.5">{label}</p>
     </div>
   )
 }
@@ -139,7 +139,7 @@ function StatusPill({ status }: { status: string }) {
     VALIDATED: { bg: "bg-green-500/10", text: "text-green-400", label: "Validée" },
     PENDING: { bg: "bg-yellow-500/10", text: "text-yellow-400", label: "En attente" },
     REJECTED: { bg: "bg-red-500/10", text: "text-red-400", label: "Rejetée" },
-    CANCELLED: { bg: "bg-gray-500/10", text: "text-gray-400", label: "Annulée" },
+    CANCELLED: { bg: "bg-gray-500/10", text: "text-slate-500", label: "Annulée" },
   }
   const { bg, text, label } = config[status] ?? config.PENDING
   return (

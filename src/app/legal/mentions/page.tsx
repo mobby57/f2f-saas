@@ -1,10 +1,10 @@
 export default function MentionsLegalesPage() {
   return (
-    <div className="min-h-screen bg-[#0b0f19] text-white">
+    <div className="min-h-screen bg-slate-50 text-white">
       <div className="max-w-3xl mx-auto px-6 py-16">
         <h1 className="text-3xl font-bold mb-8">Mentions légales</h1>
 
-        <div className="space-y-8 text-sm text-gray-300 leading-relaxed">
+        <div className="space-y-8 text-sm text-slate-600 leading-relaxed">
           <Section title="Éditeur du site">
             <p>F2F Manager SAS</p>
             <p>Adresse : [Adresse du siège social]</p>

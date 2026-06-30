@@ -29,7 +29,7 @@ export default async function AdhesionsPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Adhésions</h1>
-          <p className="text-sm text-gray-400 mt-1">
+          <p className="text-sm text-slate-500 mt-1">
             Suivi des adhésions terrain et validation
           </p>
         </div>
@@ -51,20 +51,20 @@ export default async function AdhesionsPage() {
 
       {/* Table */}
       {adhesions.length === 0 ? (
-        <div className="text-center py-12 border border-dashed border-white/10 rounded-xl">
-          <p className="text-gray-400">Aucune adhésion pour le moment</p>
+        <div className="text-center py-12 border border-dashed border-slate-200 rounded-xl">
+          <p className="text-slate-500">Aucune adhésion pour le moment</p>
         </div>
       ) : (
-        <div className="border border-white/10 rounded-xl overflow-hidden">
+        <div className="border border-slate-200 rounded-xl overflow-hidden">
           <table className="w-full text-sm">
-            <thead className="bg-white/[0.03] border-b border-white/10">
+            <thead className="bg-white border-b border-slate-200">
               <tr>
-                <th className="text-left px-4 py-3 font-medium text-gray-400">Donateur</th>
-                <th className="text-left px-4 py-3 font-medium text-gray-400">Campagne</th>
-                <th className="text-left px-4 py-3 font-medium text-gray-400">Collecteur</th>
-                <th className="text-right px-4 py-3 font-medium text-gray-400">Montant</th>
-                <th className="text-left px-4 py-3 font-medium text-gray-400">Statut</th>
-                <th className="text-left px-4 py-3 font-medium text-gray-400">Date</th>
+                <th className="text-left px-4 py-3 font-medium text-slate-500">Donateur</th>
+                <th className="text-left px-4 py-3 font-medium text-slate-500">Campagne</th>
+                <th className="text-left px-4 py-3 font-medium text-slate-500">Collecteur</th>
+                <th className="text-right px-4 py-3 font-medium text-slate-500">Montant</th>
+                <th className="text-left px-4 py-3 font-medium text-slate-500">Statut</th>
+                <th className="text-left px-4 py-3 font-medium text-slate-500">Date</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
@@ -74,17 +74,17 @@ export default async function AdhesionsPage() {
                     <p className="font-medium">
                       {adhesion.donorFirstName} {adhesion.donorLastName}
                     </p>
-                    <p className="text-xs text-gray-500">{adhesion.donorEmail}</p>
+                    <p className="text-xs text-slate-400">{adhesion.donorEmail}</p>
                   </td>
-                  <td className="px-4 py-3 text-gray-300">{adhesion.campaign.name}</td>
-                  <td className="px-4 py-3 text-gray-300">{adhesion.recruiter.name}</td>
-                  <td className="px-4 py-3 text-right text-gray-300">
+                  <td className="px-4 py-3 text-slate-600">{adhesion.campaign.name}</td>
+                  <td className="px-4 py-3 text-slate-600">{adhesion.recruiter.name}</td>
+                  <td className="px-4 py-3 text-right text-slate-600">
                     {adhesion.monthlyAmount} €/mois
                   </td>
                   <td className="px-4 py-3">
                     <StatusBadge status={adhesion.status} />
                   </td>
-                  <td className="px-4 py-3 text-gray-500 text-xs">
+                  <td className="px-4 py-3 text-slate-400 text-xs">
                     {new Date(adhesion.createdAt).toLocaleDateString("fr-FR")}
                   </td>
                 </tr>
@@ -107,8 +107,8 @@ function StatCard({
   color?: string
 }) {
   return (
-    <div className="p-4 rounded-xl border border-white/10 bg-white/[0.03]">
-      <p className="text-xs text-gray-400">{label}</p>
+    <div className="p-4 rounded-xl border border-slate-200 bg-white">
+      <p className="text-xs text-slate-500">{label}</p>
       <p className={`text-xl font-bold mt-1 ${color || ""}`}>{value}</p>
     </div>
   )
@@ -119,7 +119,7 @@ function StatusBadge({ status }: { status: string }) {
     VALIDATED: "bg-green-500/10 text-green-400 border-green-500/20",
     PENDING: "bg-yellow-500/10 text-yellow-400 border-yellow-500/20",
     REJECTED: "bg-red-500/10 text-red-400 border-red-500/20",
-    CANCELLED: "bg-gray-500/10 text-gray-400 border-gray-500/20",
+    CANCELLED: "bg-gray-500/10 text-slate-500 border-gray-500/20",
   }
   const labels: Record<string, string> = {
     VALIDATED: "Validée",

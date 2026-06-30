@@ -3,12 +3,12 @@ export default function StrategiePage() {
     <div className="space-y-10 max-w-4xl">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Stratégie AO &amp; Business</h1>
-        <p className="text-gray-400 mt-1">Positionnement, argumentaire et plan de conquête</p>
+        <p className="text-slate-500 mt-1">Positionnement, argumentaire et plan de conquête</p>
       </div>
 
       {/* Positionnement */}
       <Section title="🎯 Positionnement concurrentiel">
-        <blockquote className="border-l-2 border-blue-500 pl-4 italic text-gray-300">
+        <blockquote className="border-l-2 border-blue-500 pl-4 italic text-slate-600">
           Nous ne pilotons pas uniquement le volume d&apos;adhésions, mais leur qualité dans la durée.
         </blockquote>
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -37,7 +37,7 @@ export default function StrategiePage() {
 
       {/* Argumentaire AO */}
       <Section title="📄 Argumentaire AO (prêt à coller)">
-        <div className="space-y-4 text-sm text-gray-300">
+        <div className="space-y-4 text-sm text-slate-600">
           <ArgBlock
             title="Phrase d'ouverture"
             content="Notre solution repose sur une exécution terrain maîtrisée, une conformité stricte RGPD, et un pilotage de la qualité des adhésions dans le temps, permettant d'assurer une performance durable et mesurable."
@@ -84,10 +84,10 @@ export default function StrategiePage() {
 
       {/* Stratégie AO */}
       <Section title="💰 Gagner les AO (méthode)">
-        <div className="rounded-xl border border-white/10 overflow-hidden">
+        <div className="rounded-xl border border-slate-200 overflow-hidden">
           <table className="w-full text-sm">
-            <thead className="bg-white/5">
-              <tr className="text-left text-gray-400">
+            <thead className="bg-slate-50">
+              <tr className="text-left text-slate-500">
                 <th className="px-4 py-3">Critère AO</th>
                 <th className="px-4 py-3">Réponse F2F Manager</th>
                 <th className="px-4 py-3">Avantage</th>
@@ -109,25 +109,25 @@ export default function StrategiePage() {
       {/* Vendre le logiciel */}
       <Section title="🧠 Double business model">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-5 rounded-xl border border-white/10 bg-white/[0.02]">
+          <div className="p-5 rounded-xl border border-slate-200 bg-white/[0.02]">
             <h4 className="font-bold text-blue-400">1. Prestataire F2F</h4>
-            <p className="text-sm text-gray-400 mt-2">
+            <p className="text-sm text-slate-500 mt-2">
               Répondre aux AO, exécuter le terrain, facturer 260€/adhésion.
               Marge directe 30€/adhésion + qualité premium.
             </p>
-            <p className="text-xs text-gray-500 mt-3">Revenu : 100 adhésions × 260€ = 26 000€/mois</p>
+            <p className="text-xs text-slate-400 mt-3">Revenu : 100 adhésions × 260€ = 26 000€/mois</p>
           </div>
-          <div className="p-5 rounded-xl border border-white/10 bg-white/[0.02]">
+          <div className="p-5 rounded-xl border border-slate-200 bg-white/[0.02]">
             <h4 className="font-bold text-green-400">2. Éditeur SaaS</h4>
-            <p className="text-sm text-gray-400 mt-2">
+            <p className="text-sm text-slate-500 mt-2">
               Vendre la plateforme à d&apos;autres agences F2F et directement aux ONG.
               Récurrent, scalable, valorisable.
             </p>
-            <p className="text-xs text-gray-500 mt-3">Revenu : 10 clients × 800€ MRR = 8 000€/mois</p>
+            <p className="text-xs text-slate-400 mt-3">Revenu : 10 clients × 800€ MRR = 8 000€/mois</p>
           </div>
         </div>
-        <p className="text-sm text-gray-400 mt-4">
-          <strong className="text-white">Potentiel combiné :</strong> 34 000€/mois dès M6 (408 000€ ARR).
+        <p className="text-sm text-slate-500 mt-4">
+          <strong className="text-slate-800">Potentiel combiné :</strong> 34 000€/mois dès M6 (408 000€ ARR).
           Le SaaS crée une valeur patrimoniale (multiple 5-10x ARR à la revente).
         </p>
       </Section>
@@ -152,7 +152,7 @@ function DiffCard({ title, items, negative }: { title: string; items: string[]; 
         {items.map((item) => (
           <li key={item} className="flex items-start gap-1.5">
             <span className={negative ? "text-red-400" : "text-green-400"}>{negative ? "✗" : "✓"}</span>
-            <span className="text-gray-300">{item}</span>
+            <span className="text-slate-600">{item}</span>
           </li>
         ))}
       </ul>
@@ -177,7 +177,7 @@ function Phase({ phase, title, items }: { phase: string; title: string; items: s
       </div>
       <div>
         <p className="font-medium">{title}</p>
-        <ul className="mt-1 space-y-1 text-sm text-gray-400">
+        <ul className="mt-1 space-y-1 text-sm text-slate-500">
           {items.map((item) => <li key={item}>• {item}</li>)}
         </ul>
       </div>
@@ -189,7 +189,7 @@ function AORow({ criteria, response, advantage }: { criteria: string; response: 
   return (
     <tr className="hover:bg-white/[0.02]">
       <td className="px-4 py-3 font-medium">{criteria}</td>
-      <td className="px-4 py-3 text-gray-300">{response}</td>
+      <td className="px-4 py-3 text-slate-600">{response}</td>
       <td className="px-4 py-3 text-green-400 text-xs">{advantage}</td>
     </tr>
   )

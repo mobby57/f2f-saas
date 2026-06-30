@@ -11,7 +11,7 @@ export default function SimulationPage() {
     <div className="space-y-10">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Simulation Marge</h1>
-        <p className="text-gray-400 mt-1">3 scénarios : conservateur, optimiste, stressé</p>
+        <p className="text-slate-500 mt-1">3 scénarios : conservateur, optimiste, stressé</p>
       </div>
 
       {/* Comparaison rapide */}
@@ -37,10 +37,10 @@ export default function SimulationPage() {
       {/* Détail scénario optimiste */}
       <div>
         <h2 className="text-xl font-bold mb-4">Détail — Scénario Optimiste</h2>
-        <div className="rounded-xl border border-white/10 overflow-hidden">
+        <div className="rounded-xl border border-slate-200 overflow-hidden">
           <table className="w-full text-sm">
-            <thead className="bg-white/5">
-              <tr className="text-left text-gray-400">
+            <thead className="bg-slate-50">
+              <tr className="text-left text-slate-500">
                 <th className="px-4 py-3">Poste</th>
                 <th className="px-4 py-3 text-right">Par adhésion</th>
                 <th className="px-4 py-3 text-right">Mensuel</th>
@@ -89,8 +89,8 @@ export default function SimulationPage() {
               { label: "Pénalité/adhésion", value: `${i.penaltyPerAdhesion} €` },
             ]
             return items.map((item) => (
-              <div key={item.label} className="p-3 rounded-lg border border-white/10 bg-white/[0.02]">
-                <p className="text-xs text-gray-400">{item.label}</p>
+              <div key={item.label} className="p-3 rounded-lg border border-slate-200 bg-white/[0.02]">
+                <p className="text-xs text-slate-500">{item.label}</p>
                 <p className="font-medium mt-1">{item.value}</p>
               </div>
             ))
@@ -104,7 +104,7 @@ export default function SimulationPage() {
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between">
-      <span className="text-gray-400">{label}</span>
+      <span className="text-slate-500">{label}</span>
       <span className="font-medium">{value}</span>
     </div>
   )

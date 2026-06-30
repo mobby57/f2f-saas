@@ -18,7 +18,7 @@ export default async function NewAdhesionPage() {
     <div>
       <div className="mb-8">
         <h1 className="text-xl font-bold">Nouvelle adhésion</h1>
-        <p className="text-sm text-gray-400 mt-1">3 étapes — formulaire terrain rapide</p>
+        <p className="text-sm text-slate-500 mt-1">3 étapes — formulaire terrain rapide</p>
       </div>
 
       <AdhesionForm campaigns={campaigns} />

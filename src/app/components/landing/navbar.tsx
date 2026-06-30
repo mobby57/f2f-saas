@@ -13,15 +13,15 @@ export function Navbar() {
               F2F<span className="text-blue-400">OS</span>
             </span>
           </Link>
-          <nav className="hidden md:flex items-center gap-6 text-sm text-gray-400" aria-label="Navigation principale">
-            <a href="#product" className="hover:text-white transition-colors">Produit</a>
-            <a href="#features" className="hover:text-white transition-colors">Fonctionnalités</a>
-            <a href="#pricing" className="hover:text-white transition-colors">Tarifs</a>
-            <a href="#how" className="hover:text-white transition-colors">Comment ça marche</a>
+          <nav className="hidden md:flex items-center gap-6 text-sm text-slate-500" aria-label="Navigation principale">
+            <a href="#product" className="hover:text-slate-900 transition-colors">Produit</a>
+            <a href="#features" className="hover:text-slate-900 transition-colors">Fonctionnalités</a>
+            <a href="#pricing" className="hover:text-slate-900 transition-colors">Tarifs</a>
+            <a href="#how" className="hover:text-slate-900 transition-colors">Comment ça marche</a>
           </nav>
         </div>
         <div className="flex items-center gap-3">
-          <Link href="/login" className="hidden sm:inline-flex text-sm text-gray-400 hover:text-white transition-colors px-3 py-2">
+          <Link href="/login" className="hidden sm:inline-flex text-sm text-slate-500 hover:text-slate-900 transition-colors px-3 py-2">
             Se connecter
           </Link>
           <Link

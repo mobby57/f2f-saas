@@ -40,17 +40,17 @@ export default async function NewCampaignPage() {
     <div className="max-w-2xl space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Nouvelle campagne</h1>
-        <p className="text-sm text-gray-400 mt-1">
+        <p className="text-sm text-slate-500 mt-1">
           Configurez les paramètres de votre campagne terrain
         </p>
       </div>
 
       <form action={createCampaign} className="space-y-6">
-        <div className="space-y-4 p-6 rounded-xl border border-white/10 bg-white/[0.02]">
-          <h2 className="text-sm font-medium text-gray-300">Informations générales</h2>
+        <div className="space-y-4 p-6 rounded-xl border border-slate-200 bg-white/[0.02]">
+          <h2 className="text-sm font-medium text-slate-600">Informations générales</h2>
 
           <div className="space-y-2">
-            <label htmlFor="name" className="block text-sm text-gray-400">
+            <label htmlFor="name" className="block text-sm text-slate-500">
               Nom de la campagne
             </label>
             <input
@@ -59,12 +59,12 @@ export default async function NewCampaignPage() {
               type="text"
               required
               placeholder="ex: Greenpeace France Q1 2027"
-              className="w-full px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50"
+              className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50"
             />
           </div>
 
           <div className="space-y-2">
-            <label htmlFor="client" className="block text-sm text-gray-400">
+            <label htmlFor="client" className="block text-sm text-slate-500">
               Client (ONG)
             </label>
             <input
@@ -73,12 +73,12 @@ export default async function NewCampaignPage() {
               type="text"
               required
               placeholder="ex: Greenpeace France"
-              className="w-full px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50"
+              className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50"
             />
           </div>
 
           <div className="space-y-2">
-            <label htmlFor="budget" className="block text-sm text-gray-400">
+            <label htmlFor="budget" className="block text-sm text-slate-500">
               Budget (€)
             </label>
             <input
@@ -89,17 +89,17 @@ export default async function NewCampaignPage() {
               min="0"
               step="100"
               placeholder="500000"
-              className="w-full px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50"
+              className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50"
             />
           </div>
         </div>
 
-        <div className="space-y-4 p-6 rounded-xl border border-white/10 bg-white/[0.02]">
-          <h2 className="text-sm font-medium text-gray-300">Dates</h2>
+        <div className="space-y-4 p-6 rounded-xl border border-slate-200 bg-white/[0.02]">
+          <h2 className="text-sm font-medium text-slate-600">Dates</h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <label htmlFor="startDate" className="block text-sm text-gray-400">
+              <label htmlFor="startDate" className="block text-sm text-slate-500">
                 Date de début
               </label>
               <input
@@ -107,18 +107,18 @@ export default async function NewCampaignPage() {
                 name="startDate"
                 type="date"
                 required
-                className="w-full px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50"
+                className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50"
               />
             </div>
             <div className="space-y-2">
-              <label htmlFor="endDate" className="block text-sm text-gray-400">
+              <label htmlFor="endDate" className="block text-sm text-slate-500">
                 Date de fin (optionnel)
               </label>
               <input
                 id="endDate"
                 name="endDate"
                 type="date"
-                className="w-full px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50"
+                className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50"
               />
             </div>
           </div>
@@ -133,7 +133,7 @@ export default async function NewCampaignPage() {
           </button>
           <Link
             href="/dashboard/campaigns"
-            className="px-5 py-2.5 rounded-lg border border-white/10 text-sm text-gray-300 hover:bg-white/[0.05] transition-colors"
+            className="px-5 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-600 hover:bg-slate-50 transition-colors"
           >
             Annuler
           </Link>

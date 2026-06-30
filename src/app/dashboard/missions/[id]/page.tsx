@@ -95,19 +95,19 @@ export default async function MissionDetailPage({
   return (
     <div className="space-y-6">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-sm text-gray-400">
-        <Link href="/dashboard/missions" className="hover:text-white transition-colors">
+      <div className="flex items-center gap-2 text-sm text-slate-500">
+        <Link href="/dashboard/missions" className="hover:text-slate-900 transition-colors">
           Missions
         </Link>
         <span>/</span>
-        <span className="text-white">{mission.location}</span>
+        <span className="text-slate-800">{mission.location}</span>
       </div>
 
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">{mission.location}</h1>
-          <p className="text-sm text-gray-400 mt-1">
+          <p className="text-sm text-slate-500 mt-1">
             {new Date(mission.date).toLocaleDateString("fr-FR", {
               weekday: "long",
               day: "numeric",
@@ -135,7 +135,7 @@ export default async function MissionDetailPage({
               <form action={checkin}>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg bg-green-600 text-sm font-medium text-white hover:bg-green-700 transition-colors"
+                  className="px-4 py-2 rounded-lg bg-green-600 text-sm font-medium text-slate-800 hover:bg-green-700 transition-colors"
                 >
                   ✓ Check-in
                 </button>
@@ -144,7 +144,7 @@ export default async function MissionDetailPage({
               <form action={checkout}>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg bg-orange-600 text-sm font-medium text-white hover:bg-orange-700 transition-colors"
+                  className="px-4 py-2 rounded-lg bg-orange-600 text-sm font-medium text-slate-800 hover:bg-orange-700 transition-colors"
                 >
                   ✕ Check-out
                 </button>
@@ -171,7 +171,7 @@ export default async function MissionDetailPage({
                 type="submit"
                 name="status"
                 value="COMPLETED"
-                className="px-4 py-2 rounded-lg bg-green-600 text-sm font-medium text-white hover:bg-green-700 transition-colors"
+                className="px-4 py-2 rounded-lg bg-green-600 text-sm font-medium text-slate-800 hover:bg-green-700 transition-colors"
               >
                 ✓ Terminer
               </button>
@@ -192,12 +192,12 @@ export default async function MissionDetailPage({
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Check-ins timeline */}
-        <div className="border border-white/10 rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+        <div className="border border-slate-200 rounded-xl overflow-hidden">
+          <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
             <h2 className="text-sm font-medium">Présences</h2>
           </div>
           {mission.checkins.length === 0 ? (
-            <p className="p-4 text-sm text-gray-500">Aucun check-in enregistré</p>
+            <p className="p-4 text-sm text-slate-400">Aucun check-in enregistré</p>
           ) : (
             <div className="divide-y divide-white/5">
               {mission.checkins.map((checkin) => (
@@ -208,7 +208,7 @@ export default async function MissionDetailPage({
                     </div>
                     <div>
                       <p className="text-sm font-medium">{checkin.user.name}</p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-slate-400">
                         Arrivée : {new Date(checkin.checkInAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}
                       </p>
                     </div>
@@ -229,8 +229,8 @@ export default async function MissionDetailPage({
         </div>
 
         {/* Team members expected */}
-        <div className="border border-white/10 rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+        <div className="border border-slate-200 rounded-xl overflow-hidden">
+          <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
             <h2 className="text-sm font-medium">
               Équipe attendue ({mission.team.members.length})
             </h2>
@@ -243,7 +243,7 @@ export default async function MissionDetailPage({
               return (
                 <div key={member.id} className="px-4 py-3 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold">
+                    <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs font-bold">
                       {member.name.charAt(0)}
                     </div>
                     <p className="text-sm">{member.name}</p>
@@ -251,7 +251,7 @@ export default async function MissionDetailPage({
                   {memberCheckin ? (
                     <span className="text-xs text-green-400">✓ Présent</span>
                   ) : (
-                    <span className="text-xs text-gray-500">—</span>
+                    <span className="text-xs text-slate-400">—</span>
                   )}
                 </div>
               )
@@ -265,8 +265,8 @@ export default async function MissionDetailPage({
 
 function InfoCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="p-4 rounded-xl border border-white/10 bg-white/[0.03]">
-      <p className="text-xs text-gray-400">{label}</p>
+    <div className="p-4 rounded-xl border border-slate-200 bg-white">
+      <p className="text-xs text-slate-500">{label}</p>
       <p className="text-sm font-medium mt-1">{value}</p>
     </div>
   )
@@ -274,7 +274,7 @@ function InfoCard({ label, value }: { label: string; value: string }) {
 
 function StatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
-    PLANNED: "bg-gray-500/10 text-gray-400 border-gray-500/20",
+    PLANNED: "bg-gray-500/10 text-slate-500 border-gray-500/20",
     IN_PROGRESS: "bg-blue-500/10 text-blue-400 border-blue-500/20",
     COMPLETED: "bg-green-500/10 text-green-400 border-green-500/20",
     CANCELLED: "bg-red-500/10 text-red-400 border-red-500/20",

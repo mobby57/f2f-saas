@@ -63,7 +63,7 @@ export default async function PerformancePage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Performance</h1>
-        <p className="text-sm text-gray-400 mt-1">Classement et métriques collecteurs</p>
+        <p className="text-sm text-slate-500 mt-1">Classement et métriques collecteurs</p>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -73,31 +73,31 @@ export default async function PerformancePage() {
         <Kpi label="Marge" value={`${(performance.reduce((s, p) => s + p.validated, 0) * 30).toLocaleString("fr-FR")} €`} />
       </div>
 
-      <div className="border border-white/10 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+      <div className="border border-slate-200 rounded-xl overflow-hidden">
+        <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
           <h2 className="text-sm font-medium">🏆 Classement</h2>
         </div>
         <table className="w-full text-sm">
           <thead className="bg-white/[0.02] border-b border-white/5">
             <tr>
-              <th className="text-left px-4 py-2 font-medium text-gray-400">#</th>
-              <th className="text-left px-4 py-2 font-medium text-gray-400">Collecteur</th>
-              <th className="text-left px-4 py-2 font-medium text-gray-400">Équipe</th>
-              <th className="text-right px-4 py-2 font-medium text-gray-400">Ce mois</th>
-              <th className="text-right px-4 py-2 font-medium text-gray-400">Total</th>
-              <th className="text-right px-4 py-2 font-medium text-gray-400">Conversion</th>
-              <th className="text-right px-4 py-2 font-medium text-gray-400">Qualité</th>
-              <th className="text-right px-4 py-2 font-medium text-gray-400">Revenue</th>
+              <th className="text-left px-4 py-2 font-medium text-slate-500">#</th>
+              <th className="text-left px-4 py-2 font-medium text-slate-500">Collecteur</th>
+              <th className="text-left px-4 py-2 font-medium text-slate-500">Équipe</th>
+              <th className="text-right px-4 py-2 font-medium text-slate-500">Ce mois</th>
+              <th className="text-right px-4 py-2 font-medium text-slate-500">Total</th>
+              <th className="text-right px-4 py-2 font-medium text-slate-500">Conversion</th>
+              <th className="text-right px-4 py-2 font-medium text-slate-500">Qualité</th>
+              <th className="text-right px-4 py-2 font-medium text-slate-500">Revenue</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-white/5">
             {performance.map((r, i) => (
               <tr key={r.id} className="hover:bg-white/[0.02]">
                 <td className="px-4 py-3">
-                  <span className={`font-bold ${i === 0 ? "text-yellow-400" : i === 1 ? "text-gray-300" : i === 2 ? "text-orange-400" : "text-gray-500"}`}>{i + 1}</span>
+                  <span className={`font-bold ${i === 0 ? "text-yellow-400" : i === 1 ? "text-slate-600" : i === 2 ? "text-orange-400" : "text-slate-400"}`}>{i + 1}</span>
                 </td>
                 <td className="px-4 py-3 font-medium">{r.name}</td>
-                <td className="px-4 py-3 text-gray-400">{r.team}</td>
+                <td className="px-4 py-3 text-slate-500">{r.team}</td>
                 <td className="px-4 py-3 text-right">{r.monthAdhesions}</td>
                 <td className="px-4 py-3 text-right">{r.validated}/{r.total}</td>
                 <td className="px-4 py-3 text-right">
@@ -122,8 +122,8 @@ export default async function PerformancePage() {
 
 function Kpi({ label, value }: { label: string; value: string }) {
   return (
-    <div className="p-4 rounded-xl border border-white/10 bg-white/[0.03]">
-      <p className="text-xs text-gray-400">{label}</p>
+    <div className="p-4 rounded-xl border border-slate-200 bg-white">
+      <p className="text-xs text-slate-500">{label}</p>
       <p className="text-xl font-bold mt-1">{value}</p>
     </div>
   )

@@ -47,7 +47,7 @@ export default async function QualityPage() {
     <div className="space-y-8">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Quality Engine</h1>
-        <p className="text-gray-400 mt-1">Scoring attrition et suivi qualité</p>
+        <p className="text-slate-500 mt-1">Scoring attrition et suivi qualité</p>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -60,15 +60,15 @@ export default async function QualityPage() {
       {/* Mobile cards */}
       <div className="block lg:hidden space-y-3">
         {details.map((d) => (
-          <div key={d.id} className="p-4 rounded-xl border border-white/10 bg-white/[0.02]">
+          <div key={d.id} className="p-4 rounded-xl border border-slate-200 bg-white/[0.02]">
             <div className="flex justify-between items-start">
               <div>
                 <p className="font-medium">{d.donorFirstName} {d.donorLastName}</p>
-                <p className="text-xs text-gray-400">{d.recruiter.name} • {d.campaign.name}</p>
+                <p className="text-xs text-slate-500">{d.recruiter.name} • {d.campaign.name}</p>
               </div>
               <RiskBadge risk={d.risk} />
             </div>
-            <div className="flex gap-4 mt-3 text-xs text-gray-400">
+            <div className="flex gap-4 mt-3 text-xs text-slate-500">
               <span>Survival: {(d.survivalRate * 100).toFixed(0)}%</span>
               <span>Coût: {d.adjustedCost.toFixed(0)} €</span>
             </div>
@@ -77,10 +77,10 @@ export default async function QualityPage() {
       </div>
 
       {/* Desktop table */}
-      <div className="hidden lg:block rounded-xl border border-white/10 overflow-hidden">
+      <div className="hidden lg:block rounded-xl border border-slate-200 overflow-hidden">
         <table className="w-full text-sm">
-          <thead className="bg-white/5">
-            <tr className="text-left text-gray-400">
+          <thead className="bg-slate-50">
+            <tr className="text-left text-slate-500">
               <th className="px-4 py-3">Donateur</th>
               <th className="px-4 py-3">Recruteur</th>
               <th className="px-4 py-3">Campagne</th>
@@ -93,8 +93,8 @@ export default async function QualityPage() {
             {details.map((d) => (
               <tr key={d.id} className="hover:bg-white/[0.02]">
                 <td className="px-4 py-3">{d.donorFirstName} {d.donorLastName}</td>
-                <td className="px-4 py-3 text-gray-300">{d.recruiter.name}</td>
-                <td className="px-4 py-3 text-gray-400">{d.campaign.name}</td>
+                <td className="px-4 py-3 text-slate-600">{d.recruiter.name}</td>
+                <td className="px-4 py-3 text-slate-500">{d.campaign.name}</td>
                 <td className="px-4 py-3">{(d.survivalRate * 100).toFixed(0)}%</td>
                 <td className="px-4 py-3"><RiskBadge risk={d.risk} /></td>
                 <td className="px-4 py-3">{d.adjustedCost.toFixed(0)} €</td>
@@ -109,8 +109,8 @@ export default async function QualityPage() {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="p-4 lg:p-5 rounded-xl border border-white/10 bg-white/[0.03]">
-      <p className="text-xs lg:text-sm text-gray-400">{label}</p>
+    <div className="p-4 lg:p-5 rounded-xl border border-slate-200 bg-white">
+      <p className="text-xs lg:text-sm text-slate-500">{label}</p>
       <p className="text-lg lg:text-2xl font-bold mt-1">{value}</p>
     </div>
   )

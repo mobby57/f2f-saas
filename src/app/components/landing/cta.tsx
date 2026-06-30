@@ -16,7 +16,7 @@ export function CTASection() {
           </span>{" "}
           ?
         </h2>
-        <p className="text-xl text-gray-400 mt-6 max-w-xl mx-auto">
+        <p className="text-xl text-slate-500 mt-6 max-w-xl mx-auto">
           Rejoignez les agences qui génèrent plus de revenu avec moins d&apos;attrition.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
@@ -31,7 +31,7 @@ export function CTASection() {
           </Link>
           <a
             href="mailto:contact@f2f-os.com"
-            className="inline-flex items-center justify-center px-8 py-4 rounded-xl border border-white/10 hover:border-white/20 hover:bg-white/5 font-semibold text-lg transition-all"
+            className="inline-flex items-center justify-center px-8 py-4 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 font-semibold text-lg transition-all"
           >
             Parler à un expert
           </a>

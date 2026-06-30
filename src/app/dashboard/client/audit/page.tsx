@@ -27,7 +27,7 @@ export default async function ClientAuditPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-xl font-bold">Audit RGPD</h1>
-        <p className="text-sm text-gray-400 mt-0.5">Conformité et traçabilité des données</p>
+        <p className="text-sm text-slate-500 mt-0.5">Conformité et traçabilité des données</p>
       </div>
 
       {/* Statut conformité */}
@@ -36,7 +36,7 @@ export default async function ClientAuditPage() {
           <span className="text-2xl">✓</span>
           <div>
             <p className="text-sm font-medium text-green-300">Conforme RGPD</p>
-            <p className="text-xs text-gray-400 mt-0.5">
+            <p className="text-xs text-slate-500 mt-0.5">
               Toutes les adhésions incluent consentement explicite + signature
             </p>
           </div>
@@ -45,23 +45,23 @@ export default async function ClientAuditPage() {
 
       {/* Données traitées */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-4 rounded-xl border border-white/10 bg-white/[0.03]">
-          <p className="text-sm text-gray-400">Adhésions collectées</p>
+        <div className="p-4 rounded-xl border border-slate-200 bg-white">
+          <p className="text-sm text-slate-500">Adhésions collectées</p>
           <p className="text-2xl font-bold mt-1">{totalAdhesions}</p>
         </div>
-        <div className="p-4 rounded-xl border border-white/10 bg-white/[0.03]">
-          <p className="text-sm text-gray-400">Avec consentement</p>
+        <div className="p-4 rounded-xl border border-slate-200 bg-white">
+          <p className="text-sm text-slate-500">Avec consentement</p>
           <p className="text-2xl font-bold mt-1 text-green-400">{withConsent}</p>
         </div>
-        <div className="p-4 rounded-xl border border-white/10 bg-white/[0.03]">
-          <p className="text-sm text-gray-400">IBAN validés</p>
+        <div className="p-4 rounded-xl border border-slate-200 bg-white">
+          <p className="text-sm text-slate-500">IBAN validés</p>
           <p className="text-2xl font-bold mt-1">{withIban}</p>
         </div>
       </div>
 
       {/* Base légale */}
-      <div className="border border-white/10 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+      <div className="border border-slate-200 rounded-xl overflow-hidden">
+        <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
           <h2 className="text-sm font-medium">Base légale du traitement</h2>
         </div>
         <div className="p-4 space-y-3">
@@ -76,13 +76,13 @@ export default async function ClientAuditPage() {
 
       {/* Export */}
       <div className="flex flex-col sm:flex-row gap-3">
-        <button className="flex-1 px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] transition-colors text-sm font-medium text-center">
+        <button className="flex-1 px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-white/[0.06] transition-colors text-sm font-medium text-center">
           📄 Exporter registre de traitements
         </button>
-        <button className="flex-1 px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] transition-colors text-sm font-medium text-center">
+        <button className="flex-1 px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-white/[0.06] transition-colors text-sm font-medium text-center">
           🔒 Exporter données pseudonymisées
         </button>
-        <button className="flex-1 px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] transition-colors text-sm font-medium text-center">
+        <button className="flex-1 px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-white/[0.06] transition-colors text-sm font-medium text-center">
           🗑️ Demande de suppression
         </button>
       </div>
@@ -93,7 +93,7 @@ export default async function ClientAuditPage() {
 function AuditItem({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between py-2 border-b border-white/5 last:border-0">
-      <span className="text-sm text-gray-400">{label}</span>
+      <span className="text-sm text-slate-500">{label}</span>
       <span className="text-sm font-medium mt-0.5 sm:mt-0">{value}</span>
     </div>
   )

@@ -51,24 +51,24 @@ export default async function NewMissionPage() {
     <div className="max-w-2xl space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Nouvelle mission</h1>
-        <p className="text-sm text-gray-400 mt-1">
+        <p className="text-sm text-slate-500 mt-1">
           Planifiez une sortie terrain pour une équipe
         </p>
       </div>
 
       <form action={createMission} className="space-y-6">
         {/* Date & Location */}
-        <div className="space-y-4 p-6 rounded-xl border border-white/10 bg-white/[0.02]">
-          <h2 className="text-sm font-medium text-gray-300">Quand & Où</h2>
+        <div className="space-y-4 p-6 rounded-xl border border-slate-200 bg-white/[0.02]">
+          <h2 className="text-sm font-medium text-slate-600">Quand & Où</h2>
 
           <div className="space-y-2">
-            <label htmlFor="date" className="block text-sm text-gray-400">Date</label>
+            <label htmlFor="date" className="block text-sm text-slate-500">Date</label>
             <input
               id="date"
               name="date"
               type="date"
               required
-              className="w-full px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+              className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
             />
             {/* Quick date chips */}
             <div className="flex flex-wrap gap-2 mt-2">
@@ -76,7 +76,7 @@ export default async function NewMissionPage() {
                 <button
                   key={d.toISOString()}
                   type="button"
-                  className="px-2 py-1 text-xs rounded-md bg-white/[0.05] border border-white/10 text-gray-400 hover:text-white hover:border-blue-500/30 transition-colors"
+                  className="px-2 py-1 text-xs rounded-md bg-slate-50 border border-slate-200 text-slate-500 hover:text-slate-900 hover:border-blue-500/30 transition-colors"
                   onClick={undefined}
                   data-date={d.toISOString().split("T")[0]}
                 >
@@ -87,29 +87,29 @@ export default async function NewMissionPage() {
           </div>
 
           <div className="space-y-2">
-            <label htmlFor="location" className="block text-sm text-gray-400">Lieu</label>
+            <label htmlFor="location" className="block text-sm text-slate-500">Lieu</label>
             <input
               id="location"
               name="location"
               type="text"
               required
               placeholder="ex: Centre commercial Les Halles, Paris"
-              className="w-full px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+              className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
             />
           </div>
         </div>
 
         {/* Team & Campaign */}
-        <div className="space-y-4 p-6 rounded-xl border border-white/10 bg-white/[0.02]">
-          <h2 className="text-sm font-medium text-gray-300">Affectation</h2>
+        <div className="space-y-4 p-6 rounded-xl border border-slate-200 bg-white/[0.02]">
+          <h2 className="text-sm font-medium text-slate-600">Affectation</h2>
 
           <div className="space-y-2">
-            <label htmlFor="teamId" className="block text-sm text-gray-400">Équipe</label>
+            <label htmlFor="teamId" className="block text-sm text-slate-500">Équipe</label>
             <select
               id="teamId"
               name="teamId"
               required
-              className="w-full px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+              className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
             >
               <option value="">Sélectionner une équipe...</option>
               {teams.map((team) => (
@@ -119,12 +119,12 @@ export default async function NewMissionPage() {
           </div>
 
           <div className="space-y-2">
-            <label htmlFor="campaignId" className="block text-sm text-gray-400">Campagne</label>
+            <label htmlFor="campaignId" className="block text-sm text-slate-500">Campagne</label>
             <select
               id="campaignId"
               name="campaignId"
               required
-              className="w-full px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+              className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
             >
               <option value="">Sélectionner une campagne...</option>
               {campaigns.map((c) => (
@@ -143,7 +143,7 @@ export default async function NewMissionPage() {
           </button>
           <Link
             href="/dashboard/missions"
-            className="px-5 py-2.5 rounded-lg border border-white/10 text-sm text-gray-300 hover:bg-white/[0.05] transition-colors"
+            className="px-5 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-600 hover:bg-slate-50 transition-colors"
           >
             Annuler
           </Link>

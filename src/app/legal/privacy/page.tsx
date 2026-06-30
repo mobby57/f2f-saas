@@ -1,11 +1,11 @@
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-[#0b0f19] text-white">
+    <div className="min-h-screen bg-slate-50 text-white">
       <div className="max-w-3xl mx-auto px-6 py-16">
         <h1 className="text-3xl font-bold mb-2">Politique de confidentialité</h1>
-        <p className="text-sm text-gray-500 mb-8">Dernière mise à jour : janvier 2027</p>
+        <p className="text-sm text-slate-400 mb-8">Dernière mise à jour : janvier 2027</p>
 
-        <div className="space-y-8 text-sm text-gray-300 leading-relaxed">
+        <div className="space-y-8 text-sm text-slate-600 leading-relaxed">
           <Section title="1. Responsable du traitement">
             <p>
               F2F Manager SAS est responsable du traitement des données personnelles
@@ -64,9 +64,9 @@ export default function PrivacyPolicyPage() {
           </Section>
 
           <Section title="7. Sous-traitants">
-            <div className="mt-2 rounded-lg border border-white/10 overflow-hidden">
+            <div className="mt-2 rounded-lg border border-slate-200 overflow-hidden">
               <table className="w-full text-xs">
-                <thead className="bg-white/5">
+                <thead className="bg-slate-50">
                   <tr>
                     <th className="px-3 py-2 text-left">Prestataire</th>
                     <th className="px-3 py-2 text-left">Finalité</th>
@@ -117,7 +117,7 @@ export default function PrivacyPolicyPage() {
           <Section title="10. Cookies">
             <p>La plateforme utilise uniquement des cookies techniques strictement nécessaires :</p>
             <ul className="list-disc pl-5 space-y-1 mt-2">
-              <li><code className="text-xs bg-white/10 px-1 rounded">f2f-token</code> : session d&apos;authentification (httpOnly, 8h)</li>
+              <li><code className="text-xs bg-slate-100 px-1 rounded">f2f-token</code> : session d&apos;authentification (httpOnly, 8h)</li>
             </ul>
             <p className="mt-2">
               Aucun cookie publicitaire ou de tracking n&apos;est utilisé.

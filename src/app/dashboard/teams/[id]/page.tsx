@@ -35,19 +35,19 @@ export default async function TeamDetailPage({
   return (
     <div className="space-y-6">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-sm text-gray-400">
-        <Link href="/dashboard/teams" className="hover:text-white transition-colors">
+      <div className="flex items-center gap-2 text-sm text-slate-500">
+        <Link href="/dashboard/teams" className="hover:text-slate-900 transition-colors">
           Équipes
         </Link>
         <span>/</span>
-        <span className="text-white">{team.name}</span>
+        <span className="text-slate-800">{team.name}</span>
       </div>
 
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">{team.name}</h1>
-          <p className="text-sm text-gray-400 mt-1">
+          <p className="text-sm text-slate-500 mt-1">
             Organisation : {team.organization.name} · {team.members.length} membre{team.members.length > 1 ? "s" : ""}
           </p>
         </div>
@@ -67,12 +67,12 @@ export default async function TeamDetailPage({
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Members */}
-        <div className="border border-white/10 rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+        <div className="border border-slate-200 rounded-xl overflow-hidden">
+          <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
             <h2 className="text-sm font-medium">Membres de l&apos;équipe</h2>
           </div>
           {team.members.length === 0 ? (
-            <p className="p-4 text-sm text-gray-500">Aucun membre affecté</p>
+            <p className="p-4 text-sm text-slate-400">Aucun membre affecté</p>
           ) : (
             <div className="divide-y divide-white/5">
               {team.members.map((member) => (
@@ -82,9 +82,9 @@ export default async function TeamDetailPage({
                   </div>
                   <div className="flex-1">
                     <p className="text-sm font-medium">{member.name}</p>
-                    <p className="text-xs text-gray-500">{member.email}</p>
+                    <p className="text-xs text-slate-400">{member.email}</p>
                   </div>
-                  <span className="text-xs text-gray-500 bg-white/[0.05] px-2 py-0.5 rounded">
+                  <span className="text-xs text-slate-400 bg-slate-50 px-2 py-0.5 rounded">
                     {member.role}
                   </span>
                 </div>
@@ -94,12 +94,12 @@ export default async function TeamDetailPage({
         </div>
 
         {/* Missions */}
-        <div className="border border-white/10 rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+        <div className="border border-slate-200 rounded-xl overflow-hidden">
+          <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
             <h2 className="text-sm font-medium">Dernières missions</h2>
           </div>
           {team.missions.length === 0 ? (
-            <p className="p-4 text-sm text-gray-500">Aucune mission planifiée</p>
+            <p className="p-4 text-sm text-slate-400">Aucune mission planifiée</p>
           ) : (
             <div className="divide-y divide-white/5">
               {team.missions.map((mission) => (
@@ -109,12 +109,12 @@ export default async function TeamDetailPage({
                     <span className={`text-xs font-medium ${
                       mission.status === "COMPLETED" ? "text-green-400" :
                       mission.status === "IN_PROGRESS" ? "text-blue-400" :
-                      "text-gray-400"
+                      "text-slate-500"
                     }`}>
                       {mission.status}
                     </span>
                   </div>
-                  <p className="text-xs text-gray-500 mt-0.5">
+                  <p className="text-xs text-slate-400 mt-0.5">
                     {new Date(mission.date).toLocaleDateString("fr-FR")} · {mission.campaign.name}
                   </p>
                 </div>
@@ -129,8 +129,8 @@ export default async function TeamDetailPage({
 
 function KpiCard({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="p-4 rounded-xl border border-white/10 bg-white/[0.03]">
-      <p className="text-xs text-gray-400">{label}</p>
+    <div className="p-4 rounded-xl border border-slate-200 bg-white">
+      <p className="text-xs text-slate-500">{label}</p>
       <p className="text-lg font-bold mt-1">{String(value)}</p>
     </div>
   )

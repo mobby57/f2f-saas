@@ -46,17 +46,17 @@ export default async function NewTeamPage() {
     <div className="max-w-2xl space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Nouvelle équipe</h1>
-        <p className="text-sm text-gray-400 mt-1">
+        <p className="text-sm text-slate-500 mt-1">
           Créez une équipe et affectez-y des collecteurs
         </p>
       </div>
 
       <form action={createTeam} className="space-y-6">
-        <div className="space-y-4 p-6 rounded-xl border border-white/10 bg-white/[0.02]">
-          <h2 className="text-sm font-medium text-gray-300">Informations</h2>
+        <div className="space-y-4 p-6 rounded-xl border border-slate-200 bg-white/[0.02]">
+          <h2 className="text-sm font-medium text-slate-600">Informations</h2>
 
           <div className="space-y-2">
-            <label htmlFor="name" className="block text-sm text-gray-400">
+            <label htmlFor="name" className="block text-sm text-slate-500">
               Nom de l&apos;équipe
             </label>
             <input
@@ -65,19 +65,19 @@ export default async function NewTeamPage() {
               type="text"
               required
               placeholder="ex: Équipe Paris Nord"
-              className="w-full px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50"
+              className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50"
             />
           </div>
 
           <div className="space-y-2">
-            <label htmlFor="organizationId" className="block text-sm text-gray-400">
+            <label htmlFor="organizationId" className="block text-sm text-slate-500">
               Organisation
             </label>
             <select
               id="organizationId"
               name="organizationId"
               required
-              className="w-full px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50"
+              className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50"
             >
               <option value="">Sélectionner...</option>
               {organizations.map((org) => (
@@ -90,13 +90,13 @@ export default async function NewTeamPage() {
         </div>
 
         {/* Members selection */}
-        <div className="space-y-4 p-6 rounded-xl border border-white/10 bg-white/[0.02]">
-          <h2 className="text-sm font-medium text-gray-300">
+        <div className="space-y-4 p-6 rounded-xl border border-slate-200 bg-white/[0.02]">
+          <h2 className="text-sm font-medium text-slate-600">
             Membres ({availableUsers.length} collecteurs disponibles)
           </h2>
 
           {availableUsers.length === 0 ? (
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-slate-400">
               Aucun collecteur disponible. Créez d&apos;abord des utilisateurs avec le rôle FIELD.
             </p>
           ) : (
@@ -104,17 +104,17 @@ export default async function NewTeamPage() {
               {availableUsers.map((user) => (
                 <label
                   key={user.id}
-                  className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/[0.03] cursor-pointer"
+                  className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white cursor-pointer"
                 >
                   <input
                     type="checkbox"
                     name="members"
                     value={user.id}
-                    className="rounded border-white/20 bg-white/[0.05] text-blue-600 focus:ring-blue-500/50"
+                    className="rounded border-slate-300 bg-slate-50 text-blue-600 focus:ring-blue-500/50"
                   />
                   <div>
-                    <p className="text-sm text-white">{user.name}</p>
-                    <p className="text-xs text-gray-500">{user.email}</p>
+                    <p className="text-sm text-slate-800">{user.name}</p>
+                    <p className="text-xs text-slate-400">{user.email}</p>
                   </div>
                 </label>
               ))}
@@ -131,7 +131,7 @@ export default async function NewTeamPage() {
           </button>
           <Link
             href="/dashboard/teams"
-            className="px-5 py-2.5 rounded-lg border border-white/10 text-sm text-gray-300 hover:bg-white/[0.05] transition-colors"
+            className="px-5 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-600 hover:bg-slate-50 transition-colors"
           >
             Annuler
           </Link>

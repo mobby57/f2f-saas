@@ -26,7 +26,7 @@ export function HeroSection() {
             </span>
           </h1>
 
-          <p className="text-xl text-gray-400 mt-8 max-w-2xl leading-relaxed">
+          <p className="text-xl text-slate-500 mt-8 max-w-2xl leading-relaxed">
             La plateforme complète pour gérer vos équipes terrain, optimiser la qualité de vos adhésions et piloter votre rentabilité — en temps réel.
           </p>
 
@@ -43,14 +43,14 @@ export function HeroSection() {
             </Link>
             <a
               href="#product"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl border border-white/10 hover:border-white/20 hover:bg-white/5 font-semibold text-lg transition-all"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 font-semibold text-lg transition-all"
             >
               Voir la démo
             </a>
           </div>
 
           {/* Trust indicators */}
-          <div className="flex flex-wrap items-center gap-6 mt-12 text-sm text-gray-500">
+          <div className="flex flex-wrap items-center gap-6 mt-12 text-sm text-slate-400">
             <span className="flex items-center gap-2">
               <svg className="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" /></svg>
               Sans carte bancaire
@@ -69,14 +69,14 @@ export function HeroSection() {
         {/* Hero visual — Dashboard mockup */}
         <div className="mt-20 relative">
           <div className="absolute inset-0 bg-gradient-to-t from-[#0a0d14] via-transparent to-transparent z-10 pointer-events-none" />
-          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-1 shadow-2xl shadow-blue-900/10">
+          <div className="rounded-2xl border border-slate-200 bg-white p-1 shadow-2xl shadow-blue-900/10">
             <div className="rounded-xl bg-[#0f1219] p-6 min-h-[300px]">
               {/* Fake dashboard preview */}
               <div className="flex items-center gap-2 mb-6">
                 <div className="w-3 h-3 rounded-full bg-red-400/60" />
                 <div className="w-3 h-3 rounded-full bg-yellow-400/60" />
                 <div className="w-3 h-3 rounded-full bg-green-400/60" />
-                <span className="ml-4 text-xs text-gray-600">f2f-os.app/dashboard</span>
+                <span className="ml-4 text-xs text-slate-400">f2f-os.app/dashboard</span>
               </div>
               <div className="grid grid-cols-4 gap-4 mb-6">
                 <DashPreviewCard label="CA Mensuel" value="127 400 €" color="text-green-400" />
@@ -85,16 +85,16 @@ export function HeroSection() {
                 <DashPreviewCard label="Équipes actives" value="12" color="text-purple-400" />
               </div>
               <div className="grid grid-cols-3 gap-4">
-                <div className="col-span-2 rounded-lg bg-white/[0.03] border border-white/5 p-4 h-32">
-                  <p className="text-xs text-gray-500 mb-2">Performance hebdomadaire</p>
+                <div className="col-span-2 rounded-lg bg-white border border-white/5 p-4 h-32">
+                  <p className="text-xs text-slate-400 mb-2">Performance hebdomadaire</p>
                   <div className="flex items-end gap-1 h-16">
                     {[40, 55, 45, 70, 65, 80, 75].map((h, i) => (
                       <div key={i} className="flex-1 rounded-sm bg-gradient-to-t from-blue-600/40 to-blue-400/60" style={{ height: `${h}%` }} />
                     ))}
                   </div>
                 </div>
-                <div className="rounded-lg bg-white/[0.03] border border-white/5 p-4 h-32">
-                  <p className="text-xs text-gray-500 mb-2">Top recruteurs</p>
+                <div className="rounded-lg bg-white border border-white/5 p-4 h-32">
+                  <p className="text-xs text-slate-400 mb-2">Top recruteurs</p>
                   <div className="space-y-2">
                     <MiniRow name="L. Bernard" value="12" />
                     <MiniRow name="E. Leroy" value="9" />
@@ -112,8 +112,8 @@ export function HeroSection() {
 
 function DashPreviewCard({ label, value, color }: { label: string; value: string; color: string }) {
   return (
-    <div className="rounded-lg bg-white/[0.03] border border-white/5 p-3">
-      <p className="text-[10px] text-gray-500 uppercase tracking-wide">{label}</p>
+    <div className="rounded-lg bg-white border border-white/5 p-3">
+      <p className="text-[10px] text-slate-400 uppercase tracking-wide">{label}</p>
       <p className={`text-lg font-bold mt-1 ${color}`}>{value}</p>
     </div>
   )
@@ -122,7 +122,7 @@ function DashPreviewCard({ label, value, color }: { label: string; value: string
 function MiniRow({ name, value }: { name: string; value: string }) {
   return (
     <div className="flex items-center justify-between text-xs">
-      <span className="text-gray-400">{name}</span>
+      <span className="text-slate-500">{name}</span>
       <span className="text-white font-medium">{value}</span>
     </div>
   )

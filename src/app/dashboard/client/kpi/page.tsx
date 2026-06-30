@@ -45,7 +45,7 @@ export default async function ClientKpiPage() {
       {/* Header */}
       <div>
         <h1 className="text-xl font-bold">Tableau de bord</h1>
-        <p className="text-sm text-gray-400 mt-0.5">Vue d&apos;ensemble de vos campagnes</p>
+        <p className="text-sm text-slate-500 mt-0.5">Vue d&apos;ensemble de vos campagnes</p>
       </div>
 
       {/* KPI principaux */}
@@ -57,7 +57,7 @@ export default async function ClientKpiPage() {
       </div>
 
       {/* Courbe de rétention */}
-      <div className="p-5 rounded-xl border border-white/10 bg-white/[0.03]">
+      <div className="p-5 rounded-xl border border-slate-200 bg-white">
         <h2 className="text-sm font-medium mb-4">Rétention des donateurs</h2>
         <div className="space-y-3">
           <RetentionBar label="J+30" percentage={retentionOneMonth} count={retainedOneMonth} total={withOneMonth} />
@@ -67,8 +67,8 @@ export default async function ClientKpiPage() {
       </div>
 
       {/* Campagnes actives */}
-      <div className="border border-white/10 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+      <div className="border border-slate-200 rounded-xl overflow-hidden">
+        <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
           <h2 className="text-sm font-medium">Vos campagnes</h2>
         </div>
         <div className="divide-y divide-white/5">
@@ -79,7 +79,7 @@ export default async function ClientKpiPage() {
               <div key={campaign.id} className="px-4 py-3 flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium">{campaign.name}</p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-slate-400">
                     {campValidated} validées · {campCancelled} annulées
                   </p>
                 </div>
@@ -104,10 +104,10 @@ export default async function ClientKpiPage() {
 
 function KpiCard({ title, value, subtitle, alert }: { title: string; value: string | number; subtitle: string; alert?: boolean }) {
   return (
-    <div className="p-5 rounded-xl border border-white/10 bg-white/[0.03]">
-      <p className="text-sm text-gray-400">{title}</p>
+    <div className="p-5 rounded-xl border border-slate-200 bg-white">
+      <p className="text-sm text-slate-500">{title}</p>
       <p className={`text-2xl font-bold mt-1 ${alert ? "text-red-400" : ""}`}>{value}</p>
-      <p className="text-xs text-gray-500 mt-2">{subtitle}</p>
+      <p className="text-xs text-slate-400 mt-2">{subtitle}</p>
     </div>
   )
 }
@@ -116,10 +116,10 @@ function RetentionBar({ label, percentage, count, total }: { label: string; perc
   return (
     <div>
       <div className="flex items-center justify-between text-sm mb-1">
-        <span className="text-gray-400">{label}</span>
-        <span className="font-medium">{percentage}% <span className="text-gray-500 text-xs">({count}/{total})</span></span>
+        <span className="text-slate-500">{label}</span>
+        <span className="font-medium">{percentage}% <span className="text-slate-400 text-xs">({count}/{total})</span></span>
       </div>
-      <div className="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+      <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
         <div
           className={`h-full rounded-full ${percentage >= 80 ? "bg-green-500" : percentage >= 60 ? "bg-yellow-500" : "bg-red-500"}`}
           style={{ width: `${percentage}%` }}
@@ -133,7 +133,7 @@ function StatusPill({ status }: { status: string }) {
   const config: Record<string, { bg: string; text: string; label: string }> = {
     ACTIVE: { bg: "bg-green-500/10", text: "text-green-400", label: "Active" },
     PAUSED: { bg: "bg-yellow-500/10", text: "text-yellow-400", label: "Pause" },
-    COMPLETED: { bg: "bg-gray-500/10", text: "text-gray-400", label: "Terminée" },
+    COMPLETED: { bg: "bg-gray-500/10", text: "text-slate-500", label: "Terminée" },
     DRAFT: { bg: "bg-blue-500/10", text: "text-blue-400", label: "Brouillon" },
   }
   const { bg, text, label } = config[status] ?? config.DRAFT

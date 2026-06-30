@@ -73,24 +73,24 @@ export default async function TeamPage() {
       {/* Header */}
       <div>
         <h1 className="text-xl font-bold">Performance équipe</h1>
-        <p className="text-sm text-gray-400 mt-0.5">Temps réel — aujourd&apos;hui</p>
+        <p className="text-sm text-slate-500 mt-0.5">Temps réel — aujourd&apos;hui</p>
       </div>
 
       {/* KPI globaux */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-5 rounded-xl border border-white/10 bg-white/[0.03]">
-          <p className="text-sm text-gray-400">Adhésions validées</p>
+        <div className="p-5 rounded-xl border border-slate-200 bg-white">
+          <p className="text-sm text-slate-500">Adhésions validées</p>
           <p className="text-3xl font-bold mt-1 text-green-400">{totalValidated}</p>
-          <p className="text-xs text-gray-500 mt-1">sur {totalAdhesions} total</p>
+          <p className="text-xs text-slate-400 mt-1">sur {totalAdhesions} total</p>
         </div>
-        <div className="p-5 rounded-xl border border-white/10 bg-white/[0.03]">
-          <p className="text-sm text-gray-400">Conversion équipe</p>
+        <div className="p-5 rounded-xl border border-slate-200 bg-white">
+          <p className="text-sm text-slate-500">Conversion équipe</p>
           <p className={`text-3xl font-bold mt-1 ${teamConversion >= 50 ? "text-green-400" : teamConversion >= 30 ? "text-yellow-400" : "text-red-400"}`}>
             {teamConversion}%
           </p>
         </div>
-        <div className="p-5 rounded-xl border border-white/10 bg-white/[0.03]">
-          <p className="text-sm text-gray-400">Revenu généré</p>
+        <div className="p-5 rounded-xl border border-slate-200 bg-white">
+          <p className="text-sm text-slate-500">Revenu généré</p>
           <p className="text-3xl font-bold mt-1">{(totalValidated * 260).toLocaleString("fr-FR")} €</p>
         </div>
       </div>
@@ -117,19 +117,19 @@ export default async function TeamPage() {
 
       {/* Tableau recruteurs */}
       {allTeams.map((team) => (
-        <div key={team.id} className="border border-white/10 rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+        <div key={team.id} className="border border-slate-200 rounded-xl overflow-hidden">
+          <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
             <h2 className="text-sm font-medium">{team.name}</h2>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-white/5">
-                  <th className="px-4 py-2 text-left text-gray-500 font-medium">Recruteur</th>
-                  <th className="px-4 py-2 text-center text-gray-500 font-medium">Validées</th>
-                  <th className="px-4 py-2 text-center text-gray-500 font-medium">Total</th>
-                  <th className="px-4 py-2 text-center text-gray-500 font-medium">Conversion</th>
-                  <th className="px-4 py-2 text-right text-gray-500 font-medium">Revenu</th>
+                  <th className="px-4 py-2 text-left text-slate-400 font-medium">Recruteur</th>
+                  <th className="px-4 py-2 text-center text-slate-400 font-medium">Validées</th>
+                  <th className="px-4 py-2 text-center text-slate-400 font-medium">Total</th>
+                  <th className="px-4 py-2 text-center text-slate-400 font-medium">Conversion</th>
+                  <th className="px-4 py-2 text-right text-slate-400 font-medium">Revenu</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
@@ -142,7 +142,7 @@ export default async function TeamPage() {
                         <p className="font-medium">{member.name}</p>
                       </td>
                       <td className="px-4 py-3 text-center text-green-400 font-medium">{stats.validated}</td>
-                      <td className="px-4 py-3 text-center text-gray-400">{stats.total}</td>
+                      <td className="px-4 py-3 text-center text-slate-500">{stats.total}</td>
                       <td className="px-4 py-3 text-center">
                         <span className={`${conversion >= 50 ? "text-green-400" : conversion >= 30 ? "text-yellow-400" : "text-red-400"}`}>
                           {conversion}%
@@ -159,8 +159,8 @@ export default async function TeamPage() {
       ))}
 
       {allTeams.length === 0 && (
-        <div className="p-8 text-center border border-white/10 rounded-xl">
-          <p className="text-gray-500">Aucune équipe configurée</p>
+        <div className="p-8 text-center border border-slate-200 rounded-xl">
+          <p className="text-slate-400">Aucune équipe configurée</p>
         </div>
       )}
     </div>

@@ -8,9 +8,9 @@ export function FeaturesSection() {
           <span className="text-xs uppercase tracking-widest text-indigo-400 font-medium">Fonctionnalités</span>
           <h2 className="text-4xl font-bold mt-4">
             Tout ce dont vous avez besoin.{" "}
-            <span className="text-gray-500">Rien de superflu.</span>
+            <span className="text-slate-400">Rien de superflu.</span>
           </h2>
-          <p className="text-gray-400 mt-4 max-w-2xl mx-auto text-lg">
+          <p className="text-slate-500 mt-4 max-w-2xl mx-auto text-lg">
             Une plateforme unifiée pour remplacer vos fichiers Excel, vos emails de reporting et vos outils disparates.
           </p>
         </div>
@@ -79,15 +79,15 @@ export function FeaturesSection() {
 
 function FeatureCard({ icon, title, description, tag }: { icon: string; title: string; description: string; tag: string }) {
   return (
-    <div className="group relative p-6 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04] hover:border-white/10 transition-all duration-300">
+    <div className="group relative p-6 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04] hover:border-slate-200 transition-all duration-300">
       {/* Tag */}
-      <span className="absolute top-4 right-4 text-[10px] uppercase tracking-wider text-gray-600 font-medium">
+      <span className="absolute top-4 right-4 text-[10px] uppercase tracking-wider text-slate-400 font-medium">
         {tag}
       </span>
       
       <span className="text-3xl">{icon}</span>
       <h3 className="text-lg font-bold mt-4">{title}</h3>
-      <p className="text-sm text-gray-400 mt-2 leading-relaxed">{description}</p>
+      <p className="text-sm text-slate-500 mt-2 leading-relaxed">{description}</p>
     </div>
   )
 }

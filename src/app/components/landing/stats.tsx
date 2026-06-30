@@ -25,7 +25,7 @@ function Stat({ value, label, detail }: { value: string; label: string; detail: 
         {value}
       </p>
       <p className="text-sm font-medium text-white mt-3">{label}</p>
-      <p className="text-xs text-gray-500 mt-1">{detail}</p>
+      <p className="text-xs text-slate-400 mt-1">{detail}</p>
     </div>
   )
 }
