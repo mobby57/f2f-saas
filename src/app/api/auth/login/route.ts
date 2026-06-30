@@ -1,59 +1,72 @@
 import { NextRequest, NextResponse } from "next/server"
+import { compare } from "bcryptjs"
+import { prisma } from "@/lib/prisma"
 import { createToken, SessionUser } from "@/lib/auth"
-
-// MVP credentials — replace with DB lookup later
-const USERS: Record<string, { password: string; user: SessionUser }> = {
-  "admin@f2f.com": {
-    password: "admin",
-    user: { id: "1", name: "Admin", email: "admin@f2f.com", role: "ADMIN" },
-  },
-  "manager@f2f.com": {
-    password: "manager",
-    user: {
-      id: "2",
-      name: "Manager IDF",
-      email: "manager@f2f.com",
-      role: "MANAGER",
-    },
-  },
-  "field@f2f.com": {
-    password: "field",
-    user: {
-      id: "3",
-      name: "Recruiter 1",
-      email: "field@f2f.com",
-      role: "FIELD",
-    },
-  },
-}
+import { loginSchema, validate } from "@/lib/validations"
 
 export async function POST(request: NextRequest) {
   const body = await request.json()
-  const { email, password } = body
 
-  if (!email || !password) {
-    return NextResponse.json(
-      { error: "Email et mot de passe requis" },
-      { status: 400 }
-    )
+  // Validate input
+  const validation = validate(loginSchema, body)
+  if (!validation.success) {
+    return NextResponse.json({ error: validation.error }, { status: 400 })
   }
 
-  const entry = USERS[email]
-  if (!entry || entry.password !== password) {
-    return NextResponse.json(
-      { error: "Identifiants invalides" },
-      { status: 401 }
-    )
+  const { email, password } = validation.data
+
+  // Find user in DB
+  const user = await prisma.user.findUnique({
+    where: { email },
+    select: {
+      id: true,
+      email: true,
+      name: true,
+      role: true,
+      passwordHash: true,
+      organizationId: true,
+    },
+  })
+
+  if (!user) {
+    return NextResponse.json({ error: "Identifiants invalides" }, { status: 401 })
   }
 
-  const token = await createToken(entry.user)
+  // Verify password
+  if (!user.passwordHash) {
+    // Legacy user without password — allow dev fallback
+    if (process.env.NODE_ENV === "development" && password === "admin") {
+      // OK in dev only
+    } else {
+      return NextResponse.json(
+        { error: "Compte non activé. Contactez un administrateur." },
+        { status: 401 }
+      )
+    }
+  } else {
+    const valid = await compare(password, user.passwordHash)
+    if (!valid) {
+      return NextResponse.json({ error: "Identifiants invalides" }, { status: 401 })
+    }
+  }
 
-  const response = NextResponse.json({ user: entry.user })
+  // Create session
+  const sessionUser: SessionUser = {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role as SessionUser["role"],
+    organizationId: user.organizationId,
+  }
+
+  const token = await createToken(sessionUser)
+
+  const response = NextResponse.json({ user: sessionUser })
   response.cookies.set("f2f-token", token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
-    maxAge: 60 * 60 * 8, // 8h
+    maxAge: 60 * 60 * 8,
     path: "/",
   })
 
