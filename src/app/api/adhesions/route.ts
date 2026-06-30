@@ -1,70 +1,74 @@
 import { NextRequest, NextResponse } from "next/server"
-import { getSession } from "@/lib/auth"
-import { createAdhesion, getRecruiterDayStats, getCampaignAdhesions } from "@/lib/adhesion.service"
+import { prisma } from "@/lib/prisma"
+import { createAdhesionSchema, validate } from "@/lib/validations"
 
-/**
- * GET /api/adhesions — Liste les adhésions
- * Query: ?campaignId=xxx&status=VALIDATED&limit=50
- * Ou:    ?myStats=true (stats du jour pour recruteur connecté)
- */
 export async function GET(request: NextRequest) {
-  const session = await getSession()
-  if (!session) {
-    return NextResponse.json({ error: "Non autorisé" }, { status: 401 })
-  }
-
   const { searchParams } = new URL(request.url)
-
-  // Stats du jour pour le recruteur
-  if (searchParams.get("myStats") === "true") {
-    const stats = await getRecruiterDayStats(session.id)
-    return NextResponse.json(stats)
-  }
-
-  // Liste par campagne
   const campaignId = searchParams.get("campaignId")
-  if (!campaignId) {
-    return NextResponse.json({ error: "campaignId ou myStats requis" }, { status: 400 })
-  }
+  const recruiterId = searchParams.get("recruiterId")
+  const status = searchParams.get("status")
+  const page = parseInt(searchParams.get("page") || "1")
+  const limit = Math.min(parseInt(searchParams.get("limit") || "20"), 100)
 
-  const status = searchParams.get("status") as "PENDING" | "VALIDATED" | "REJECTED" | "CANCELLED" | null
-  const adhesions = await getCampaignAdhesions(campaignId, {
-    ...(status && { status }),
+  const where: Record<string, unknown> = {}
+  if (campaignId) where.campaignId = campaignId
+  if (recruiterId) where.recruiterId = recruiterId
+  if (status) where.status = status
+
+  const [adhesions, total] = await Promise.all([
+    prisma.adhesion.findMany({
+      where,
+      include: {
+        campaign: { select: { name: true } },
+        recruiter: { select: { name: true } },
+      },
+      orderBy: { createdAt: "desc" },
+      skip: (page - 1) * limit,
+      take: limit,
+    }),
+    prisma.adhesion.count({ where }),
+  ])
+
+  return NextResponse.json({
+    data: adhesions,
+    pagination: {
+      page,
+      limit,
+      total,
+      totalPages: Math.ceil(total / limit),
+    },
   })
-
-  return NextResponse.json({ adhesions })
 }
 
-/**
- * POST /api/adhesions — Créer une adhésion (flow terrain)
- * Body: { campaignId, donorFirstName, donorLastName, donorEmail, donorPhone?, iban, monthlyAmount, signatureUrl? }
- */
 export async function POST(request: NextRequest) {
-  const session = await getSession()
-  if (!session) {
-    return NextResponse.json({ error: "Non autorisé" }, { status: 401 })
+  const body = await request.json()
+
+  const validation = validate(createAdhesionSchema, body)
+  if (!validation.success) {
+    return NextResponse.json({ error: validation.error }, { status: 400 })
   }
 
-  try {
-    const body = await request.json()
+  const data = validation.data
 
-    const result = await createAdhesion({
-      ...body,
-      recruiterId: session.id,
-    })
-
-    if (!result.success) {
-      return NextResponse.json(
-        { error: result.error, ibanError: result.ibanError },
-        { status: 422 }
-      )
-    }
-
-    return NextResponse.json(
-      { success: true, adhesionId: result.adhesionId },
-      { status: 201 }
-    )
-  } catch (error) {
-    return NextResponse.json({ error: "Erreur création adhésion" }, { status: 500 })
+  // Verify campaign exists
+  const campaign = await prisma.campaign.findUnique({ where: { id: data.campaignId } })
+  if (!campaign) {
+    return NextResponse.json({ error: "Campagne introuvable" }, { status: 404 })
   }
+
+  // Verify recruiter exists
+  const recruiter = await prisma.user.findUnique({ where: { id: data.recruiterId } })
+  if (!recruiter) {
+    return NextResponse.json({ error: "Recruteur introuvable" }, { status: 404 })
+  }
+
+  const adhesion = await prisma.adhesion.create({
+    data: {
+      ...data,
+      ibanValid: false,
+      status: "PENDING",
+    },
+  })
+
+  return NextResponse.json(adhesion, { status: 201 })
 }

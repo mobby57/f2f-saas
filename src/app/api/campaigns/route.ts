@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
+import { createCampaignSchema, validate } from "@/lib/validations"
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url)
@@ -24,14 +25,13 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   const body = await request.json()
-  const { name, client, budget, startDate, endDate, organizationId } = body
 
-  if (!name || !client || !budget || !startDate) {
-    return NextResponse.json(
-      { error: "Champs requis : name, client, budget, startDate" },
-      { status: 400 }
-    )
+  const validation = validate(createCampaignSchema, body)
+  if (!validation.success) {
+    return NextResponse.json({ error: validation.error }, { status: 400 })
   }
+
+  const { name, client, budget, startDate, endDate, organizationId } = validation.data
 
   const campaign = await prisma.campaign.create({
     data: {
