@@ -7,7 +7,11 @@ const SECRET = new TextEncoder().encode(
 
 const PUBLIC_PATHS = ["/login", "/api/auth/login", "/", "/_next", "/favicon.ico"]
 
-export async function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
+  return handleAuth(request)
+}
+
+async function handleAuth(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   // Allow public paths
@@ -39,5 +43,12 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/api/organizations/:path*", "/api/campaigns/:path*", "/api/adhesions/:path*", "/api/quality/:path*", "/api/billing/:path*"],
+  matcher: [
+    "/dashboard/:path*",
+    "/api/organizations/:path*",
+    "/api/campaigns/:path*",
+    "/api/adhesions/:path*",
+    "/api/quality/:path*",
+    "/api/billing/:path*",
+  ],
 }
