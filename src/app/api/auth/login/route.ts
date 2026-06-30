@@ -3,8 +3,19 @@ import { compare } from "bcryptjs"
 import { prisma } from "@/lib/prisma"
 import { createToken, SessionUser } from "@/lib/auth"
 import { loginSchema, validate } from "@/lib/validations"
+import { checkRateLimit, RATE_LIMITS, getClientId } from "@/lib/rateLimit"
 
 export async function POST(request: NextRequest) {
+  // Rate limiting — protect against brute force
+  const clientId = getClientId(request)
+  const rl = checkRateLimit(`auth:${clientId}`, RATE_LIMITS.auth)
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Trop de tentatives. Réessayez dans 1 minute." },
+      { status: 429, headers: { "Retry-After": "60" } }
+    )
+  }
+
   const body = await request.json()
 
   // Validate input

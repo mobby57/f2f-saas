@@ -2,7 +2,8 @@ import { PrismaLibSql } from "@prisma/adapter-libsql"
 import { PrismaClient } from "@prisma/client"
 
 const adapter = new PrismaLibSql({
-  url: "file:prisma/dev.db",
+  url: process.env.DATABASE_URL || "file:prisma/dev.db",
+  authToken: process.env.DATABASE_AUTH_TOKEN,
 })
 
 const globalForPrisma = globalThis as unknown as {
