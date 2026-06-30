@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
+import { useOnlineStatus, saveAdhesionOffline } from "@/lib/offline"
 
 interface Campaign {
   id: string
@@ -11,9 +12,10 @@ interface Campaign {
 
 export function AdhesionForm({ campaigns }: { campaigns: Campaign[] }) {
   const router = useRouter()
+  const isOnline = useOnlineStatus()
   const [step, setStep] = useState<1 | 2 | 3>(1)
   const [loading, setLoading] = useState(false)
-  const [result, setResult] = useState<{ success: boolean; error?: string } | null>(null)
+  const [result, setResult] = useState<{ success: boolean; error?: string; offline?: boolean } | null>(null)
 
   // Form state
   const [form, setForm] = useState({
@@ -37,6 +39,32 @@ export function AdhesionForm({ campaigns }: { campaigns: Campaign[] }) {
   async function handleSubmit() {
     setLoading(true)
     setResult(null)
+
+    // Mode offline : sauvegarder localement
+    if (!isOnline) {
+      try {
+        await saveAdhesionOffline(form)
+        setResult({ success: true, offline: true })
+        setTimeout(() => {
+          setStep(1)
+          setForm((prev) => ({
+            ...prev,
+            donorFirstName: "",
+            donorLastName: "",
+            donorEmail: "",
+            donorPhone: "",
+            iban: "",
+            monthlyAmount: 15,
+          }))
+          setResult(null)
+        }, 2500)
+      } catch {
+        setResult({ success: false, error: "Erreur sauvegarde locale" })
+      } finally {
+        setLoading(false)
+      }
+      return
+    }
 
     try {
       const res = await fetch("/api/adhesions", {
@@ -67,7 +95,26 @@ export function AdhesionForm({ campaigns }: { campaigns: Campaign[] }) {
         setResult({ success: false, error: data.error || data.ibanError })
       }
     } catch {
-      setResult({ success: false, error: "Erreur réseau — réessayez" })
+      // Network failed — fallback offline
+      try {
+        await saveAdhesionOffline(form)
+        setResult({ success: true, offline: true })
+        setTimeout(() => {
+          setStep(1)
+          setForm((prev) => ({
+            ...prev,
+            donorFirstName: "",
+            donorLastName: "",
+            donorEmail: "",
+            donorPhone: "",
+            iban: "",
+            monthlyAmount: 15,
+          }))
+          setResult(null)
+        }, 2500)
+      } catch {
+        setResult({ success: false, error: "Erreur réseau et sauvegarde locale impossible" })
+      }
     } finally {
       setLoading(false)
     }
@@ -77,11 +124,15 @@ export function AdhesionForm({ campaigns }: { campaigns: Campaign[] }) {
   if (result?.success) {
     return (
       <div className="flex flex-col items-center justify-center py-12 text-center" role="alert">
-        <div className="w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center text-3xl mb-4">
-          ✓
+        <div className={`w-16 h-16 rounded-full flex items-center justify-center text-3xl mb-4 ${result.offline ? "bg-yellow-500/20" : "bg-green-500/20"}`}>
+          {result.offline ? "📡" : "✓"}
         </div>
-        <h2 className="text-xl font-bold text-green-400">Adhésion validée !</h2>
-        <p className="text-sm text-gray-400 mt-2">Prochaine adhésion dans 2s...</p>
+        <h2 className={`text-xl font-bold ${result.offline ? "text-yellow-400" : "text-green-400"}`}>
+          {result.offline ? "Sauvegardée hors-ligne" : "Adhésion validée !"}
+        </h2>
+        <p className="text-sm text-gray-400 mt-2">
+          {result.offline ? "Sera synchronisée au retour du réseau" : "Prochaine adhésion dans 2s..."}
+        </p>
       </div>
     )
   }

@@ -1,7 +1,18 @@
 import { Resend } from "resend"
 
-// Singleton Resend client
-const resend = new Resend(process.env.RESEND_API_KEY)
+// Lazy singleton Resend client
+let resendInstance: Resend | null = null
+
+function getResend(): Resend {
+  if (!resendInstance) {
+    const apiKey = process.env.RESEND_API_KEY
+    if (!apiKey) {
+      throw new Error("RESEND_API_KEY is not configured")
+    }
+    resendInstance = new Resend(apiKey)
+  }
+  return resendInstance
+}
 
 const FROM_EMAIL = process.env.EMAIL_FROM ?? "F2F OS <noreply@f2f-saas.com>"
 
@@ -21,7 +32,7 @@ async function send(
   html: string
 ): Promise<EmailResult> {
   try {
-    const { data, error } = await resend.emails.send({
+    const { data, error } = await getResend().emails.send({
       from: FROM_EMAIL,
       to,
       subject,

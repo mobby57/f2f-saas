@@ -1,175 +1,127 @@
 import { prisma } from "@/lib/prisma"
-import { getSession } from "@/lib/auth"
+import { getTenantContext, tenantWhere, tenantWhereByCampaign } from "@/lib/tenant"
 import { redirect } from "next/navigation"
-import Link from "next/link"
 
 export default async function DashboardPage() {
-  const session = await getSession()
-  if (!session) redirect("/login")
+  const ctx = await getTenantContext()
+  if (!ctx) redirect("/login")
 
-  // Fetch real stats
-  const [campaignCount, adhesionCount, teamCount, adhesions] = await Promise.all([
-    prisma.campaign.count({ where: { status: "ACTIVE" } }),
-    prisma.adhesion.count(),
-    prisma.team.count(),
-    prisma.adhesion.findMany({
-      select: { status: true, monthlyAmount: true, cancelledAt: true },
-    }),
-  ])
+  const orgWhere = tenantWhere(ctx)
+  const campaignOrgWhere = tenantWhereByCampaign(ctx)
 
-  const validated = adhesions.filter((a) => a.status === "VALIDATED")
-  const cancelled = adhesions.filter((a) => a.status === "CANCELLED")
-  const revenue = validated.length * 260
-  const margin = validated.length * 30
-  const attritionRate = adhesions.length > 0
-    ? Math.round((cancelled.length / adhesions.length) * 100)
-    : 0
+  const [totalAdhesions, validatedAdhesions, campaigns, activeCampaigns] =
+    await Promise.all([
+      prisma.adhesion.count({ where: campaignOrgWhere }),
+      prisma.adhesion.count({ where: { ...campaignOrgWhere, status: "VALIDATED" } }),
+      prisma.campaign.count({ where: orgWhere }),
+      prisma.campaign.findMany({
+        where: { ...orgWhere, status: "ACTIVE" },
+        select: { name: true, client: true },
+      }),
+    ])
 
-  // Recent adhesions
-  const recentAdhesions = await prisma.adhesion.findMany({
-    orderBy: { createdAt: "desc" },
-    take: 5,
-    include: {
-      recruiter: { select: { name: true } },
-      campaign: { select: { name: true } },
+  // Revenue calc — scoped to tenant
+  const validated = await prisma.adhesion.findMany({
+    where: { ...campaignOrgWhere, status: "VALIDATED" },
+    select: {
+      monthlyAmount: true,
+      oneMonthOk: true,
+      campaign: {
+        select: {
+          organization: {
+            select: { revenuePerAdhesion: true, agencyShare: true },
+          },
+        },
+      },
     },
   })
 
+  const totalRevenue = validated.reduce(
+    (sum, a) => sum + (a.campaign.organization?.revenuePerAdhesion ?? 260),
+    0
+  )
+  const totalMargin = validated.reduce(
+    (sum, a) => sum + (a.campaign.organization?.agencyShare ?? 30),
+    0
+  )
+
+  const withOneMonth = validated.filter((a) => a.oneMonthOk !== null)
+  const attrition1M =
+    withOneMonth.length > 0
+      ? (withOneMonth.filter((a) => a.oneMonthOk === false).length /
+          withOneMonth.length) *
+        100
+      : 0
+
   return (
     <div className="space-y-8">
-      {/* Welcome */}
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">
-          Bonjour, {session.name}
-        </h1>
-        <p className="text-sm text-gray-400 mt-1">
-          Vue d&apos;ensemble de votre activité F2F
+        <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
+        <p className="text-gray-400 mt-1">
+          {ctx.isAdmin ? "Vue globale" : `Organisation : ${ctx.user.name}`}
         </p>
       </div>
 
-      {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <KpiCard
-          title="CA Total"
-          value={`${revenue.toLocaleString("fr-FR")} €`}
-          subtitle={`${validated.length} adhésions validées`}
-        />
-        <KpiCard
-          title="Marge Agence"
-          value={`${margin.toLocaleString("fr-FR")} €`}
-          subtitle="30 € / adhésion"
-        />
-        <KpiCard
-          title="Attrition"
-          value={`${attritionRate}%`}
-          subtitle={`${cancelled.length} annulations`}
-          alert={attritionRate > 20}
-        />
-        <KpiCard
-          title="Adhésions"
-          value={String(adhesionCount)}
-          subtitle={`${campaignCount} campagnes · ${teamCount} équipes`}
-        />
+        <Card title="CA Total" value={`${totalRevenue.toLocaleString("fr-FR")} €`} />
+        <Card title="Adhésions validées" value={`${validatedAdhesions}`} />
+        <Card title="Attrition 1M" value={`${attrition1M.toFixed(0)}%`} />
+        <Card title="Marge agence" value={`${totalMargin.toLocaleString("fr-FR")} €`} />
       </div>
 
-      {/* Quick actions */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <QuickAction href="/dashboard/adhesions/new" label="Nouvelle adhésion" icon="📋" />
-        <QuickAction href="/dashboard/campaigns/new" label="Nouvelle campagne" icon="🎯" />
-        <QuickAction href="/dashboard/teams/new" label="Nouvelle équipe" icon="👥" />
-      </div>
-
-      {/* Recent activity */}
-      <div className="border border-white/10 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-white/10 bg-white/[0.02] flex items-center justify-between">
-          <h2 className="text-sm font-medium">Dernières adhésions</h2>
-          <Link href="/dashboard/adhesions" className="text-xs text-blue-400 hover:text-blue-300">
-            Voir tout →
-          </Link>
-        </div>
-        {recentAdhesions.length === 0 ? (
-          <p className="p-4 text-sm text-gray-500">Aucune adhésion enregistrée</p>
-        ) : (
-          <div className="divide-y divide-white/5">
-            {recentAdhesions.map((a) => (
-              <div key={a.id} className="px-4 py-3 flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium">
-                    {a.donorFirstName} {a.donorLastName}
-                  </p>
-                  <p className="text-xs text-gray-500">
-                    {a.campaign.name} · par {a.recruiter.name}
-                  </p>
-                </div>
-                <div className="text-right">
-                  <p className="text-sm font-medium">{a.monthlyAmount} €/mois</p>
-                  <StatusBadge status={a.status} />
-                </div>
-              </div>
-            ))}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Panel title="Campagnes actives">
+          {activeCampaigns.length > 0 ? (
+            <ul className="space-y-2">
+              {activeCampaigns.map((c) => (
+                <li key={c.name} className="flex justify-between">
+                  <span className="font-medium">{c.name}</span>
+                  <span className="text-gray-400 text-sm">{c.client}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-gray-500">Aucune campagne active</p>
+          )}
+        </Panel>
+        <Panel title="Résumé">
+          <div className="space-y-2 text-sm">
+            <Row label="Total campagnes" value={`${campaigns}`} />
+            <Row label="Total adhésions" value={`${totalAdhesions}`} />
+            <Row
+              label="Taux de validation"
+              value={`${totalAdhesions > 0 ? ((validatedAdhesions / totalAdhesions) * 100).toFixed(0) : 0}%`}
+            />
           </div>
-        )}
+        </Panel>
       </div>
     </div>
   )
 }
 
-function KpiCard({
-  title,
-  value,
-  subtitle,
-  alert,
-}: {
-  title: string
-  value: string
-  subtitle: string
-  alert?: boolean
-}) {
+function Card({ title, value }: { title: string; value: string }) {
   return (
     <div className="p-5 rounded-xl border border-white/10 bg-white/[0.03]">
       <p className="text-sm text-gray-400">{title}</p>
-      <p className={`text-2xl font-bold mt-1 ${alert ? "text-red-400" : ""}`}>{value}</p>
-      <p className="text-xs text-gray-500 mt-2">{subtitle}</p>
+      <p className="text-2xl font-bold mt-1">{value}</p>
     </div>
   )
 }
 
-function QuickAction({
-  href,
-  label,
-  icon,
-}: {
-  href: string
-  label: string
-  icon: string
-}) {
+function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <Link
-      href={href}
-      className="flex items-center gap-3 p-4 rounded-xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.05] transition-colors"
-    >
-      <span className="text-lg">{icon}</span>
-      <span className="text-sm font-medium">{label}</span>
-    </Link>
+    <div className="p-5 rounded-xl border border-white/10 bg-white/[0.03]">
+      <p className="text-sm text-gray-400 mb-3">{title}</p>
+      <div>{children}</div>
+    </div>
   )
 }
 
-function StatusBadge({ status }: { status: string }) {
-  const styles: Record<string, string> = {
-    VALIDATED: "text-green-400",
-    PENDING: "text-yellow-400",
-    REJECTED: "text-red-400",
-    CANCELLED: "text-gray-400",
-  }
-  const labels: Record<string, string> = {
-    VALIDATED: "Validée",
-    PENDING: "En attente",
-    REJECTED: "Rejetée",
-    CANCELLED: "Annulée",
-  }
+function Row({ label, value }: { label: string; value: string }) {
   return (
-    <span className={`text-xs ${styles[status] || "text-gray-400"}`}>
-      {labels[status] || status}
-    </span>
+    <div className="flex justify-between">
+      <span className="text-gray-400">{label}</span>
+      <span>{value}</span>
+    </div>
   )
 }

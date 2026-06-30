@@ -8,318 +8,317 @@ const adapter = new PrismaLibSql({
 const prisma = new PrismaClient({ adapter })
 
 async function main() {
-  // Clean existing data
-  await prisma.donation.deleteMany()
+  // Disable FK checks for clean slate
+  await prisma.$executeRawUnsafe("PRAGMA foreign_keys = OFF")
+
+  // Clean all tables
+  await prisma.checkin.deleteMany()
   await prisma.invoiceLine.deleteMany()
   await prisma.invoice.deleteMany()
-  await prisma.checkin.deleteMany()
-  await prisma.adhesion.deleteMany()
   await prisma.mission.deleteMany()
+  await prisma.adhesion.deleteMany()
+  await prisma.donation.deleteMany()
+  await prisma.campaign.deleteMany()
   await prisma.user.deleteMany()
   await prisma.team.deleteMany()
-  await prisma.campaign.deleteMany()
   await prisma.organization.deleteMany()
 
-  // ─── ORGANIZATIONS ──────────────────────────────────────────────────────────
-  const orgAgency = await prisma.organization.create({
+  // Re-enable FK checks
+  await prisma.$executeRawUnsafe("PRAGMA foreign_keys = ON")
+
+  console.log("🧹 Database cleaned")
+
+  // ─── ORGANISATION ─────────────────────────────────────────────────
+  const org = await prisma.organization.create({
     data: {
-      name: "F2F Solutions",
-      siret: "123 456 789 00001",
-      email: "contact@f2f-solutions.fr",
+      name: "F2F Agency Paris",
+      siret: "12345678901234",
+      address: "42 rue de la Paix, 75002 Paris",
+      email: "contact@f2f-agency.fr",
+      phone: "+33 1 42 00 00 00",
       revenuePerAdhesion: 260,
       orgShare: 230,
       agencyShare: 30,
     },
   })
+  console.log("🏢 Organization created:", org.name)
 
-  const orgGreenpeace = await prisma.organization.create({
+  // ─── USERS ────────────────────────────────────────────────────────
+  const admin = await prisma.user.create({
     data: {
-      name: "Greenpeace France",
-      siret: "987 654 321 00001",
-      email: "partenariats@greenpeace.fr",
-      revenuePerAdhesion: 260,
-      orgShare: 230,
-      agencyShare: 30,
-    },
-  })
-
-  const orgMSF = await prisma.organization.create({
-    data: {
-      name: "Médecins Sans Frontières",
-      siret: "456 789 123 00001",
-      email: "partenariats@msf.fr",
-      revenuePerAdhesion: 280,
-      orgShare: 245,
-      agencyShare: 35,
-    },
-  })
-
-  // ─── USERS ──────────────────────────────────────────────────────────────────
-  const _admin = await prisma.user.create({
-    data: {
-      email: "admin@f2f-solutions.fr",
+      email: "admin@f2f.com",
       name: "Sophie Martin",
       role: "ADMIN",
-      organizationId: orgAgency.id,
+      organizationId: org.id,
     },
   })
 
-  const managerIDF = await prisma.user.create({
+  const manager = await prisma.user.create({
     data: {
-      email: "manager.idf@f2f-solutions.fr",
-      name: "Thomas Durand",
+      email: "manager@f2f.com",
+      name: "Thomas Dubois",
       role: "MANAGER",
-      organizationId: orgAgency.id,
+      organizationId: org.id,
     },
   })
 
-  const managerLyon = await prisma.user.create({
-    data: {
-      email: "manager.lyon@f2f-solutions.fr",
-      name: "Claire Petit",
-      role: "MANAGER",
-      organizationId: orgAgency.id,
-    },
-  })
+  const recruiters = await Promise.all([
+    prisma.user.create({
+      data: { email: "lucas@f2f.com", name: "Lucas Bernard", role: "FIELD", organizationId: org.id },
+    }),
+    prisma.user.create({
+      data: { email: "emma@f2f.com", name: "Emma Leroy", role: "FIELD", organizationId: org.id },
+    }),
+    prisma.user.create({
+      data: { email: "hugo@f2f.com", name: "Hugo Moreau", role: "FIELD", organizationId: org.id },
+    }),
+    prisma.user.create({
+      data: { email: "lea@f2f.com", name: "Léa Petit", role: "FIELD", organizationId: org.id },
+    }),
+    prisma.user.create({
+      data: { email: "nathan@f2f.com", name: "Nathan Simon", role: "FIELD", organizationId: org.id },
+    }),
+  ])
 
-  const _clientGP = await prisma.user.create({
+  const client = await prisma.user.create({
     data: {
-      email: "contact@greenpeace.fr",
-      name: "Marie Lefevre",
+      email: "client@greenpeace.org",
+      name: "Greenpeace France",
       role: "CLIENT",
-      organizationId: orgGreenpeace.id,
+      organizationId: org.id,
     },
   })
 
-  const _clientMSF = await prisma.user.create({
-    data: {
-      email: "contact@msf.fr",
-      name: "Jean Dupont",
-      role: "CLIENT",
-      organizationId: orgMSF.id,
-    },
-  })
+  console.log("👤 Users created:", 8)
 
-  // ─── TEAMS ─────────────────────────────────────────────────────────────────
-  const teamIDF = await prisma.team.create({
+  // ─── TEAM ─────────────────────────────────────────────────────────
+  const team = await prisma.team.create({
     data: {
       name: "Équipe Île-de-France",
-      organizationId: orgAgency.id,
-      managerId: managerIDF.id,
+      organizationId: org.id,
+      managerId: manager.id,
     },
   })
 
-  const teamLyon = await prisma.team.create({
-    data: {
-      name: "Équipe Lyon-Rhône",
-      organizationId: orgAgency.id,
-      managerId: managerLyon.id,
-    },
-  })
-
-  // Field recruiters
-  const recruiters = []
-  const recruiterNames = [
-    "Lucas Bernard",
-    "Emma Moreau",
-    "Hugo Laurent",
-    "Léa Simon",
-    "Nathan Michel",
-    "Chloé Garcia",
-  ]
-
-  for (let i = 0; i < recruiterNames.length; i++) {
-    const recruiter = await prisma.user.create({
-      data: {
-        email: `recruiter${i + 1}@f2f-solutions.fr`,
-        name: recruiterNames[i],
-        role: "FIELD",
-        organizationId: orgAgency.id,
-        teamId: i < 3 ? teamIDF.id : teamLyon.id,
-      },
+  // Assign recruiters to team
+  for (const r of recruiters) {
+    await prisma.user.update({
+      where: { id: r.id },
+      data: { teamId: team.id },
     })
-    recruiters.push(recruiter)
   }
+  console.log("👥 Team created with 5 recruiters")
 
-  // ─── CAMPAIGNS ──────────────────────────────────────────────────────────────
-  const campaignGP = await prisma.campaign.create({
+  // ─── CAMPAIGNS ────────────────────────────────────────────────────
+  const campaignGreenpeace = await prisma.campaign.create({
     data: {
-      name: "Greenpeace France 2027",
-      client: "Greenpeace",
+      name: "Greenpeace Climat 2027",
+      client: "Greenpeace France",
       budget: 500000,
       startDate: new Date("2027-01-15"),
-      endDate: new Date("2027-12-31"),
       status: "ACTIVE",
-      organizationId: orgGreenpeace.id,
+      organizationId: org.id,
     },
   })
 
   const campaignMSF = await prisma.campaign.create({
     data: {
-      name: "MSF Urgence Climat 2027",
-      client: "MSF",
+      name: "MSF Urgences",
+      client: "Médecins Sans Frontières",
       budget: 350000,
-      startDate: new Date("2027-03-01"),
-      endDate: new Date("2027-09-30"),
+      startDate: new Date("2027-02-01"),
       status: "ACTIVE",
-      organizationId: orgMSF.id,
+      organizationId: org.id,
     },
   })
 
-  const _campaignGPOld = await prisma.campaign.create({
+  const campaignUnicef = await prisma.campaign.create({
     data: {
-      name: "Greenpeace Océans 2026",
-      client: "Greenpeace",
-      budget: 400000,
-      startDate: new Date("2026-01-01"),
-      endDate: new Date("2026-12-31"),
-      status: "COMPLETED",
-      organizationId: orgGreenpeace.id,
+      name: "UNICEF Éducation",
+      client: "UNICEF France",
+      budget: 250000,
+      startDate: new Date("2027-03-01"),
+      status: "DRAFT",
+      organizationId: org.id,
     },
   })
 
-  // ─── MISSIONS ───────────────────────────────────────────────────────────────
-  const missions = []
-  const locations = [
-    "Paris - Châtelet",
-    "Paris - Bastille",
-    "Paris - Montparnasse",
-    "Lyon - Bellecour",
-    "Lyon - Part-Dieu",
-    "Lyon - Confluence",
-  ]
+  console.log("🎯 Campaigns created:", 3)
 
+  // ─── MISSIONS ─────────────────────────────────────────────────────
+  const today = new Date()
+  const tomorrow = new Date(today)
+  tomorrow.setDate(tomorrow.getDate() + 1)
+
+  const mission1 = await prisma.mission.create({
+    data: {
+      date: today,
+      location: "Gare du Nord, Paris",
+      teamId: team.id,
+      campaignId: campaignGreenpeace.id,
+      status: "IN_PROGRESS",
+    },
+  })
+
+  const mission2 = await prisma.mission.create({
+    data: {
+      date: tomorrow,
+      location: "Place de la République, Paris",
+      teamId: team.id,
+      campaignId: campaignGreenpeace.id,
+      status: "PLANNED",
+    },
+  })
+
+  await prisma.mission.create({
+    data: {
+      date: tomorrow,
+      location: "Châtelet-Les Halles, Paris",
+      teamId: team.id,
+      campaignId: campaignMSF.id,
+      status: "PLANNED",
+    },
+  })
+
+  console.log("📍 Missions created:", 3)
+
+  // ─── ADHESIONS (today + past) ─────────────────────────────────────
+  const firstNames = ["Marie", "Jean", "Pierre", "Claire", "Antoine", "Julie", "Nicolas", "Camille", "Alexandre", "Isabelle", "François", "Nathalie", "Philippe", "Valérie", "Christophe", "Sandrine", "Laurent", "Céline", "Stéphane", "Aurélie"]
+  const lastNames = ["Dupont", "Martin", "Durand", "Lefebvre", "Michel", "Garcia", "David", "Bertrand", "Roux", "Vincent", "Fournier", "Morel", "Girard", "Lambert", "Bonnet", "Francois", "Mercier", "Dupuis", "Robin", "Clement"]
+
+  let adhesionCount = 0
+
+  // Adhésions d'aujourd'hui (pour tester "Ma journée")
   for (let i = 0; i < 12; i++) {
-    const mission = await prisma.mission.create({
-      data: {
-        date: new Date(2027, 0 + Math.floor(i / 2), 15 + (i % 7)),
-        location: locations[i % locations.length],
-        teamId: i < 6 ? teamIDF.id : teamLyon.id,
-        campaignId: i < 8 ? campaignGP.id : campaignMSF.id,
-        status: i < 4 ? "COMPLETED" : i < 8 ? "IN_PROGRESS" : "PLANNED",
-      },
-    })
-    missions.push(mission)
-  }
-
-  // ─── ADHESIONS (50 réalistes) ────────────────────────────────────────────────
-  const firstNames = ["Pierre", "Marie", "Jean", "Sophie", "François", "Isabelle", "Michel", "Céline", "Antoine", "Julie"]
-  const lastNames = ["Durand", "Martin", "Bernard", "Petit", "Robert", "Richard", "Moreau", "Simon", "Laurent", "Leroy"]
-  const ibans = [
-    "FR7630001007941234567890185",
-    "FR7630004000031234567890143",
-    "FR7630006000011234567890189",
-  ]
-
-  for (let i = 0; i < 50; i++) {
     const recruiter = recruiters[i % recruiters.length]
-    const campaign = i < 35 ? campaignGP : campaignMSF
-
-    // Simulate varied attrition patterns
-    const r = Math.random()
-    const validated = r > 0.1 // 90% validated
-    const oneMonth = validated && r > 0.15
-    const threeMonth = oneMonth && r > 0.25
-    const sixMonth = threeMonth && r > 0.4
-    const twelveMonth = sixMonth && r > 0.55
+    const status = i < 8 ? "VALIDATED" : i < 10 ? "PENDING" : "REJECTED"
 
     await prisma.adhesion.create({
       data: {
-        campaignId: campaign.id,
+        campaignId: campaignGreenpeace.id,
         recruiterId: recruiter.id,
-        donorFirstName: firstNames[i % firstNames.length],
-        donorLastName: lastNames[i % lastNames.length],
-        donorEmail: `donor${i + 1}@example.com`,
-        donorPhone: `+33 6 ${String(i).padStart(2, "0")} ${String(i * 3).padStart(2, "0")} ${String(i * 7).padStart(2, "0")} ${String(i * 11).padStart(2, "0")}`,
-        iban: ibans[i % ibans.length],
+        donorFirstName: firstNames[i],
+        donorLastName: lastNames[i],
+        donorEmail: `${firstNames[i].toLowerCase()}.${lastNames[i].toLowerCase()}@email.com`,
+        donorPhone: `06 ${String(Math.floor(Math.random() * 100)).padStart(2, "0")} ${String(Math.floor(Math.random() * 100)).padStart(2, "0")} ${String(Math.floor(Math.random() * 100)).padStart(2, "0")} ${String(Math.floor(Math.random() * 100)).padStart(2, "0")}`,
+        iban: "FR76 3000 6000 0112 3456 7890 189",
         ibanValid: true,
-        monthlyAmount: [10, 15, 20, 25, 30][i % 5],
-        status: validated ? "VALIDATED" : i % 10 === 0 ? "REJECTED" : "PENDING",
-        validatedAt: validated ? new Date(2027, 0, 15 + i) : null,
-        oneMonthOk: oneMonth ? true : oneMonth === false ? false : null,
-        threeMonthOk: threeMonth ? true : threeMonth === false ? false : null,
-        sixMonthOk: sixMonth ? true : sixMonth === false ? false : null,
-        twelveMonthOk: twelveMonth ? true : twelveMonth === false ? false : null,
+        monthlyAmount: [10, 15, 20, 30][Math.floor(Math.random() * 4)],
+        status,
+        validatedAt: status === "VALIDATED" ? new Date() : null,
       },
     })
+    adhesionCount++
   }
 
-  // ─── LEGACY DONATIONS (pour compatibilité Quality Engine) ───────────────────
-  for (let i = 1; i <= 25; i++) {
-    await prisma.donation.create({
+  // Adhésions passées (pour tester facturation + qualité)
+  for (let i = 0; i < 45; i++) {
+    const recruiter = recruiters[i % recruiters.length]
+    const daysAgo = Math.floor(Math.random() * 180) + 7
+    const createdAt = new Date()
+    createdAt.setDate(createdAt.getDate() - daysAgo)
+
+    const isCancelled = Math.random() < 0.15
+    const status = isCancelled ? "CANCELLED" : "VALIDATED"
+
+    await prisma.adhesion.create({
       data: {
-        campaignId: campaignGP.id,
-        amount: 15,
-        status: "VALIDATED",
-        signedAt: new Date(),
-        oneMonthAt: i % 5 !== 0 ? new Date() : null,
-        threeMonthAt: i % 7 !== 0 ? new Date() : null,
-        sixMonthAt: i % 9 !== 0 ? new Date() : null,
-        twelveMonthAt: i % 12 !== 0 ? new Date() : null,
+        campaignId: i % 3 === 0 ? campaignMSF.id : campaignGreenpeace.id,
+        recruiterId: recruiter.id,
+        donorFirstName: firstNames[i % 20],
+        donorLastName: lastNames[(i + 5) % 20],
+        donorEmail: `donor${i}@email.com`,
+        donorPhone: "06 00 00 00 00",
+        iban: "FR76 3000 6000 0112 3456 7890 189",
+        ibanValid: true,
+        monthlyAmount: [10, 15, 20, 25, 30][Math.floor(Math.random() * 5)],
+        status,
+        validatedAt: status === "VALIDATED" ? createdAt : null,
+        cancelledAt: isCancelled ? new Date(createdAt.getTime() + 30 * 24 * 60 * 60 * 1000) : null,
+        cancellationReason: isCancelled ? "Prélèvement rejeté" : null,
+        oneMonthOk: daysAgo > 30 ? (Math.random() > 0.1 ? true : null) : null,
+        threeMonthOk: daysAgo > 90 ? (Math.random() > 0.2 ? true : null) : null,
+        sixMonthOk: daysAgo > 180 ? (Math.random() > 0.3 ? true : null) : null,
+        createdAt,
       },
     })
+    adhesionCount++
   }
 
-  // ─── CHECKINS ────────────────────────────────────────────────────────────────
-  // Simulate check-ins for completed missions
-  for (const mission of missions.slice(0, 4)) {
-    const teamMembers = mission.teamId === teamIDF.id ? recruiters.slice(0, 3) : recruiters.slice(3)
-    for (const member of teamMembers) {
-      await prisma.checkin.create({
-        data: {
-          userId: member.id,
-          missionId: mission.id,
-          checkInAt: new Date(mission.date.getTime() + 8 * 60 * 60 * 1000), // 8h
-          checkOutAt: new Date(mission.date.getTime() + 16 * 60 * 60 * 1000), // 16h
-          latitude: 48.8566 + (Math.random() - 0.5) * 0.05,
-          longitude: 2.3522 + (Math.random() - 0.5) * 0.05,
-        },
-      })
-    }
-  }
+  console.log("📋 Adhesions created:", adhesionCount)
 
-  // ─── INVOICES ───────────────────────────────────────────────────────────────
+  // ─── INVOICES ─────────────────────────────────────────────────────
+  const lastMonth = new Date()
+  lastMonth.setMonth(lastMonth.getMonth() - 1)
+  const lastMonthStart = new Date(lastMonth.getFullYear(), lastMonth.getMonth(), 1)
+  const lastMonthEnd = new Date(lastMonth.getFullYear(), lastMonth.getMonth() + 1, 0)
+
   const invoice = await prisma.invoice.create({
     data: {
-      organizationId: orgAgency.id,
-      number: "F2F-2027-001",
-      periodStart: new Date("2027-01-01"),
-      periodEnd: new Date("2027-01-31"),
-      status: "ISSUED",
-      totalGross: 260 * 18,
-      totalOrgShare: 230 * 18,
-      totalAgency: 30 * 18,
-      adhesionCount: 18,
-      issuedAt: new Date("2027-02-05"),
+      organizationId: org.id,
+      number: "F2F-AGEN-202706-A1B2",
+      periodStart: lastMonthStart,
+      periodEnd: lastMonthEnd,
+      totalGross: 35 * 260,
+      totalOrgShare: 35 * 230,
+      totalAgency: 35 * 30,
+      adhesionCount: 35,
+      status: "PAID",
+      issuedAt: new Date(lastMonthEnd.getTime() + 2 * 24 * 60 * 60 * 1000),
+      paidAt: new Date(lastMonthEnd.getTime() + 10 * 24 * 60 * 60 * 1000),
+      lines: {
+        create: [
+          { description: "Adhésions validées (35 × 260€)", quantity: 35, unitPrice: 260, total: 9100, type: "ADHESION_REVENUE" },
+          { description: "Part ONG (35 × 230€)", quantity: 35, unitPrice: 230, total: 8050, type: "ORG_SHARE" },
+          { description: "Marge agence (35 × 30€)", quantity: 35, unitPrice: 30, total: 1050, type: "AGENCY_MARGIN" },
+        ],
+      },
     },
   })
 
-  await prisma.invoiceLine.create({
+  await prisma.invoice.create({
     data: {
-      invoiceId: invoice.id,
-      description: "Adhésions validées janvier 2027",
-      quantity: 18,
-      unitPrice: 260,
-      total: 260 * 18,
-      type: "ADHESION_REVENUE",
+      organizationId: org.id,
+      number: "F2F-AGEN-202707-C3D4",
+      periodStart: new Date(today.getFullYear(), today.getMonth(), 1),
+      periodEnd: today,
+      totalGross: 8 * 260,
+      totalOrgShare: 8 * 230,
+      totalAgency: 8 * 30,
+      adhesionCount: 8,
+      status: "DRAFT",
+      lines: {
+        create: [
+          { description: "Adhésions validées (8 × 260€)", quantity: 8, unitPrice: 260, total: 2080, type: "ADHESION_REVENUE" },
+          { description: "Part ONG (8 × 230€)", quantity: 8, unitPrice: 230, total: 1840, type: "ORG_SHARE" },
+          { description: "Marge agence (8 × 30€)", quantity: 8, unitPrice: 30, total: 240, type: "AGENCY_MARGIN" },
+        ],
+      },
     },
   })
 
-  console.log("✅ Seed multi-tenant completed:")
-  console.log("   - 3 organisations (F2F Agency, Greenpeace, MSF)")
-  console.log("   - 11 users (admin, 2 managers, 6 recruiters, 2 clients)")
-  console.log("   - 2 teams (IDF, Lyon)")
-  console.log("   - 3 campaigns (2 active, 1 completed)")
-  console.log("   - 12 missions + check-ins")
-  console.log("   - 50 adhesions with varied attrition")
-  console.log("   - 25 legacy donations")
-  console.log("   - 1 invoice with line")
-  console.log("")
-  console.log("🔑 Login credentials:")
-  console.log("   admin@f2f-solutions.fr (ADMIN)")
-  console.log("   manager.idf@f2f-solutions.fr (MANAGER)")
-  console.log("   recruiter1@f2f-solutions.fr (FIELD)")
-  console.log("   contact@greenpeace.fr (CLIENT)")
+  console.log("🧾 Invoices created:", 2)
+
+  // ─── CHECKINS ─────────────────────────────────────────────────────
+  for (const r of recruiters.slice(0, 3)) {
+    await prisma.checkin.create({
+      data: {
+        userId: r.id,
+        missionId: mission1.id,
+        checkInAt: new Date(today.setHours(9, 0, 0, 0)),
+        latitude: 48.8809,
+        longitude: 2.3553,
+      },
+    })
+  }
+  console.log("📍 Checkins created:", 3)
+
+  console.log("\n✅ Seed completed!")
+  console.log("\n📧 Login credentials:")
+  console.log("  Admin:     admin@f2f.com")
+  console.log("  Manager:   manager@f2f.com")
+  console.log("  Recruiter: lucas@f2f.com / emma@f2f.com / hugo@f2f.com / lea@f2f.com / nathan@f2f.com")
+  console.log("  Client:    client@greenpeace.org")
 }
 
 main()

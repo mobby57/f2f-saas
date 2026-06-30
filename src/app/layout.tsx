@@ -15,7 +15,19 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "F2F OS — Field Fundraising Operating System",
   description: "Pilotage en temps réel de la performance, qualité et durabilité des campagnes terrain",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "F2F OS",
+  },
 };
+
+export function generateViewport() {
+  return {
+    themeColor: "#3b82f6",
+  }
+}
 
 export default function RootLayout({
   children,
