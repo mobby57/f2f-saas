@@ -5,14 +5,14 @@ import Link from "next/link"
 import type { SessionUser } from "@/lib/auth"
 
 const navItems = [
-  { label: "Dashboard", href: "/dashboard" },
-  { label: "Campagnes", href: "/dashboard/campaigns" },
-  { label: "Adhésions", href: "/dashboard/donations" },
-  { label: "Qualité", href: "/dashboard/quality" },
-  { label: "Facturation", href: "/dashboard/billing" },
-  { label: "Pricing", href: "/dashboard/pricing" },
-  { label: "Simulation", href: "/dashboard/simulation" },
-  { label: "Stratégie", href: "/dashboard/strategie" },
+  { label: "Dashboard", href: "/dashboard", icon: "📊" },
+  { label: "Campagnes", href: "/dashboard/campaigns", icon: "🎯" },
+  { label: "Adhésions", href: "/dashboard/donations", icon: "🤝" },
+  { label: "Missions", href: "/dashboard/missions", icon: "📍" },
+  { label: "Qualité", href: "/dashboard/quality", icon: "⭐" },
+  { label: "Facturation", href: "/dashboard/billing", icon: "💰" },
+  { label: "Équipes", href: "/dashboard/teams", icon: "👥" },
+  { label: "Stratégie", href: "/dashboard/strategie", icon: "🧭" },
 ]
 
 export function MobileNav({ user }: { user?: SessionUser | null }) {
@@ -21,11 +21,13 @@ export function MobileNav({ user }: { user?: SessionUser | null }) {
   return (
     <div className="lg:hidden">
       {/* Top bar */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
-        <span className="font-bold">F2F Manager</span>
+      <div className="flex items-center justify-between px-4 py-3 bg-white border-b border-slate-200 shadow-sm">
+        <span className="font-bold text-slate-800">
+          F2F <span className="text-blue-600">Manager</span>
+        </span>
         <button
           onClick={() => setOpen(!open)}
-          className="p-2 rounded-lg hover:bg-white/5 transition"
+          className="p-2 rounded-lg hover:bg-slate-100 transition text-slate-600"
           aria-label="Menu"
         >
           <svg
@@ -45,20 +47,21 @@ export function MobileNav({ user }: { user?: SessionUser | null }) {
 
       {/* Dropdown nav */}
       {open && (
-        <nav className="absolute top-[53px] left-0 right-0 z-50 bg-[#0b0f19] border-b border-white/10 p-4 space-y-1">
+        <nav className="absolute top-[53px] left-0 right-0 z-50 bg-white border-b border-slate-200 shadow-lg p-4 space-y-0.5">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:text-white hover:bg-white/5 transition"
+              className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition"
             >
+              <span>{item.icon}</span>
               {item.label}
             </Link>
           ))}
           {user && (
-            <div className="pt-3 mt-3 border-t border-white/10 text-xs text-gray-500">
-              <p className="font-medium text-gray-300">{user.name}</p>
+            <div className="pt-3 mt-3 border-t border-slate-200 text-xs text-slate-500">
+              <p className="font-medium text-slate-700">{user.name}</p>
               <p>{user.role}</p>
             </div>
           )}

@@ -56,17 +56,17 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
-        <p className="text-gray-400 mt-1">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-800">Dashboard</h1>
+        <p className="text-slate-500 mt-1">
           {ctx.isAdmin ? "Vue globale" : `Organisation : ${ctx.user.name}`}
         </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card title="CA Total" value={`${totalRevenue.toLocaleString("fr-FR")} €`} />
-        <Card title="Adhésions validées" value={`${validatedAdhesions}`} />
-        <Card title="Attrition 1M" value={`${attrition1M.toFixed(0)}%`} />
-        <Card title="Marge agence" value={`${totalMargin.toLocaleString("fr-FR")} €`} />
+        <Card title="CA Total" value={`${totalRevenue.toLocaleString("fr-FR")} €`} color="blue" />
+        <Card title="Adhésions validées" value={`${validatedAdhesions}`} color="green" />
+        <Card title="Attrition 1M" value={`${attrition1M.toFixed(0)}%`} color="amber" />
+        <Card title="Marge agence" value={`${totalMargin.toLocaleString("fr-FR")} €`} color="indigo" />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -74,14 +74,14 @@ export default async function DashboardPage() {
           {activeCampaigns.length > 0 ? (
             <ul className="space-y-2">
               {activeCampaigns.map((c) => (
-                <li key={c.name} className="flex justify-between">
-                  <span className="font-medium">{c.name}</span>
-                  <span className="text-gray-400 text-sm">{c.client}</span>
+                <li key={c.name} className="flex justify-between items-center">
+                  <span className="font-medium text-slate-700">{c.name}</span>
+                  <span className="text-slate-400 text-sm">{c.client}</span>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-gray-500">Aucune campagne active</p>
+            <p className="text-slate-400">Aucune campagne active</p>
           )}
         </Panel>
         <Panel title="Résumé">
@@ -99,19 +99,25 @@ export default async function DashboardPage() {
   )
 }
 
-function Card({ title, value }: { title: string; value: string }) {
+function Card({ title, value, color }: { title: string; value: string; color: string }) {
+  const colors: Record<string, string> = {
+    blue: "border-l-blue-500 bg-blue-50/50",
+    green: "border-l-emerald-500 bg-emerald-50/50",
+    amber: "border-l-amber-500 bg-amber-50/50",
+    indigo: "border-l-indigo-500 bg-indigo-50/50",
+  }
   return (
-    <div className="p-5 rounded-xl border border-white/10 bg-white/[0.03]">
-      <p className="text-sm text-gray-400">{title}</p>
-      <p className="text-2xl font-bold mt-1">{value}</p>
+    <div className={`p-5 rounded-xl bg-white border border-slate-200 border-l-4 shadow-sm ${colors[color] || ""}`}>
+      <p className="text-sm text-slate-500">{title}</p>
+      <p className="text-2xl font-bold mt-1 text-slate-800">{value}</p>
     </div>
   )
 }
 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="p-5 rounded-xl border border-white/10 bg-white/[0.03]">
-      <p className="text-sm text-gray-400 mb-3">{title}</p>
+    <div className="p-5 rounded-xl bg-white border border-slate-200 shadow-sm">
+      <p className="text-sm font-medium text-slate-500 mb-3">{title}</p>
       <div>{children}</div>
     </div>
   )
@@ -120,8 +126,8 @@ function Panel({ title, children }: { title: string; children: React.ReactNode }
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between">
-      <span className="text-gray-400">{label}</span>
-      <span>{value}</span>
+      <span className="text-slate-500">{label}</span>
+      <span className="font-medium text-slate-700">{value}</span>
     </div>
   )
 }
