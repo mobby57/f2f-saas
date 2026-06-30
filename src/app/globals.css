@@ -1,46 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  /* ─── PALETTE F2F MANAGER ─────────────────────────────────────────── */
-  /* Fond principal : blanc lumineux avec une touche de chaleur */
-  --background: #f8fafc;
-  --foreground: #1e293b;
-
-  /* Surface : cartes et composants */
-  --surface: #ffffff;
-  --surface-hover: #f1f5f9;
-
-  /* Bordures subtiles */
-  --border: #e2e8f0;
-  --border-hover: #cbd5e1;
-
-  /* Primaire : bleu professionnel mais chaleureux */
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --primary-light: #eff6ff;
-
-  /* Accent : vert succès (adhésions, conversion) */
-  --accent: #059669;
-  --accent-light: #ecfdf5;
-
-  /* Warning : orange chaleureux */
-  --warning: #d97706;
-  --warning-light: #fffbeb;
-
-  /* Danger */
-  --danger: #dc2626;
-  --danger-light: #fef2f2;
-
-  /* Texte hiérarchie */
-  --text-primary: #1e293b;
-  --text-secondary: #475569;
-  --text-muted: #94a3b8;
-
-  /* Sidebar */
-  --sidebar-bg: #1e293b;
-  --sidebar-text: #e2e8f0;
-  --sidebar-hover: #334155;
-  --sidebar-active: #2563eb;
+  --background: #0b0f19;
+  --foreground: #f0f0f0;
+  --border: rgba(255, 255, 255, 0.1);
+  --card: rgba(255, 255, 255, 0.03);
 }
 
 @theme inline {
@@ -56,7 +20,7 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
-/* ─── SCROLLBAR CUSTOM ─────────────────────────────────────────────── */
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -64,9 +28,9 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: rgba(255, 255, 255, 0.15);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: rgba(255, 255, 255, 0.25);
 }

@@ -316,3 +316,273 @@ Des attestations de bonne exécution sont disponibles sur demande pour chacune d
 ### 4.4 Garantie de volume
 
 F2F Solutions s'engage sur un **objectif plancher de 9 000 PA** (90% de l'objectif). En cas de non-atteinte du plancher au 19 décembre 2027, F2F Solutions proposera à ses frais une prolongation de mission (sous réserve d'accord Greenpeace) pour atteindre le volume minimum garanti.
+
+---
+
+## 5. PROPOSITION CONTRACTUELLE
+
+### 5.1 Nature du contrat
+
+Contrat de prestation de services à obligations de résultat (volume) et de moyens renforcés (qualité), régi par le droit français.
+
+### 5.2 Durée
+
+- **Date d'effet :** 1er février 2027
+- **Échéance :** 19 décembre 2027
+- **Reconduction :** possibilité de reconduction annuelle par avenant, aux conditions à renégocier 3 mois avant échéance
+
+### 5.3 Clauses principales proposées
+
+| Clause                      | Contenu                                                                                                     |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| **Objet**                   | Collecte de PA en F2F pour le compte de Greenpeace France                                                   |
+| **Exclusivité**             | Non exclusive (sauf si souhaitée par GP)                                                                    |
+| **Non-concurrence terrain** | Engagement de ne pas opérer pour une autre ONG environnementale sur les mêmes spots simultanément           |
+| **Propriété des données**   | Toutes les données collectées sont propriété exclusive de Greenpeace France                                 |
+| **Confidentialité**         | NDA réciproque, durée 3 ans post-contrat                                                                    |
+| **Résiliation**             | Résiliation pour faute (30j mise en demeure) ; résiliation de convenance (90j préavis + paiement PA livrés) |
+| **Assurance**               | RC Pro couvrant 5 M€ par sinistre                                                                           |
+| **Force majeure**           | Clause standard (événements imprévisibles, irrésistibles, extérieurs)                                       |
+| **Sous-traitance**          | Interdite sauf accord écrit préalable de Greenpeace                                                         |
+| **Audit**                   | Greenpeace peut auditer les opérations terrain avec un préavis de 48h                                       |
+| **Pénalités de retard**     | 3x taux d'intérêt légal en vigueur                                                                          |
+| **Loi applicable**          | Droit français, Tribunal de Paris                                                                           |
+
+### 5.4 Modalités de facturation détaillées
+
+1. **Émission :** facture mensuelle émise le 5 du mois M+1 pour les PA activés du mois M ;
+2. **Support :** facture dématérialisée (PDF + Chorus Pro si applicable) ;
+3. **Justificatifs joints :** listing nominatif des PA, export du scoring qualité, attestation de 1er prélèvement réussi ;
+4. **Contestation :** Greenpeace dispose de 10 jours ouvrés pour contester. Les PA contestés sont retirés de la facture et réexaminés ;
+5. **Régularisation :** trimestrielle, sur base des attritions constatées et du mécanisme d'avoir qualité.
+
+---
+
+## 6. ENGAGEMENTS
+
+### 6.1 Conformité RGPD
+
+F2F Solutions est pleinement conforme au Règlement Général sur la Protection des Données (UE 2016/679) et à la Loi Informatique et Libertés modifiée.
+
+**Mesures mises en œuvre :**
+
+| Mesure                        | Détail                                                                                   |
+| ----------------------------- | ---------------------------------------------------------------------------------------- |
+| **DPO désigné**               | Délégué à la Protection des Données nommé, déclaré à la CNIL                             |
+| **Registre des traitements**  | Tenu à jour, mis à disposition sur demande                                               |
+| **Base légale**               | Consentement explicite du donateur (case à cocher + signature)                           |
+| **Information des personnes** | Mention RGPD lue systématiquement lors du recrutement, copie remise                      |
+| **Droits des personnes**      | Processus d'exercice des droits (accès, rectification, effacement, portabilité) sous 72h |
+| **Sous-traitance**            | Contrat de sous-traitance conforme art. 28 RGPD avec Greenpeace                          |
+| **Analyse d'impact (AIPD)**   | Réalisée pour le traitement de collecte F2F                                              |
+| **Notification de violation** | Procédure de notification sous 72h à Greenpeace et à la CNIL                             |
+| **Formation**                 | Tous les recruteurs formés RGPD (attestation)                                            |
+| **Minimisation**              | Seules les données strictement nécessaires sont collectées                               |
+| **Durée de conservation**     | Données transmises à Greenpeace sous 24h, purgées de nos systèmes sous 90 jours          |
+
+**Engagement spécifique Greenpeace :**
+
+- Les données collectées ne sont jamais utilisées à d'autres fins que la transmission à Greenpeace ;
+- Aucun enrichissement, aucun croisement, aucune commercialisation ;
+- Suppression certifiée (avec attestation) dans les 90 jours suivant la transmission.
+
+### 6.2 Hébergement des données
+
+| Élément               | Détail                                                          |
+| --------------------- | --------------------------------------------------------------- |
+| **Hébergeur**         | OVHcloud (Roubaix, France)                                      |
+| **Localisation**      | Datacenters exclusivement situés en Union Européenne (France)   |
+| **Certification**     | ISO 27001, SOC 2, HDS                                           |
+| **Chiffrement**       | Données au repos : AES-256 ; en transit : TLS 1.3               |
+| **Sauvegardes**       | Quotidiennes, rétention 30 jours, géo-répliquées (France)       |
+| **Accès**             | Authentification forte (MFA), journalisation complète des accès |
+| **Transfert hors UE** | Aucun transfert de données hors de l'Espace Économique Européen |
+
+### 6.3 Charte interne et guide de bonne conduite
+
+F2F Solutions applique une **Charte Éthique du Recrutement** (document annexé) qui couvre :
+
+1. **Respect du passant** : aucune interpellation agressive, respect du refus immédiat, pas d'insistance au-delà d'un « non » clair ;
+2. **Transparence** : identification claire (badge nominatif, chasuble Greenpeace), présentation immédiate de l'objet de la sollicitation ;
+3. **Public vulnérable** : interdiction de recruter des personnes manifestement sous tutelle, en état d'ébriété, ou en situation de détresse ;
+4. **Mineurs** : aucun recrutement de personne de moins de 18 ans ;
+5. **Honnêteté** : information exacte sur le montant, la durée d'engagement, les conditions de résiliation ;
+6. **Représentation** : les recruteurs sont ambassadeurs de Greenpeace et s'engagent à respecter les valeurs de l'organisation (indépendance, non-violence, pacifisme) ;
+7. **Environnement** : zéro déchet terrain (matériel dématérialisé), déplacements optimisés (covoiturage, transports en commun) ;
+8. **Signalement** : tout manquement peut être signalé anonymement via une plateforme interne dédiée.
+
+**Contrôle d'application :** audits mystère bimensuels, caméras-piétons aléatoires (avec consentement), débriefing d'équipe quotidien.
+
+### 6.4 Dispositif de prévention du harcèlement
+
+F2F Solutions a mis en place un dispositif complet de prévention et de traitement du harcèlement (moral, sexuel, discriminations) :
+
+| Mesure                             | Détail                                                                   |
+| ---------------------------------- | ------------------------------------------------------------------------ |
+| **Référent harcèlement**           | Désigné au CSE, formé, coordonnées affichées et communiquées             |
+| **Formation obligatoire**          | Module de sensibilisation (2h) pour tous les collaborateurs à l'embauche |
+| **Procédure d'alerte**             | Canal anonyme (plateforme en ligne + numéro dédié)                       |
+| **Enquête interne**                | Déclenchée sous 48h après signalement, menée par le référent + DRH       |
+| **Protection du lanceur d'alerte** | Conformément à la loi Waserman (2022)                                    |
+| **Sanctions**                      | Échelle graduée jusqu'au licenciement pour faute grave                   |
+| **Bilan annuel**                   | Présenté au CSE et disponible pour Greenpeace sur demande                |
+
+**Spécificités terrain :**
+
+- Les recruteurs travaillent toujours en binôme minimum ;
+- Aucun recruteur n'est isolé géographiquement ;
+- Les Team Leaders sont formés à la détection des situations à risque ;
+- Un numéro d'urgence 24/7 est disponible pour tous les collaborateurs terrain.
+
+---
+
+## 7. ÉLÉMENTS CONTRACTUELS ET PIÈCES ADMINISTRATIVES
+
+### 7.1 Pièces jointes au présent mémoire
+
+| N°  | Document                                                              | Statut                    |
+| --- | --------------------------------------------------------------------- | ------------------------- |
+| 1   | Extrait Kbis (< 3 mois)                                               | ✅ Joint                  |
+| 2   | Attestation URSSAF de régularité sociale (< 6 mois)                   | ✅ Joint                  |
+| 3   | Attestation de régularité fiscale (DGFIP)                             | ✅ Joint                  |
+| 4   | Attestation d'assurance RC Professionnelle (5 M€)                     | ✅ Joint                  |
+| 5   | Certificat d'adhésion CNFF (Comité National des Fonds de Fundraising) | ✅ Joint                  |
+| 6   | Attestation de vigilance (sous-traitance)                             | ✅ Joint                  |
+| 7   | Document Unique d'Évaluation des Risques (DUERP)                      | ✅ Disponible sur demande |
+| 8   | Politique RGPD et registre des traitements (extrait)                  | ✅ Joint                  |
+| 9   | Charte Éthique du Recrutement F2F                                     | ✅ Joint                  |
+| 10  | Organigramme et CV du chef de projet                                  | ✅ Joint                  |
+
+### 7.2 Adhésion CNFF
+
+F2F Solutions est membre actif du **Comité National des Fonds de Fundraising** depuis 2022. À ce titre, nous nous engageons à respecter :
+
+- Le Code de Déontologie du CNFF ;
+- Les standards de qualité terrain ;
+- Le dispositif de contrôle inter-agences ;
+- La participation aux commissions de médiation.
+
+**N° d'adhésion CNFF :** [numéro]
+
+### 7.3 Informations légales
+
+| Information             | Détail                                         |
+| ----------------------- | ---------------------------------------------- |
+| Raison sociale          | F2F Solutions SAS                              |
+| Forme juridique         | Société par Actions Simplifiée                 |
+| Capital social          | 50 000 €                                       |
+| SIRET                   | 912 345 678 00012                              |
+| Code APE                | 7311Z - Activités des agences de publicité     |
+| TVA intracommunautaire  | FR XX 912345678                                |
+| Convention collective   | Prestataires de services (IDCC 2098)           |
+| Effectif                | 45 salariés permanents + 30 recruteurs terrain |
+| Date de création        | Septembre 2021                                 |
+| Chiffre d'affaires 2025 | 8,2 M€                                         |
+
+### 7.4 Assurances
+
+| Type                | Assureur   | Montant couvert      | N° contrat   |
+| ------------------- | ---------- | -------------------- | ------------ |
+| RC Professionnelle  | AXA France | 5 000 000 €/sinistre | [N° contrat] |
+| RC Exploitation     | AXA France | 3 000 000 €/sinistre | [N° contrat] |
+| Multirisque bureaux | Allianz    | 500 000 €            | [N° contrat] |
+| Cyber-risques       | Hiscox     | 1 000 000 €          | [N° contrat] |
+
+---
+
+## 8. ANNEXES
+
+### Annexe A — Synthèse de l'offre
+
+| Critère           | Proposition F2F Solutions                                     |
+| ----------------- | ------------------------------------------------------------- |
+| Canaux couverts   | Fixe IDF + Fixe Province + Itinérant Province + Porte-à-porte |
+| Volume engagé     | 10 000 PA (plancher garanti 9 000)                            |
+| Prix unitaire     | 260 € TTC / PA livré activé                                   |
+| Budget total      | 2 600 000 € TTC                                               |
+| Démarrage         | 1er février 2027                                              |
+| Fin de mission    | 19 décembre 2027                                              |
+| Core-team minimum | 1 RE + 4 TL + 24 recruteurs                                   |
+| Technologie       | Plateforme F2F OS (portail client, scoring IA, offline)       |
+| Qualité engagée   | Pré-attrition < 11%, M1 < 15%, M12 < 17%                      |
+| RGPD              | Conforme, hébergement France (OVH), DPO désigné               |
+| Livraison données | Quotidienne (CSV/API/Webhook → Salesforce)                    |
+| Reporting         | Hebdomadaire + portail temps réel                             |
+
+### Annexe B — Schéma d'intégration technique Salesforce
+
+```
+┌─────────────────┐         ┌──────────────────┐         ┌─────────────────┐
+│   TERRAIN       │         │   F2F OS         │         │   GREENPEACE    │
+│   (Tablettes)   │────────▶│   (Cloud FR)     │────────▶│   Salesforce    │
+│                 │  Sync   │                  │  API/   │                 │
+│  • Saisie PA    │  temps  │  • Validation    │  Webhook│  • CRM          │
+│  • Signature    │  réel   │  • Scoring IA    │  Daily  │  • Déduplication│
+│  • IBAN check   │         │  • Portail GP    │         │  • Routage      │
+└─────────────────┘         └──────────────────┘         └─────────────────┘
+                                     │
+                                     ▼
+                            ┌──────────────────┐
+                            │   REPORTING      │
+                            │  • Dashboard GP  │
+                            │  • Alertes qual. │
+                            │  • Export hebdo  │
+                            └──────────────────┘
+```
+
+### Annexe C — Calendrier de démarrage (Phase 0)
+
+| Semaine            | Action                                  | Responsable    |
+| ------------------ | --------------------------------------- | -------------- |
+| S1 (1-5 déc. 2026) | Signature contrat, kick-off projet      | DG + GP        |
+| S2 (8-12 déc.)     | Recrutement équipe core (RE + TL)       | RH             |
+| S3 (15-19 déc.)    | Paramétrage F2F OS, mapping Salesforce  | Tech + GP      |
+| S4 (5-9 jan. 2027) | Recrutement recruteurs (vague 1 : 20)   | RH             |
+| S5 (13-17 jan.)    | Formation initiale J1-J5 (promotion 1)  | Formation + GP |
+| S6 (20-24 jan.)    | Tests d'intégration API Salesforce      | Tech           |
+| S7 (27-31 jan.)    | Journées terrain test (2j), ajustements | Ops            |
+| S8 (1er fév.)      | **GO LIVE**                             | Tous           |
+
+### Annexe D — Engagements RSE de F2F Solutions
+
+| Axe               | Engagement                                        | Indicateur                |
+| ----------------- | ------------------------------------------------- | ------------------------- |
+| **Social**        | CDI pour tous les recruteurs > 6 mois mission     | 75% en CDI au 30/06/2027  |
+| **Social**        | Parité femmes/hommes dans les équipes             | 50% ± 5%                  |
+| **Social**        | Formation continue (40h/an/recruteur)             | Attestations              |
+| **Environnement** | Zéro papier terrain (100% digital)                | Audit matériel            |
+| **Environnement** | Déplacements : transports en commun + covoiturage | < 50g CO₂/PA recruté      |
+| **Environnement** | Compensation carbone résiduelle                   | Partenariat Gold Standard |
+| **Gouvernance**   | Index égalité F/H > 85                            | Publication annuelle      |
+| **Gouvernance**   | Transparence financière                           | Comptes certifiés par CAC |
+
+---
+
+## CONCLUSION
+
+F2F Solutions est convaincue que sa candidature répond pleinement aux attentes de Greenpeace France :
+
+1. **Expertise terrain éprouvée** : 31 400 PA livrés en 2025, taux d'attrition M12 moyen de 16,9%, 8 clients ONG actifs ;
+2. **Technologie différenciante** : la plateforme F2F OS offre un niveau de contrôle qualité, de transparence et d'intégration technique sans équivalent sur le marché français ;
+3. **Engagement qualité supérieur** : nos objectifs internes (pré-attrition < 11%, M12 < 17%) dépassent vos exigences contractuelles ;
+4. **Alignement de valeurs** : sensibilité environnementale de nos équipes, engagements RSE concrets, respect absolu de l'indépendance de Greenpeace ;
+5. **Sécurité et conformité** : RGPD natif, hébergement souverain, DPO dédié, adhésion CNFF.
+
+Nous sommes prêts à démarrer la phase préparatoire dès décembre 2026 et nous engageons à livrer 10 000 PA de qualité premium sur l'exercice 2027.
+
+Nous restons à l'entière disposition de Greenpeace France pour toute présentation complémentaire, visite de nos locaux, ou démonstration de la plateforme F2F OS.
+
+---
+
+**F2F Solutions SAS**  
+Fait à Paris, le 30 juin 2026
+
+Le Directeur Général,
+
+_[Signature]_
+
+_[Nom et Prénom]_
+
+---
+
+_Ce document est confidentiel et destiné exclusivement à Greenpeace France. Toute reproduction ou diffusion est interdite sans l'accord écrit de F2F Solutions SAS._
