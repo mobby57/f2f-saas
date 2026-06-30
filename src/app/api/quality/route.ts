@@ -58,7 +58,7 @@ export async function GET(request: NextRequest) {
     ? scored.reduce((s, x) => s + x.survivalRate, 0) / totalScored
     : 0
 
-  const riskDist = { HIGH: 0, MEDIUM: 0, LOW: 0 }
+  const riskDist: Record<string, number> = { HIGH: 0, MEDIUM: 0, LOW: 0 }
   scored.forEach((s) => riskDist[s.risk]++)
 
   const avgAttrition = totalScored > 0
