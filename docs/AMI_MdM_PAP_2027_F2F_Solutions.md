@@ -163,7 +163,8 @@ Notre moteur qualité propriétaire évalue chaque PA sur une échelle de risque
 
 | Élément                                      | Tarif                 |
 | -------------------------------------------- | --------------------- |
-| **PA livré activé (1er prélèvement réussi)** | **280 € HT**          |
+| **PA livré activé (1er prélèvement réussi)** | **300 € HT**          |
+| **Forfait annuel (5 000 PA)**                | **1 500 000 € HT**    |
 | PA livré non activé (rejet 1er prélèvement)  | Non facturé           |
 | PA résilié avant M+3                         | Remplacement ou avoir |
 
@@ -321,7 +322,7 @@ Via notre plateforme F2F OS, Médecins du Monde dispose d'un accès client en te
 | Technologie             | Plateforme propriétaire avec mode offline natif |
 | Qualité                 | Scoring automatisé, garantie remplacement M+3   |
 | RGPD                    | Hébergement France, DPO, AIPD réalisée          |
-| Tarif                   | 280 € HT / PA livré activé                      |
+| Tarif                   | 300 € HT / PA (forfait 1 500 000 € pour 5 000 PA) |
 | Démarrage               | Sous 4 semaines                                 |
 
 ---

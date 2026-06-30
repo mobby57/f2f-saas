@@ -3,8 +3,8 @@ const fs = require('fs')
 const path = require('path')
 
 const files = [
-  { input: 'docs/reponse-ao-greenpeace-2027.md', output: 'docs/F2F_Solutions_AO_Greenpeace_2027.pdf' },
-  { input: 'docs/AMI_MdM_PAP_2027_F2F_Solutions.md', output: 'docs/F2F_Solutions_AMI_MdM_PAP_2027.pdf' },
+  { input: 'docs/reponse-ao-greenpeace-2027.md', output: 'docs/MS_Conseils_AO_Greenpeace_2027.pdf' },
+  { input: 'docs/AMI_MdM_PAP_2027_MS_Conseils.md', output: 'docs/MS_Conseils_AMI_MdM_PAP_2027.pdf' },
 ]
 
 const cssPath = path.join(__dirname, 'pdf-style.css')

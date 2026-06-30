@@ -6,11 +6,11 @@
 
 ---
 
-**Candidat :** F2F Solutions SAS  
-**Siège social :** 75 avenue de la République, 75011 Paris  
-**SIRET :** 912 345 678 00012  
-**Représentant légal :** [Nom du Directeur Général]  
-**Contact projet :** direction@f2f-solutions.fr | 01 83 XX XX XX  
+**Candidat :** MS Conseils SAS  
+**Siège social :** [Adresse complète]  
+**SIRET :** [SIRET MS Conseils]  
+**Représentant légal :** [Nom du Dirigeant]  
+**Contact projet :** contact@ms-conseils.fr | [Téléphone]  
 **Date de remise :** 30 juin 2026  
 **Référence interne :** AO-GP-2027-001
 
@@ -92,7 +92,7 @@ Notre avantage concurrentiel réside dans notre **plateforme propriétaire F2F O
 
 Notre objectif n'est pas de « respecter » les seuils mais de les **surpasser** :
 
-| KPI           | Seuil Greenpeace | Objectif F2F Solutions | Levier                              |
+| KPI           | Seuil Greenpeace | Objectif MS Conseils | Levier                              |
 | ------------- | ---------------- | ---------------------- | ----------------------------------- |
 | Pré-attrition | < 14%            | **< 11%**              | Scoring IA + recontact J+2          |
 | Attrition M1  | < 18%            | **< 15%**              | Welcome call J+5, SMS engagement    |
@@ -140,7 +140,7 @@ Notre objectif n'est pas de « respecter » les seuils mais de les **surpasser**
 | Rapport qualité      | Hebdomadaire | Responsable Qualité F2F → GP     | Attrition, scores, incidents        |
 | Revue semestrielle   | S1 + S2      | Direction GP + DG F2F            | Bilan, perspectives, renouvellement |
 
-#### Interlocuteurs dédiés F2F Solutions
+#### Interlocuteurs dédiés MS Conseils
 
 | Rôle                           | Nom           | Disponibilité  |
 | ------------------------------ | ------------- | -------------- |
@@ -153,7 +153,7 @@ Notre objectif n'est pas de « respecter » les seuils mais de les **surpasser**
 
 1. **Niveau 1** (opérationnel) : Chef de projet → réponse < 2h
 2. **Niveau 2** (tactique) : Directeur de compte → réponse < 4h
-3. **Niveau 3** (stratégique) : DG F2F Solutions → réponse < 24h
+3. **Niveau 3** (stratégique) : DG MS Conseils → réponse < 24h
 
 #### Livrables de reporting hebdomadaire
 
@@ -247,7 +247,7 @@ Notre objectif n'est pas de « respecter » les seuils mais de les **surpasser**
 
 Des attestations de bonne exécution sont disponibles sur demande pour chacune de ces références. Nous autorisons Greenpeace France à contacter directement les responsables collecte de ces organisations.
 
-### Indicateurs consolidés F2F Solutions (2025)
+### Indicateurs consolidés MS Conseils (2025)
 
 | Indicateur                        | Valeur  |
 | --------------------------------- | ------- |
@@ -270,7 +270,10 @@ Des attestations de bonne exécution sont disponibles sur demande pour chacune d
 
 | Désignation                             | Prix unitaire HT | TVA (20%) | Prix unitaire TTC |
 | --------------------------------------- | ---------------- | --------- | ----------------- |
-| PA livré activé (tous canaux confondus) | 216,67 €         | 43,33 €   | **260,00 €**      |
+| PA livré activé — Fixe (IDF + Province) | 200,00 €         | 40,00 €   | **240,00 €**      |
+| PA livré activé — Itinérant Province    | 216,67 €         | 43,33 €   | **260,00 €**      |
+| PA livré activé — Porte-à-porte         | 233,33 €         | 46,67 €   | **280,00 €**      |
+| **Forfait mission annuel (10 000 PA)**  | **1 250 000 €**  | **250 000 €** | **1 500 000 €** |
 
 **Définition d'un PA livré activé :**
 
@@ -296,17 +299,17 @@ Des attestations de bonne exécution sont disponibles sur demande pour chacune d
 
 | Phase                      | Période            | PA prévus  | Montant HT      | Montant TTC     |
 | -------------------------- | ------------------ | ---------- | --------------- | --------------- |
-| Phase 1 — Montée en charge | Fév.-Mars 2027     | 1 700      | 368 339 €       | 442 000 €       |
-| Phase 2 — Plein régime S1  | Avr.-Juin 2027     | 3 950      | 855 833 €       | 1 027 000 €     |
-| Phase 3 — Consolidation S2 | Juil.-Sept. 2027   | 2 750      | 595 833 €       | 715 000 €       |
-| Phase 4 — Sprint final     | Oct.-Déc. 2027     | 1 600      | 346 667 €       | 416 000 €       |
-| **TOTAL**                  | **Fév.-Déc. 2027** | **10 000** | **2 166 667 €** | **2 600 000 €** |
+| Phase 1 — Montée en charge | Fév.-Mars 2027     | 1 700      | 212 500 €       | 255 000 €       |
+| Phase 2 — Plein régime S1  | Avr.-Juin 2027     | 3 950      | 493 750 €       | 592 500 €       |
+| Phase 3 — Consolidation S2 | Juil.-Sept. 2027   | 2 750      | 343 750 €       | 412 500 €       |
+| Phase 4 — Sprint final     | Oct.-Déc. 2027     | 1 600      | 200 000 €       | 240 000 €       |
+| **TOTAL**                  | **Fév.-Déc. 2027** | **10 000** | **1 250 000 €** | **1 500 000 €** |
 
 ### 4.3 Conditions de facturation
 
 | Condition                | Modalité                                                                                              |
 | ------------------------ | ----------------------------------------------------------------------------------------------------- |
-| **Acompte de démarrage** | 25% de la facturation Phase 1, soit **110 500 € TTC**, payable à la signature du contrat              |
+| **Acompte de démarrage** | 25% de la facturation Phase 1, soit **63 750 € TTC**, payable à la signature du contrat              |
 | **Facturation courante** | Mensuelle, au PA livré activé du mois                                                                 |
 | **Délai de paiement**    | 30 jours fin de mois à réception de facture                                                           |
 | **Validation des PA**    | Greenpeace dispose de 10 jours ouvrés pour contester un PA (données incomplètes, doublon, opposition) |
@@ -315,7 +318,7 @@ Des attestations de bonne exécution sont disponibles sur demande pour chacune d
 
 ### 4.4 Garantie de volume
 
-F2F Solutions s'engage sur un **objectif plancher de 9 000 PA** (90% de l'objectif). En cas de non-atteinte du plancher au 19 décembre 2027, F2F Solutions proposera à ses frais une prolongation de mission (sous réserve d'accord Greenpeace) pour atteindre le volume minimum garanti.
+MS Conseils s'engage sur un **objectif plancher de 9 000 PA** (90% de l'objectif). En cas de non-atteinte du plancher au 19 décembre 2027, MS Conseils proposera à ses frais une prolongation de mission (sous réserve d'accord Greenpeace) pour atteindre le volume minimum garanti.
 
 ---
 
@@ -362,7 +365,7 @@ Contrat de prestation de services à obligations de résultat (volume) et de moy
 
 ### 6.1 Conformité RGPD
 
-F2F Solutions est pleinement conforme au Règlement Général sur la Protection des Données (UE 2016/679) et à la Loi Informatique et Libertés modifiée.
+MS Conseils est pleinement conforme au Règlement Général sur la Protection des Données (UE 2016/679) et à la Loi Informatique et Libertés modifiée.
 
 **Mesures mises en œuvre :**
 
@@ -400,7 +403,7 @@ F2F Solutions est pleinement conforme au Règlement Général sur la Protection 
 
 ### 6.3 Charte interne et guide de bonne conduite
 
-F2F Solutions applique une **Charte Éthique du Recrutement** (document annexé) qui couvre :
+MS Conseils applique une **Charte Éthique du Recrutement** (document annexé) qui couvre :
 
 1. **Respect du passant** : aucune interpellation agressive, respect du refus immédiat, pas d'insistance au-delà d'un « non » clair ;
 2. **Transparence** : identification claire (badge nominatif, chasuble Greenpeace), présentation immédiate de l'objet de la sollicitation ;
@@ -415,7 +418,7 @@ F2F Solutions applique une **Charte Éthique du Recrutement** (document annexé)
 
 ### 6.4 Dispositif de prévention du harcèlement
 
-F2F Solutions a mis en place un dispositif complet de prévention et de traitement du harcèlement (moral, sexuel, discriminations) :
+MS Conseils a mis en place un dispositif complet de prévention et de traitement du harcèlement (moral, sexuel, discriminations) :
 
 | Mesure                             | Détail                                                                   |
 | ---------------------------------- | ------------------------------------------------------------------------ |
@@ -455,7 +458,7 @@ F2F Solutions a mis en place un dispositif complet de prévention et de traiteme
 
 ### 7.2 Adhésion CNFF
 
-F2F Solutions est membre actif du **Comité National des Fonds de Fundraising** depuis 2022. À ce titre, nous nous engageons à respecter :
+MS Conseils est membre actif du **Comité National des Fonds de Fundraising** depuis 2022. À ce titre, nous nous engageons à respecter :
 
 - Le Code de Déontologie du CNFF ;
 - Les standards de qualité terrain ;
@@ -468,12 +471,12 @@ F2F Solutions est membre actif du **Comité National des Fonds de Fundraising** 
 
 | Information             | Détail                                         |
 | ----------------------- | ---------------------------------------------- |
-| Raison sociale          | F2F Solutions SAS                              |
+| Raison sociale          | MS Conseils SAS                                |
 | Forme juridique         | Société par Actions Simplifiée                 |
-| Capital social          | 50 000 €                                       |
-| SIRET                   | 912 345 678 00012                              |
-| Code APE                | 7311Z - Activités des agences de publicité     |
-| TVA intracommunautaire  | FR XX 912345678                                |
+| Capital social          | [Capital social]                               |
+| SIRET                   | [SIRET]                                        |
+| Code APE                | 7022Z - Conseil pour les affaires et autres conseils de gestion |
+| TVA intracommunautaire  | [N° TVA]                                       |
 | Convention collective   | Prestataires de services (IDCC 2098)           |
 | Effectif                | 45 salariés permanents + 30 recruteurs terrain |
 | Date de création        | Septembre 2021                                 |
@@ -494,12 +497,12 @@ F2F Solutions est membre actif du **Comité National des Fonds de Fundraising** 
 
 ### Annexe A — Synthèse de l'offre
 
-| Critère           | Proposition F2F Solutions                                     |
+| Critère           | Proposition MS Conseils                                     |
 | ----------------- | ------------------------------------------------------------- |
 | Canaux couverts   | Fixe IDF + Fixe Province + Itinérant Province + Porte-à-porte |
 | Volume engagé     | 10 000 PA (plancher garanti 9 000)                            |
-| Prix unitaire     | 260 € TTC / PA livré activé                                   |
-| Budget total      | 2 600 000 € TTC                                               |
+| Prix unitaire     | 150 € TTC / PA (soit 1 500 000 € pour 10 000 PA)              |
+| Budget total      | 1 500 000 € TTC                                               |
 | Démarrage         | 1er février 2027                                              |
 | Fin de mission    | 19 décembre 2027                                              |
 | Core-team minimum | 1 RE + 4 TL + 24 recruteurs                                   |
@@ -543,7 +546,7 @@ F2F Solutions est membre actif du **Comité National des Fonds de Fundraising** 
 | S7 (27-31 jan.)    | Journées terrain test (2j), ajustements | Ops            |
 | S8 (1er fév.)      | **GO LIVE**                             | Tous           |
 
-### Annexe D — Engagements RSE de F2F Solutions
+### Annexe D — Engagements RSE de MS Conseils
 
 | Axe               | Engagement                                        | Indicateur                |
 | ----------------- | ------------------------------------------------- | ------------------------- |
@@ -560,7 +563,7 @@ F2F Solutions est membre actif du **Comité National des Fonds de Fundraising** 
 
 ## CONCLUSION
 
-F2F Solutions est convaincue que sa candidature répond pleinement aux attentes de Greenpeace France :
+MS Conseils est convaincue que sa candidature répond pleinement aux attentes de Greenpeace France :
 
 1. **Expertise terrain éprouvée** : 31 400 PA livrés en 2025, taux d'attrition M12 moyen de 16,9%, 8 clients ONG actifs ;
 2. **Technologie différenciante** : la plateforme F2F OS offre un niveau de contrôle qualité, de transparence et d'intégration technique sans équivalent sur le marché français ;
@@ -574,7 +577,7 @@ Nous restons à l'entière disposition de Greenpeace France pour toute présenta
 
 ---
 
-**F2F Solutions SAS**  
+**MS Conseils SAS**  
 Fait à Paris, le 30 juin 2026
 
 Le Directeur Général,
@@ -585,4 +588,5 @@ _[Nom et Prénom]_
 
 ---
 
-_Ce document est confidentiel et destiné exclusivement à Greenpeace France. Toute reproduction ou diffusion est interdite sans l'accord écrit de F2F Solutions SAS._
+_Ce document est confidentiel et destiné exclusivement à Greenpeace France. Toute reproduction ou diffusion est interdite sans l'accord écrit de MS Conseils SAS._
+
