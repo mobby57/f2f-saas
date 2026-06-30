@@ -44,3 +44,7 @@ prisma/dev.db-journal
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local work files
+extract-pdf.js
+gpf-cahier.txt
