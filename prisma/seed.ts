@@ -1,5 +1,6 @@
 import { PrismaLibSql } from "@prisma/adapter-libsql"
 import { PrismaClient } from "@prisma/client"
+import { hash } from "bcryptjs"
 
 const adapter = new PrismaLibSql({
   url: process.env.DATABASE_URL || "file:prisma/dev.db",
@@ -7,6 +8,11 @@ const adapter = new PrismaLibSql({
 })
 
 const prisma = new PrismaClient({ adapter })
+
+// Pre-hash password for seed (cost 12)
+async function hashPassword(pwd: string) {
+  return hash(pwd, 12)
+}
 
 async function main() {
   // Disable FK checks for clean slate
@@ -45,11 +51,14 @@ async function main() {
   console.log("🏢 Organization created:", org.name)
 
   // ─── USERS ────────────────────────────────────────────────────────
+  const defaultHash = await hashPassword("admin")
+
   const admin = await prisma.user.create({
     data: {
       email: "admin@f2f.com",
       name: "Sophie Martin",
       role: "ADMIN",
+      passwordHash: defaultHash,
       organizationId: org.id,
     },
   })
@@ -59,25 +68,26 @@ async function main() {
       email: "manager@f2f.com",
       name: "Thomas Dubois",
       role: "MANAGER",
+      passwordHash: defaultHash,
       organizationId: org.id,
     },
   })
 
   const recruiters = await Promise.all([
     prisma.user.create({
-      data: { email: "lucas@f2f.com", name: "Lucas Bernard", role: "FIELD", organizationId: org.id },
+      data: { email: "lucas@f2f.com", name: "Lucas Bernard", role: "FIELD", passwordHash: defaultHash, organizationId: org.id },
     }),
     prisma.user.create({
-      data: { email: "emma@f2f.com", name: "Emma Leroy", role: "FIELD", organizationId: org.id },
+      data: { email: "emma@f2f.com", name: "Emma Leroy", role: "FIELD", passwordHash: defaultHash, organizationId: org.id },
     }),
     prisma.user.create({
-      data: { email: "hugo@f2f.com", name: "Hugo Moreau", role: "FIELD", organizationId: org.id },
+      data: { email: "hugo@f2f.com", name: "Hugo Moreau", role: "FIELD", passwordHash: defaultHash, organizationId: org.id },
     }),
     prisma.user.create({
-      data: { email: "lea@f2f.com", name: "Léa Petit", role: "FIELD", organizationId: org.id },
+      data: { email: "lea@f2f.com", name: "Léa Petit", role: "FIELD", passwordHash: defaultHash, organizationId: org.id },
     }),
     prisma.user.create({
-      data: { email: "nathan@f2f.com", name: "Nathan Simon", role: "FIELD", organizationId: org.id },
+      data: { email: "nathan@f2f.com", name: "Nathan Simon", role: "FIELD", passwordHash: defaultHash, organizationId: org.id },
     }),
   ])
 
@@ -86,6 +96,7 @@ async function main() {
       email: "client@greenpeace.org",
       name: "Greenpeace France",
       role: "CLIENT",
+      passwordHash: defaultHash,
       organizationId: org.id,
     },
   })

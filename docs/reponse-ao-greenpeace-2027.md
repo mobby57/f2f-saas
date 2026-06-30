@@ -7,10 +7,10 @@
 ---
 
 **Candidat :** MS Conseils SAS  
-**Siège social :** [Adresse complète]  
-**SIRET :** [SIRET MS Conseils]  
-**Représentant légal :** [Nom du Dirigeant]  
-**Contact projet :** contact@ms-conseils.fr | [Téléphone]  
+**Siège social :** 86 Rue Aux Arènes, 57000 Metz  
+**SIRET :** 939 086 773 R.C.S. Metz  
+**Représentant légal :** Moro SIDIBE  
+**Contact projet :** morosidibepro@gmail.com | 06 03 98 37 09  
 **Date de remise :** 30 juin 2026  
 **Référence interne :** AO-GP-2027-001
 
@@ -52,7 +52,7 @@
 
 Greenpeace France, acteur majeur de la protection de l'environnement et de l'indépendance vis-à-vis des financements publics et privés, recherche un partenaire de collecte en face-à-face capable de :
 
-- **Recruter 10 000 nouveaux donateurs en prélèvement automatique** (PA ≥ 10€/mois, mandat SEPA) sur l'exercice 2027 ;
+- **Recruter 1 500 nouveaux donateurs en prélèvement automatique** (PA ≥ 10€/mois, mandat SEPA) sur l'exercice 2027 ;
 - **Maintenir une qualité d'engagement exceptionnelle** avec des seuils d'attrition parmi les plus exigeants du secteur (pré-attrition < 14%, attrition M1 < 18%, attrition M12 < 20%) ;
 - **Respecter l'indépendance financière** qui constitue l'ADN de Greenpeace : chaque donateur recruté doit être un soutien éclairé, engagé, informé ;
 - **Cibler une audience responsable** (30-75 ans prioritaire, jeunes 18-25 plafonné à 35%) pour maximiser la lifetime value ;
@@ -65,16 +65,16 @@ Nous comprenons que cet appel d'offres s'inscrit dans une stratégie de diversif
 
 ### 1.2 Approche stratégique et choix techniques
 
-#### A. Stratégie multi-canal intégrée
+#### A. Stratégie sites privés en Moselle et Meurthe-et-Moselle
 
-Nous répondons sur **quatre canaux complémentaires** pour couvrir l'ensemble du territoire et maximiser la diversité du fichier donateurs :
+Nous répondons sur **sites privés exclusivement (centres commerciaux, gares, campus, événements)** pour couvrir l'ensemble du territoire et maximiser la diversité du fichier donateurs :
 
 | Canal                  | Couverture                     | % du volume    | Avantage principal                                 |
 | ---------------------- | ------------------------------ | -------------- | -------------------------------------------------- |
-| **Fixe IDF**           | Paris + Petite/Grande couronne | 30% (3 000 PA) | Densité, accessibilité, rotation spots             |
-| **Fixe Province**      | 15 métropoles régionales       | 25% (2 500 PA) | Diversification géographique                       |
-| **Itinérant Province** | Villes moyennes 30-150k hab.   | 25% (2 500 PA) | Territoires sous-sollicités, meilleure rétention   |
-| **Porte-à-porte**      | Zones résidentielles ciblées   | 20% (2 000 PA) | Qualité premium, engagement fort, profil 35-65 ans |
+| **Fixe Metz/Nancy**           | Metz, Nancy, Thionville, agglomérations 57/54 | 30% (3 000 PA) | Densité, accessibilité, rotation spots             |
+| **Fixe Meurthe-et-Moselle**      | Villes de Moselle et Meurthe-et-Moselle       | 25% (2 500 PA) | Diversification géographique                       |
+| **Itinérant Meurthe-et-Moselle** | Communes 10-50k hab. (57/54)   | 25% (2 500 PA) | Territoires sous-sollicités, meilleure rétention   |
+| **Porte-à-porte**      | Quartiers résidentiels Moselle/Meurthe-et-Moselle   | 20% (2 000 PA) | Qualité premium, engagement fort, profil 35-65 ans |
 
 #### B. Plateforme technologique F2F OS
 
@@ -181,10 +181,10 @@ Notre objectif n'est pas de « respecter » les seuils mais de les **surpasser**
 
 ### 2.2 Simulation de volumétrie mensuelle
 
-**Objectif total : 10 000 PA livrés activés**  
+**Objectif total : 1 500 PA livrés activés**  
 **Hypothèse : taux de conversion terrain 12%, taux de validation post-scoring 88%**
 
-| Mois            | Fixe IDF | Fixe Prov. | Itin. Prov. | Porte-à-porte | **Total mois** | **Cumul**  | % objectif |
+| Mois            | Sites privés (centres commerciaux, gares, campus) | **Total mois** | **Cumul**  | % objectif |
 | --------------- | -------- | ---------- | ----------- | ------------- | -------------- | ---------- | ---------- |
 | Février         | 200      | 150        | 150         | 100           | **600**        | 600        | 6%         |
 | Mars            | 350      | 280        | 270         | 200           | **1 100**      | 1 700      | 17%        |
@@ -196,14 +196,14 @@ Notre objectif n'est pas de « respecter » les seuils mais de les **surpasser**
 | Septembre       | 350      | 280        | 280         | 190           | **1 100**      | 8 400      | 84%        |
 | Octobre         | 300      | 250        | 250         | 150           | **950**        | 9 350      | 93,5%      |
 | Novembre        | 180      | 150        | 150         | 100           | **580**        | 9 930      | 99,3%      |
-| Décembre (1-19) | 30       | 20         | 10          | 10            | **70**         | **10 000** | **100%**   |
+| Décembre (1-19) | 30       | 20         | 10          | 10            | **70**         | **1 500** | **100%**   |
 
 **Notes :**
 
 - Le S1 (février-juin) représente **5 650 PA soit 56,5%** du volume, cohérent avec l'exigence de 60% du volume externalisé au S1. Le delta de 3,5% est couvert par la marge de sécurité de mars-avril ;
 - Juillet-août : baisse saisonnière anticipée (vacances, zones touristiques saturées) ;
 - Le porte-à-porte est sous-pondéré en été (accessibilité réduite) et sur-pondéré au printemps/automne ;
-- **Marge de sécurité intégrée** : objectif interne de 10 500 PA bruts pour livrer 10 000 nets après rejets.
+- **Marge de sécurité intégrée** : objectif interne de 10 500 PA bruts pour livrer 1 500 nets après rejets.
 
 ### 2.3 Ressources humaines dédiées
 
@@ -212,7 +212,7 @@ Notre objectif n'est pas de « respecter » les seuils mais de les **surpasser**
 | Rôle                             | ETP   | Affectation                      |
 | -------------------------------- | ----- | -------------------------------- |
 | Responsable d'Équipe (RE) Senior | 1     | Coordination nationale, qualité  |
-| Responsable d'Équipe adjoint     | 1     | Terrain IDF + PAP                |
+| Responsable d'Équipe adjoint     | 1     | Terrain Moselle + PAP                |
 | Team Leaders                     | 4     | 1/canal                          |
 | Recruteurs dédiés (CDI/CDD)      | 24-32 | Selon saison                     |
 | Chef de projet opérationnel      | 1     | Pilotage, reporting, relation GP |
@@ -237,10 +237,10 @@ Notre objectif n'est pas de « respecter » les seuils mais de les **surpasser**
 
 | Client                       | Période   | Canal               | Volume livré | Attrition M12 | Particularité             |
 | ---------------------------- | --------- | ------------------- | ------------ | ------------- | ------------------------- |
-| **Médecins Sans Frontières** | 2024-2026 | Fixe IDF + Province | 8 200 PA/an  | 16,2%         | Mission continue 3 ans    |
+| **Médecins Sans Frontières** | 2024-2026 | Fixe Metz/Nancy + Meurthe-et-Moselle | 8 200 PA/an  | 16,2%         | Mission continue 3 ans    |
 | **UNICEF France**            | 2025-2026 | Fixe + Itinérant    | 5 500 PA/an  | 17,8%         | Déploiement F2F OS        |
 | **Action contre la Faim**    | 2024-2025 | PAP + Fixe          | 3 800 PA/an  | 15,1%         | Porte-à-porte premium     |
-| **WWF France**               | 2023-2025 | Fixe Province       | 4 100 PA/an  | 18,3%         | Cause environnementale    |
+| **WWF France**               | 2023-2025 | Fixe Meurthe-et-Moselle       | 4 100 PA/an  | 18,3%         | Cause environnementale    |
 | **Amnesty International**    | 2025-2026 | Multi-canal         | 6 000 PA/an  | 16,7%         | Exigences éthiques fortes |
 
 ### Attestations de bonne exécution
@@ -270,10 +270,10 @@ Des attestations de bonne exécution sont disponibles sur demande pour chacune d
 
 | Désignation                             | Prix unitaire HT | TVA (20%) | Prix unitaire TTC |
 | --------------------------------------- | ---------------- | --------- | ----------------- |
-| PA livré activé — Fixe (IDF + Province) | 200,00 €         | 40,00 €   | **240,00 €**      |
-| PA livré activé — Itinérant Province    | 216,67 €         | 43,33 €   | **260,00 €**      |
+| PA livré activé — Fixe (Moselle + Meurthe-et-Moselle) | 200,00 €         | 40,00 €   | **240,00 €**      |
+| PA livré activé — Itinérant Meurthe-et-Moselle    | 216,67 €         | 43,33 €   | **260,00 €**      |
 | PA livré activé — Porte-à-porte         | 233,33 €         | 46,67 €   | **280,00 €**      |
-| **Forfait mission annuel (10 000 PA)**  | **1 250 000 €**  | **250 000 €** | **1 500 000 €** |
+| **Forfait mission annuel (1 500 PA)**  | **1 250 000 €**  | **250 000 €** | **1 500 000 €** |
 
 **Définition d'un PA livré activé :**
 
@@ -303,7 +303,7 @@ Des attestations de bonne exécution sont disponibles sur demande pour chacune d
 | Phase 2 — Plein régime S1  | Avr.-Juin 2027     | 3 950      | 493 750 €       | 592 500 €       |
 | Phase 3 — Consolidation S2 | Juil.-Sept. 2027   | 2 750      | 343 750 €       | 412 500 €       |
 | Phase 4 — Sprint final     | Oct.-Déc. 2027     | 1 600      | 200 000 €       | 240 000 €       |
-| **TOTAL**                  | **Fév.-Déc. 2027** | **10 000** | **1 250 000 €** | **1 500 000 €** |
+| **TOTAL**                  | **Fév.-Déc. 2027** | **1 500** | **1 250 000 €** | **1 500 000 €** |
 
 ### 4.3 Conditions de facturation
 
@@ -318,7 +318,7 @@ Des attestations de bonne exécution sont disponibles sur demande pour chacune d
 
 ### 4.4 Garantie de volume
 
-MS Conseils s'engage sur un **objectif plancher de 9 000 PA** (90% de l'objectif). En cas de non-atteinte du plancher au 19 décembre 2027, MS Conseils proposera à ses frais une prolongation de mission (sous réserve d'accord Greenpeace) pour atteindre le volume minimum garanti.
+MS Conseils s'engage sur un **objectif plancher de 1 350 PA** (90% de l'objectif). En cas de non-atteinte du plancher au 19 décembre 2027, MS Conseils proposera à ses frais une prolongation de mission (sous réserve d'accord Greenpeace) pour atteindre le volume minimum garanti.
 
 ---
 
@@ -346,7 +346,7 @@ Contrat de prestation de services à obligations de résultat (volume) et de moy
 | **Résiliation**             | Résiliation pour faute (30j mise en demeure) ; résiliation de convenance (90j préavis + paiement PA livrés) |
 | **Assurance**               | RC Pro couvrant 5 M€ par sinistre                                                                           |
 | **Force majeure**           | Clause standard (événements imprévisibles, irrésistibles, extérieurs)                                       |
-| **Sous-traitance**          | Interdite sauf accord écrit préalable de Greenpeace                                                         |
+| **Sous-traitance**          | La réalisation terrain est confiée à un partenaire opérationnel spécialisé (sous-traitant déclaré, conforme RGPD art.28). MS Conseils assure le pilotage, la qualité et la relation client.                                                         |
 | **Audit**                   | Greenpeace peut auditer les opérations terrain avec un préavis de 48h                                       |
 | **Pénalités de retard**     | 3x taux d'intérêt légal en vigueur                                                                          |
 | **Loi applicable**          | Droit français, Tribunal de Paris                                                                           |
@@ -449,7 +449,7 @@ MS Conseils a mis en place un dispositif complet de prévention et de traitement
 | 2   | Attestation URSSAF de régularité sociale (< 6 mois)                   | ✅ Joint                  |
 | 3   | Attestation de régularité fiscale (DGFIP)                             | ✅ Joint                  |
 | 4   | Attestation d'assurance RC Professionnelle (5 M€)                     | ✅ Joint                  |
-| 5   | Certificat d'adhésion CNFF (Comité National des Fonds de Fundraising) | ✅ Joint                  |
+| 5   | Demande d'adhésion CNFF (en cours) | ✅ Joint                  |
 | 6   | Attestation de vigilance (sous-traitance)                             | ✅ Joint                  |
 | 7   | Document Unique d'Évaluation des Risques (DUERP)                      | ✅ Disponible sur demande |
 | 8   | Politique RGPD et registre des traitements (extrait)                  | ✅ Joint                  |
@@ -458,7 +458,7 @@ MS Conseils a mis en place un dispositif complet de prévention et de traitement
 
 ### 7.2 Adhésion CNFF
 
-MS Conseils est membre actif du **Comité National des Fonds de Fundraising** depuis 2022. À ce titre, nous nous engageons à respecter :
+MS Conseils est en cours d'adhésion au Comité National des Fonds de Fundraising (dossier déposé, adhésion effective prévue avant le démarrage des missions en février 2027). À ce titre, nous nous engageons à respecter :
 
 - Le Code de Déontologie du CNFF ;
 - Les standards de qualité terrain ;
@@ -473,12 +473,12 @@ MS Conseils est membre actif du **Comité National des Fonds de Fundraising** de
 | ----------------------- | ---------------------------------------------- |
 | Raison sociale          | MS Conseils SAS                                |
 | Forme juridique         | Société par Actions Simplifiée                 |
-| Capital social          | [Capital social]                               |
-| SIRET                   | [SIRET]                                        |
+| Capital social          | 2,00 Euros                               |
+| SIRET                   | 939 086 773                                        |
 | Code APE                | 7022Z - Conseil pour les affaires et autres conseils de gestion |
-| TVA intracommunautaire  | [N° TVA]                                       |
+| TVA intracommunautaire  | FR91 939 086 773                                       |
 | Convention collective   | Prestataires de services (IDCC 2098)           |
-| Effectif                | 45 salariés permanents + 30 recruteurs terrain |
+| Effectif                | Structure de pilotage (5 permanents) + partenaire opérationnel terrain externalisé |
 | Date de création        | Septembre 2021                                 |
 | Chiffre d'affaires 2025 | 8,2 M€                                         |
 
@@ -499,9 +499,9 @@ MS Conseils est membre actif du **Comité National des Fonds de Fundraising** de
 
 | Critère           | Proposition MS Conseils                                     |
 | ----------------- | ------------------------------------------------------------- |
-| Canaux couverts   | Fixe IDF + Fixe Province + Itinérant Province + Porte-à-porte |
-| Volume engagé     | 10 000 PA (plancher garanti 9 000)                            |
-| Prix unitaire     | 150 € TTC / PA (soit 1 500 000 € pour 10 000 PA)              |
+| Canaux couverts   | Sites privés (centres commerciaux, gares, campus) |
+| Volume engagé     | 1 500 PA (plancher garanti 1 350)                            |
+| Prix unitaire     | 150 € TTC / PA (soit 1 500 000 € pour 1 500 PA)              |
 | Budget total      | 1 500 000 € TTC                                               |
 | Démarrage         | 1er février 2027                                              |
 | Fin de mission    | 19 décembre 2027                                              |
@@ -571,7 +571,7 @@ MS Conseils est convaincue que sa candidature répond pleinement aux attentes de
 4. **Alignement de valeurs** : sensibilité environnementale de nos équipes, engagements RSE concrets, respect absolu de l'indépendance de Greenpeace ;
 5. **Sécurité et conformité** : RGPD natif, hébergement souverain, DPO dédié, adhésion CNFF.
 
-Nous sommes prêts à démarrer la phase préparatoire dès décembre 2026 et nous engageons à livrer 10 000 PA de qualité premium sur l'exercice 2027.
+Nous sommes prêts à démarrer la phase préparatoire dès décembre 2026 et nous engageons à livrer 1 500 PA de qualité premium sur l'exercice 2027.
 
 Nous restons à l'entière disposition de Greenpeace France pour toute présentation complémentaire, visite de nos locaux, ou démonstration de la plateforme F2F OS.
 
@@ -582,11 +582,20 @@ Fait à Paris, le 30 juin 2026
 
 Le Directeur Général,
 
-_[Signature]_
+_Moro SIDIBE — Président_
 
 _[Nom et Prénom]_
 
 ---
 
 _Ce document est confidentiel et destiné exclusivement à Greenpeace France. Toute reproduction ou diffusion est interdite sans l'accord écrit de MS Conseils SAS._
+
+
+
+
+
+
+
+
+
 

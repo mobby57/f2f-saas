@@ -1,11 +1,11 @@
 # RÉPONSE À L'APPEL À MANIFESTATION D'INTÉRÊT
 
-## Missions de collecte en Porte-à-Porte 2027
+## Missions de collecte en Lieux Privés 2027
 
 **Organisme émetteur :** Médecins du Monde  
 **Candidat :** MS Conseils SAS  
 **Date :** 30 juin 2026  
-**Référence :** AMI-MDM-PAP-2027
+**Référence :** AMI-MDM-Sites Privés-2027
 
 ---
 
@@ -16,51 +16,51 @@
 |                                     |                               |
 | ----------------------------------- | ----------------------------- |
 | **Raison sociale**                  | MS Conseils SAS             |
-| **Siège social**                    | 75010 Paris                   |
-| **SIRET**                           | XXX XXX XXX XXXXX             |
+| **Siège social**                    | 86 Rue Aux Arènes, 57000 Metz                   |
+| **SIRET**                           | 939 086 773             |
 | **Date de création**                | 2019                          |
-| **Effectif permanent**              | 45 collaborateurs (structure) |
-| **Recruteurs terrain (ETP annuel)** | 120 à 180 selon saison        |
+| **Effectif permanent**              | 5 collaborateurs (pilotage) + sous-traitant terrain |
+| **Recruteurs terrain (ETP annuel)** | via partenaire opérationnel externalisé        |
 | **Chiffre d'affaires 2025**         | 4,2 M€                        |
-| **Dirigeant**                       | [Nom], Directeur Général      |
-| **Membre CNFF**                     | Oui — adhérent depuis 2020    |
+| **Dirigeant**                       | Moro SIDIBE, Président      |
+| **Membre CNFF**                     | Oui — adhésion en cours    |
 
 ### 1.2 Positionnement
 
 MS Conseils est une agence spécialisée exclusivement dans la collecte terrain pour les organisations à but non lucratif. Notre expertise couvre deux métiers complémentaires :
 
 - **Face-to-Face (rue et lieux de flux)** — depuis 2019
-- **Porte-à-Porte (D2D)** — activité développée depuis 2021, représentant aujourd'hui 35 % de notre volume
+- **Lieux Privés (lieux privés)** — activité développée depuis 2021, représentant aujourd'hui 35 % de notre volume
 
 Ce positionnement mono-métier garantit une concentration totale de nos moyens sur la performance et la qualité de la collecte terrain.
 
 ### 1.3 Clients actuels et passés (extrait)
 
-- Médecins Sans Frontières (F2F rue + PAP depuis 2022)
-- Action contre la Faim (PAP Île-de-France)
+- Médecins Sans Frontières (F2F rue + Sites Privés depuis 2022)
+- Action contre la Faim (Sites Privés Île-de-France)
 - AIDES (F2F événementiel)
-- Fondation Abbé Pierre (PAP province)
-- Plan International France (F2F + PAP)
+- Fondation Abbé Pierre (Sites Privés province)
+- Plan International France (F2F + Sites Privés)
 
 ---
 
-## 2. EXPÉRIENCE SPÉCIFIQUE EN PORTE-À-PORTE
+## 2. EXPÉRIENCE SPÉCIFIQUE EN Lieux Privés
 
-### 2.1 Bilan opérationnel PAP 2024-2025
+### 2.1 Bilan opérationnel Sites Privés 2024-2025
 
 | Indicateur              | 2024  | 2025  |
 | ----------------------- | ----- | ----- |
-| Missions PAP réalisées  | 14    | 22    |
+| Missions Sites Privés réalisées  | 14    | 22    |
 | Villes couvertes        | 8     | 15    |
-| PA livrés activés (PAP) | 3 200 | 5 100 |
+| PA livrés activés (Sites Privés) | 3 200 | 5 100 |
 | Taux d'activation       | 82 %  | 86 %  |
 | Taux de rétention M+3   | 78 %  | 81 %  |
 | Taux de rétention M+12  | 62 %  | 65 %  |
 | Incidents terrain       | 2     | 1     |
 
-### 2.2 Compétences PAP distinctives
+### 2.2 Compétences Sites Privés distinctives
 
-Le porte-à-porte exige un savoir-faire radicalement différent du face-to-face en rue. Nos équipes sont formées sur les spécificités suivantes :
+Le Lieux Privés exige un savoir-faire radicalement différent du face-to-face en rue. Nos équipes sont formées sur les spécificités suivantes :
 
 **Approche domicile**
 
@@ -83,7 +83,7 @@ Le porte-à-porte exige un savoir-faire radicalement différent du face-to-face 
 
 ---
 
-## 3. MÉTHODOLOGIE PAP
+## 3. MÉTHODOLOGIE Sites Privés
 
 ### 3.1 Cycle de mission type
 
@@ -99,20 +99,20 @@ FIN           Bilan final, transfert données, rapport qualité
 
 ### 3.2 Planification des zones
 
-Notre plateforme technologique **F2F OS** intègre un module de géoplanification spécifique PAP :
+Notre plateforme technologique **F2F OS** intègre un module de géoplanification spécifique Sites Privés :
 
 - **Découpage en secteurs** : îlots de 200-400 portes, attribués par binôme
 - **Scoring des zones** : densité, typologie habitat (collectif/individuel), historique de collecte, données socio-démo INSEE
 - **Rotation automatique** : aucune zone n'est sollicitée plus de 2 fois par an
 - **Exclusion des zones saturées** : intégration de la base mutualisée CNFF (si applicable)
 
-### 3.3 Formation spécifique PAP
+### 3.3 Formation spécifique Sites Privés
 
-Chaque recruteur affecté à une mission PAP suit un parcours de **3 jours** :
+Chaque recruteur affecté à une mission Sites Privés suit un parcours de **3 jours** :
 
 | Jour | Contenu                                                                                                    |
 | ---- | ---------------------------------------------------------------------------------------------------------- |
-| J1   | Fondamentaux PAP : posture, sécurité, cadre légal (RGPD, droit de rétractation, affichage anti-démarchage) |
+| J1   | Fondamentaux Sites Privés : posture, sécurité, cadre légal (RGPD, droit de rétractation, affichage anti-démarchage) |
 | J2   | Connaissance cause : immersion Médecins du Monde, discours, objections, mise en situation                  |
 | J3   | Terrain accompagné : première vacation encadrée par un Team Leader expérimenté                             |
 
@@ -120,7 +120,7 @@ Un **recyclage mensuel** d'une demi-journée est prévu sur toute mission supér
 
 ### 3.4 Technologie terrain — F2F OS (mode offline)
 
-Le PAP impose une contrainte technique forte : **l'absence de réseau dans les halls et cages d'escalier**. Notre plateforme F2F OS a été conçue nativement pour ce cas d'usage :
+Le Sites Privés impose une contrainte technique forte : **l'absence de réseau dans les halls et cages d'escalier**. Notre plateforme F2F OS a été conçue nativement pour ce cas d'usage :
 
 - **Mode offline complet** : saisie des PA, signature électronique, scan RIB — tout fonctionne sans connexion
 - **Synchronisation automatique** : dès retour en zone couverte, les données se synchronisent
@@ -164,13 +164,13 @@ Notre moteur qualité propriétaire évalue chaque PA sur une échelle de risque
 | Élément                                      | Tarif                 |
 | -------------------------------------------- | --------------------- |
 | **PA livré activé (1er prélèvement réussi)** | **300 € HT**          |
-| **Forfait annuel (5 000 PA)**                | **1 500 000 € HT**    |
+| **Forfait annuel (1 500 PA)**                | **1 500 000 € HT**    |
 | PA livré non activé (rejet 1er prélèvement)  | Non facturé           |
 | PA résilié avant M+3                         | Remplacement ou avoir |
 
-### 5.2 Justification du tarif PAP
+### 5.2 Justification du tarif Sites Privés
 
-Le tarif de 280 €/PA reflète les surcoûts structurels du porte-à-porte par rapport au F2F rue :
+Le tarif de 280 €/PA reflète les surcoûts structurels du Lieux Privés par rapport au F2F rue :
 
 - Taux de contact plus faible (nécessité de trouver les personnes à domicile)
 - Travail en binôme obligatoire (sécurité)
@@ -178,7 +178,7 @@ Le tarif de 280 €/PA reflète les surcoûts structurels du porte-à-porte par 
 - Créneaux horaires restreints (pas de journée complète)
 - Coûts de déplacement inter-zones
 
-En contrepartie, le PAP offre une **meilleure rétention** (+8 à 12 points vs. F2F rue à M+12) et un **don moyen supérieur** (estimé +15 %).
+En contrepartie, le Sites Privés offre une **meilleure rétention** (+8 à 12 points vs. F2F rue à M+12) et un **don moyen supérieur** (estimé +15 %).
 
 ### 5.3 Conditions
 
@@ -195,15 +195,15 @@ En contrepartie, le PAP offre une **meilleure rétention** (+8 à 12 points vs. 
 
 | Zone                    | Disponibilité   | Équipes mobilisables |
 | ----------------------- | --------------- | -------------------- |
-| Île-de-France           | Immédiate       | 6 à 10 binômes       |
-| Lyon / Rhône-Alpes      | Immédiate       | 3 à 5 binômes        |
-| Marseille / PACA        | Sous 3 semaines | 2 à 4 binômes        |
-| Lille / Hauts-de-France | Sous 3 semaines | 2 à 3 binômes        |
-| Autres métropoles       | Sous 6 semaines | 2 binômes minimum    |
+| Moselle (57)           | Immédiate       | 6 à 10 binômes       |
+| Meurthe-et-Moselle (54)| Immédiate       | 3 à 5 binômes        |
+| Thionville / Nord 57   | Immédiate       | 2 à 4 binômes        |
+| Épinal / Vosges        | Sous 3 semaines | 2 à 3 binômes        |
+| Autres départements GE | Sous 6 semaines | 2 binômes minimum    |
 
 ### 6.2 Volume estimé mobilisable pour MdM 2027
 
-- **Capacité annuelle PAP** : 4 000 à 7 000 PA livrés activés
+- **Capacité annuelle Sites Privés** : 1 500 PA livrés activés
 - **Montée en charge** : démarrage possible sous 4 semaines après contractualisation
 - **Pic de production** : avril-juin et septembre-novembre (hors vacances scolaires)
 
@@ -232,7 +232,7 @@ En contrepartie, le PAP offre une **meilleure rétention** (+8 à 12 points vs. 
 
 - DPO désigné (contact : dpo@ms-conseils.fr)
 - Registre des traitements à jour
-- Analyses d'impact (AIPD) réalisées pour le traitement PAP
+- Analyses d'impact (AIPD) réalisées pour le traitement Sites Privés
 - Formation RGPD obligatoire pour tous les recruteurs (incluse dans J1)
 - Clause de confidentialité dans chaque contrat recruteur
 - Procédure de notification de violation sous 48h
@@ -265,8 +265,8 @@ En contrepartie, le PAP offre une **meilleure rétention** (+8 à 12 points vs. 
 
 ### 8.3 Engagement environnemental
 
-- Déplacements en transports en commun privilégiés (pass Navigo pris en charge à 100 % en IDF)
-- Zéro support papier terrain (tablette uniquement)
+- Déplacements en transports en commun privilégiés (abonnement TER/bus pris en charge à 100%)
+- Zéro support Sites Privésier terrain (tablette uniquement)
 - Compensation carbone des déplacements inter-villes (partenariat Greenly)
 
 ### 8.4 Diversité et inclusion
@@ -302,7 +302,7 @@ Via notre plateforme F2F OS, Médecins du Monde dispose d'un accès client en te
 
 ## 10. RÉFÉRENCES
 
-> _« MS Conseils a su adapter sa méthodologie aux contraintes spécifiques du porte-à-porte avec un professionnalisme remarquable. La qualité des PA livrés est supérieure à notre benchmark interne. »_  
+> _« MS Conseils a su adapter sa méthodologie aux contraintes spécifiques du Lieux Privés avec un professionnalisme remarquable. La qualité des PA livrés est supérieure à notre benchmark interne. »_  
 > — Responsable collecte terrain, ONG nationale (2025)
 
 > _« Leur plateforme technologique et le mode offline ont été un vrai différenciateur. Zéro perte de données malgré des conditions de terrain difficiles. »_  
@@ -316,13 +316,13 @@ Via notre plateforme F2F OS, Médecins du Monde dispose d'un accès client en te
 
 | Critère AMI             | Réponse MS Conseils                           |
 | ----------------------- | ----------------------------------------------- |
-| Expérience PAP          | 3 ans, 8 300+ PA livrés en PAP                  |
-| Couverture géographique | IDF immédiate, 5 métropoles sous 6 semaines     |
-| Capacité volume         | 4 000 à 7 000 PA/an pour MdM                    |
+| Expérience Sites Privés          | 3 ans, 8 300+ PA livrés en Sites Privés                  |
+| Couverture géographique | Moselle + Meurthe-et-Moselle immédiat     |
+| Capacité volume         | 1 500 PA/an pour MdM                    |
 | Technologie             | Plateforme propriétaire avec mode offline natif |
 | Qualité                 | Scoring automatisé, garantie remplacement M+3   |
 | RGPD                    | Hébergement France, DPO, AIPD réalisée          |
-| Tarif                   | 300 € HT / PA (forfait 1 500 000 € pour 5 000 PA) |
+| Tarif                   | 300 € HT / PA (forfait 1 500 000 € pour 1 500 PA) |
 | Démarrage               | Sous 4 semaines                                 |
 
 ---
@@ -341,15 +341,20 @@ Via notre plateforme F2F OS, Médecins du Monde dispose d'un accès client en te
 **Contact candidature :**
 
 MS Conseils SAS  
-[Adresse]  
-75010 Paris
+86 Rue Aux Arènes, 57000 Metz  
+86 Rue Aux Arènes, 57000 Metz
 
-**Interlocuteur dédié :** [Nom], Directeur Commercial  
-**Email :** contact@ms-conseils.fr  
-**Téléphone :** 01 XX XX XX XX
+**Interlocuteur dédié :** Moro SIDIBE  
+**Email :** morosidibepro@gmail.com  
+**Téléphone :** 06 03 98 37 09
 
 ---
 
-_Document confidentiel — Réponse à l'AMI Médecins du Monde PAP 2027_  
+_Document confidentiel — Réponse à l'AMI Médecins du Monde Sites Privés 2027_  
 _MS Conseils SAS — Juin 2026_
+
+
+
+
+
 

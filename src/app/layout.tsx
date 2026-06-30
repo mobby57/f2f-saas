@@ -30,7 +30,9 @@ export const metadata: Metadata = {
     "attrition",
     "SaaS",
   ],
-  authors: [{ name: "F2F Manager" }],
+  authors: [{ name: "MS Conseils" }],
+  creator: "MS Conseils",
+  publisher: "MS Conseils",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
@@ -54,6 +56,7 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
 }
 
 export function generateViewport() {
@@ -61,7 +64,6 @@ export function generateViewport() {
     themeColor: "#2563eb",
     width: "device-width",
     initialScale: 1,
-    maximumScale: 1,
   }
 }
 
@@ -80,7 +82,11 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/icon-192.png" />
       </head>
       <body className="min-h-full flex flex-col">
-        {children}
+        {/* Skip to main content — Accessibility */}
+        <a href="#main-content" className="skip-link">
+          Aller au contenu principal
+        </a>
+        <div id="main-content">{children}</div>
         <ServiceWorkerRegistration />
       </body>
     </html>

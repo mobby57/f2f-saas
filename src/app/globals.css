@@ -5,6 +5,10 @@
   --foreground: #f0f0f0;
   --border: rgba(255, 255, 255, 0.1);
   --card: rgba(255, 255, 255, 0.03);
+  --focus-ring: #3b82f6;
+  --error: #ef4444;
+  --success: #22c55e;
+  --warning: #eab308;
 }
 
 @theme inline {
@@ -20,7 +24,69 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
-/* Scrollbar */
+/* ─── ACCESSIBILITY ───────────────────────────────────────────────────────── */
+
+/* Focus visible for keyboard navigation */
+*:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Skip to content link */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  padding: 0.75rem 1.5rem;
+  background: var(--focus-ring);
+  color: white;
+  font-weight: 600;
+  z-index: 9999;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast mode support */
+@media (forced-colors: active) {
+  .border {
+    border-color: CanvasText;
+  }
+}
+
+/* Minimum touch target (WCAG 2.5.8) */
+button,
+a,
+[role="button"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Exception for inline links in text */
+p a,
+li a,
+td a {
+  min-height: auto;
+  min-width: auto;
+}
+
+/* ─── SCROLLBAR ───────────────────────────────────────────────────────────── */
+
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -33,4 +99,19 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.25);
+}
+
+/* ─── PRINT ───────────────────────────────────────────────────────────────── */
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  nav,
+  aside,
+  .no-print {
+    display: none !important;
+  }
 }
