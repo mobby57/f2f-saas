@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma"
 import { getSession } from "@/lib/auth"
 import { redirect, notFound } from "next/navigation"
 import Link from "next/link"
+import { revalidatePath } from "next/cache"
 
 export default async function TeamDetailPage({
   params,
@@ -32,6 +33,60 @@ export default async function TeamDetailPage({
 
   if (!team) notFound()
 
+  // Available FIELD users not already in this team
+  const availableUsers = (session.role === "ADMIN" || session.role === "MANAGER")
+    ? await prisma.user.findMany({
+        where: {
+          role: "FIELD",
+          OR: [{ teamId: null }, { teamId: { not: id } }],
+        },
+        orderBy: { name: "asc" },
+      })
+    : []
+
+  const canManage = session.role === "ADMIN" || session.role === "MANAGER"
+  const isFull = team.members.length >= team.capacity
+
+  async function addMember(formData: FormData) {
+    "use server"
+
+    const userId = formData.get("userId") as string
+    const teamId = formData.get("teamId") as string
+    if (!userId || !teamId) return
+
+    const currentTeam = await prisma.team.findUnique({
+      where: { id: teamId },
+      include: { _count: { select: { members: true } } },
+    })
+
+    if (!currentTeam) return
+    if (currentTeam._count.members >= currentTeam.capacity) {
+      throw new Error(`Équipe complète — capacité maximale atteinte (${currentTeam.capacity} membres)`)
+    }
+
+    await prisma.user.update({
+      where: { id: userId },
+      data: { teamId },
+    })
+
+    revalidatePath(`/dashboard/teams/${teamId}`)
+  }
+
+  async function removeMember(formData: FormData) {
+    "use server"
+
+    const userId = formData.get("userId") as string
+    const teamId = formData.get("teamId") as string
+    if (!userId || !teamId) return
+
+    await prisma.user.update({
+      where: { id: userId },
+      data: { teamId: null },
+    })
+
+    revalidatePath(`/dashboard/teams/${teamId}`)
+  }
+
   return (
     <div className="space-y-6">
       {/* Breadcrumb */}
@@ -48,14 +103,26 @@ export default async function TeamDetailPage({
         <div>
           <h1 className="text-2xl font-bold tracking-tight">{team.name}</h1>
           <p className="text-sm text-slate-500 mt-1">
-            Organisation : {team.organization.name} · {team.members.length} membre{team.members.length > 1 ? "s" : ""}
+            Organisation : {team.organization.name} · {team.members.length}/{team.capacity} membre{team.members.length > 1 ? "s" : ""}
           </p>
         </div>
+        {canManage && (
+          <Link
+            href={`/dashboard/teams/${team.id}/edit`}
+            className="px-4 py-2 rounded-lg border border-slate-200 text-sm text-slate-600 hover:bg-slate-50 transition-colors"
+          >
+            Modifier
+          </Link>
+        )}
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-        <KpiCard label="Membres" value={team.members.length} />
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <KpiCard label="Membres" value={`${team.members.length} / ${team.capacity}`} />
+        <KpiCard
+          label="Taux remplissage"
+          value={`${Math.round((team.members.length / team.capacity) * 100)}%`}
+        />
         <KpiCard label="Missions" value={team._count.missions} />
         <KpiCard
           label="Missions ce mois"
@@ -65,12 +132,52 @@ export default async function TeamDetailPage({
         />
       </div>
 
+      {/* Capacity warning */}
+      {team.members.length >= team.capacity && (
+        <div className="px-4 py-3 rounded-lg bg-amber-50 border border-amber-200 text-sm text-amber-800">
+          ⚠️ Équipe complète — capacité maximale atteinte ({team.capacity} membres)
+        </div>
+      )}
+
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Members */}
         <div className="border border-slate-200 rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
+          <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02] flex items-center justify-between">
             <h2 className="text-sm font-medium">Membres de l&apos;équipe</h2>
+            <span className="text-xs text-slate-400">{team.members.length}/{team.capacity}</span>
           </div>
+
+          {/* Add member form */}
+          {canManage && !isFull && availableUsers.length > 0 && (
+            <form action={addMember} className="px-4 py-3 border-b border-slate-100 flex gap-2">
+              <input type="hidden" name="teamId" value={team.id} />
+              <select
+                name="userId"
+                required
+                className="flex-1 px-2 py-1.5 text-sm rounded-lg bg-slate-50 border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+              >
+                <option value="">Ajouter un membre...</option>
+                {availableUsers.map((user) => (
+                  <option key={user.id} value={user.id}>
+                    {user.name} ({user.email})
+                  </option>
+                ))}
+              </select>
+              <button
+                type="submit"
+                className="px-3 py-1.5 text-sm rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors"
+              >
+                Ajouter
+              </button>
+            </form>
+          )}
+
+          {canManage && isFull && (
+            <div className="px-4 py-2 border-b border-slate-100 text-xs text-amber-600">
+              Capacité atteinte — retirez un membre ou augmentez la capacité pour en ajouter.
+            </div>
+          )}
+
           {team.members.length === 0 ? (
             <p className="p-4 text-sm text-slate-400">Aucun membre affecté</p>
           ) : (
@@ -87,6 +194,19 @@ export default async function TeamDetailPage({
                   <span className="text-xs text-slate-400 bg-slate-50 px-2 py-0.5 rounded">
                     {member.role}
                   </span>
+                  {canManage && (
+                    <form action={removeMember}>
+                      <input type="hidden" name="userId" value={member.id} />
+                      <input type="hidden" name="teamId" value={team.id} />
+                      <button
+                        type="submit"
+                        className="text-xs text-red-400 hover:text-red-600 transition-colors"
+                        title="Retirer de l'équipe"
+                      >
+                        ✕
+                      </button>
+                    </form>
+                  )}
                 </div>
               ))}
             </div>

@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { getSession } from "@/lib/auth"
 import { checkRateLimit, RATE_LIMITS, getClientId } from "@/lib/rateLimit"
+import { audit, auditFromRequest, AuditActions } from "@/lib/audit"
+import { logger } from "@/lib/logger"
 
 /**
  * GET /api/export/adhesions — Export adhesions as CSV
@@ -44,7 +46,25 @@ export async function GET(request: NextRequest) {
     orderBy: { createdAt: "desc" },
   })
 
-  // Generate CSV
+  // Generate CSV — include custom fields
+  // Collect all unique custom field keys across adhesions
+  const allCustomKeys = new Set<string>()
+  const parsedCustomFields: Record<string, Record<string, unknown>> = {}
+
+  for (const a of adhesions) {
+    if (a.customFields) {
+      try {
+        const parsed = JSON.parse(a.customFields) as Record<string, unknown>
+        parsedCustomFields[a.id] = parsed
+        Object.keys(parsed).forEach((k) => allCustomKeys.add(k))
+      } catch {
+        // JSON invalide, on ignore
+      }
+    }
+  }
+
+  const customKeysArray = Array.from(allCustomKeys)
+
   const headers = [
     "ID",
     "Prénom",
@@ -60,24 +80,29 @@ export async function GET(request: NextRequest) {
     "6M",
     "12M",
     "Date création",
+    ...customKeysArray,
   ]
 
-  const rows = adhesions.map((a) => [
-    a.id,
-    a.donorFirstName,
-    a.donorLastName,
-    a.donorEmail,
-    a.donorPhone || "",
-    a.monthlyAmount,
-    a.status,
-    a.campaign.name,
-    a.recruiter.name,
-    a.oneMonthOk === null ? "" : a.oneMonthOk ? "OUI" : "NON",
-    a.threeMonthOk === null ? "" : a.threeMonthOk ? "OUI" : "NON",
-    a.sixMonthOk === null ? "" : a.sixMonthOk ? "OUI" : "NON",
-    a.twelveMonthOk === null ? "" : a.twelveMonthOk ? "OUI" : "NON",
-    new Date(a.createdAt).toISOString().split("T")[0],
-  ])
+  const rows = adhesions.map((a) => {
+    const custom = parsedCustomFields[a.id] || {}
+    return [
+      a.id,
+      a.donorFirstName,
+      a.donorLastName,
+      a.donorEmail,
+      a.donorPhone || "",
+      a.monthlyAmount,
+      a.status,
+      a.campaign.name,
+      a.recruiter.name,
+      a.oneMonthOk === null ? "" : a.oneMonthOk ? "OUI" : "NON",
+      a.threeMonthOk === null ? "" : a.threeMonthOk ? "OUI" : "NON",
+      a.sixMonthOk === null ? "" : a.sixMonthOk ? "OUI" : "NON",
+      a.twelveMonthOk === null ? "" : a.twelveMonthOk ? "OUI" : "NON",
+      new Date(a.createdAt).toISOString().split("T")[0],
+      ...customKeysArray.map((k) => String(custom[k] ?? "")),
+    ]
+  })
 
   const csv = [
     headers.join(";"),
@@ -89,6 +114,19 @@ export async function GET(request: NextRequest) {
   // BOM for Excel UTF-8 compatibility
   const bom = "\uFEFF"
   const csvWithBom = bom + csv
+
+  // Audit the export
+  const ctx = auditFromRequest(request, session)
+  await audit(ctx, {
+    action: AuditActions.EXPORT_CSV,
+    resource: "adhesion",
+    details: {
+      count: adhesions.length,
+      filters: { campaignId, status },
+      customFieldsIncluded: customKeysArray.length,
+    },
+  })
+  logger.info({ userId: session.id, count: adhesions.length, campaignId, status }, "CSV export generated")
 
   return new NextResponse(csvWithBom, {
     headers: {

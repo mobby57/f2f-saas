@@ -62,6 +62,7 @@ enum Role {
 model Team {
   id             String @id @default(cuid())
   name           String
+  capacity       Int    @default(10) // Max members allowed in this team
   organizationId String
   organization   Organization @relation(fields: [organizationId], references: [id])
   managerId      String?
@@ -106,16 +107,31 @@ model Mission {
   id         String   @id @default(cuid())
   date       DateTime
   location   String
+  capacity   Int      @default(8) // Max field agents on this mission
   teamId     String
   team       Team     @relation(fields: [teamId], references: [id])
   campaignId String
   campaign   Campaign @relation(fields: [campaignId], references: [id])
   status     MissionStatus @default(PLANNED)
 
+  // Métadonnées opérationnelles (CDC Greenpeace)
+  missionType  MissionType @default(STREET)
+  region       String?     // IDF, Province, DROM-COM
+  weekNumber   Int?        // Semaine dans la mission
+  totalWeeks   Int?        // Durée totale prévue (4-6 semaines)
+
   checkins Checkin[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+enum MissionType {
+  STREET          // Fixe rue
+  DOOR_TO_DOOR    // Porte à porte
+  ITINERANT       // Itinérante province
+  PRIVATE_SITE    // Sites privés
+  EVENT           // Événementiel
 }
 
 enum MissionStatus {
@@ -156,6 +172,8 @@ model Adhesion {
   donorEmail     String
   donorPhone     String?
   donorAddress   String?
+  donorBirthDate DateTime?  // Date de naissance (requis pour scoring âge)
+  donorAge       Int?       // Âge calculé à la signature
 
   // Paiement
   iban           String
@@ -174,6 +192,9 @@ model Adhesion {
   threeMonthOk   Boolean?
   sixMonthOk     Boolean?
   twelveMonthOk  Boolean?
+
+  // Champs personnalisés (réponses aux champs dynamiques du FormTemplate)
+  customFields   String?  // JSON: { "fieldId": "valeur", ... }
 
   // Facturation
   invoiceLineId  String?
@@ -243,6 +264,8 @@ enum InvoiceLineType {
   ADHESION_REVENUE
   ORG_SHARE
   AGENCY_MARGIN
+  QUALITY_BONUS
+  QUALITY_PENALTY
 }
 
 // ─── DONOR ONBOARDING (SUIVI ACCORD → 1ER PRÉLÈVEMENT) ─────────────────────
@@ -392,4 +415,136 @@ enum DonationStatus {
   VALIDATED
   REJECTED
   CANCELLED
+}
+
+// ─── CERTIFICATION PARTENAIRES ──────────────────────────────────────────────
+
+model Certification {
+  id               String   @id @default(cuid())
+  organizationId   String
+  level            CertificationLevel @default(BRONZE)
+  previousLevel    CertificationLevel?
+  
+  // KPIs au moment de l'évaluation
+  survivalM3       Float?   // Taux de survie à 3 mois
+  survivalM6       Float?   // Taux de survie à 6 mois
+  survivalM12      Float?   // Taux de survie à 12 mois
+  complianceRate   Float?   // Taux de conformité administrative
+  auditScore       Float?   // Score audit terrain (/100)
+  
+  // Métadonnées
+  evaluatedAt      DateTime @default(now())
+  validUntil       DateTime // Date d'expiration (12 mois)
+  evaluatedBy      String?  // ID du user ayant évalué
+  notes            String?  // Commentaire libre
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum CertificationLevel {
+  BRONZE
+  SILVER
+  GOLD
+  PLATINUM
+}
+
+// ─── BONUS / MALUS QUALITÉ ──────────────────────────────────────────────────
+
+model QualityAdjustment {
+  id               String   @id @default(cuid())
+  organizationId   String
+  invoiceId        String?  // Lié à la facture si appliqué
+  period           String   // Format "2026-07" (mois)
+  type             AdjustmentType
+  
+  // Détail du calcul
+  adhesionCount    Int      // Nombre d'adhésions concernées
+  eligibleCount    Int      // Nombre dépassant le seuil (bonus ou malus)
+  rateUsed         Float    // Taux de survie mesuré
+  thresholdUsed    Float    // Seuil déclencheur
+  amountPerUnit    Float    // Montant par adhésion éligible
+  totalAmount      Float    // Montant total (positif = bonus, négatif = malus)
+  
+  // Statut
+  status           AdjustmentStatus @default(CALCULATED)
+  appliedAt        DateTime?
+  
+  createdAt DateTime @default(now())
+}
+
+enum AdjustmentType {
+  BONUS_M3
+  BONUS_M6
+  BONUS_M12
+  PENALTY_M1
+  PENALTY_M3
+  PENALTY_M6
+}
+
+enum AdjustmentStatus {
+  CALCULATED   // Calculé, en attente de validation
+  APPROVED     // Validé, sera inclus dans la prochaine facture
+  APPLIED      // Appliqué sur une facture
+  CONTESTED    // Contesté par le partenaire
+  CANCELLED    // Annulé
+}
+
+// ─── AUDIT LOG (QUI A FAIT QUOI, QUAND) ─────────────────────────────────────
+
+model AuditLog {
+  id             String   @id @default(cuid())
+  
+  // Qui
+  userId         String?  // null = système (cron, webhook)
+  userEmail      String?
+  userRole       String?
+  organizationId String?
+  
+  // Quoi
+  action         String   // ex: "adhesion.create", "invoice.issue", "user.login"
+  resource       String   // ex: "adhesion", "invoice", "user", "campaign"
+  resourceId     String?  // ID de la ressource concernée
+  
+  // Détails
+  details        String?  // JSON: changements, payload, contexte
+  
+  // Contexte requête
+  ipAddress      String?
+  userAgent      String?
+  requestId      String?
+  
+  // Résultat
+  status         AuditStatus @default(SUCCESS)
+  errorMessage   String?
+  
+  createdAt      DateTime @default(now())
+}
+
+enum AuditStatus {
+  SUCCESS
+  FAILURE
+  DENIED
+}
+
+// ─── FORMULAIRES DYNAMIQUES PAR ASSOCIATION ─────────────────────────────────
+
+model FormTemplate {
+  id             String   @id @default(cuid())
+  organizationId String?  // null = template par défaut global
+  campaignId     String?  // null = toutes les campagnes de l'org
+  name           String   // ex: "Formulaire Greenpeace 2026"
+  isDefault      Boolean  @default(false)
+  
+  // Configuration des champs (JSON structuré)
+  // Format: [{ id, type, label, placeholder, required, order, step, options, validation, mapping }]
+  fieldsConfig   String   // JSON stocké en texte (SQLite compat)
+  
+  // Personnalisation visuelle
+  logoUrl        String?
+  primaryColor   String?  // couleur principale de l'association
+  legalText      String?  // mentions légales spécifiques au formulaire
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

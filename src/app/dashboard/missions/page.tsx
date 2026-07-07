@@ -181,8 +181,10 @@ export default async function MissionsPage() {
                   <td className="px-4 py-3">
                     <StatusBadge status={mission.status} />
                   </td>
-                  <td className="px-4 py-3 text-right text-slate-600">
-                    {mission._count.checkins}
+                  <td className="px-4 py-3 text-right">
+                    <span className={`text-sm ${mission._count.checkins >= mission.capacity ? "text-amber-600 font-medium" : "text-slate-600"}`}>
+                      {mission._count.checkins}/{mission.capacity}
+                    </span>
                   </td>
                 </tr>
               ))}

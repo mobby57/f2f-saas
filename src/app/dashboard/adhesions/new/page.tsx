@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma"
 import { getSession } from "@/lib/auth"
 import { redirect } from "next/navigation"
 import { AdhesionForm } from "./adhesion-form"
+import { getFormTemplate } from "@/lib/form-templates"
 
 export default async function NewAdhesionPage() {
   const session = await getSession()
@@ -14,6 +15,12 @@ export default async function NewAdhesionPage() {
     orderBy: { name: "asc" },
   })
 
+  // Charger le template de formulaire applicable
+  const formTemplate = await getFormTemplate(
+    undefined, // pas de campagne sélectionnée encore
+    session.organizationId ?? undefined
+  )
+
   return (
     <div>
       <div className="mb-8">
@@ -21,7 +28,7 @@ export default async function NewAdhesionPage() {
         <p className="text-sm text-slate-500 mt-1">3 étapes — formulaire terrain rapide</p>
       </div>
 
-      <AdhesionForm campaigns={campaigns} />
+      <AdhesionForm campaigns={campaigns} formTemplate={formTemplate} />
     </div>
   )
 }

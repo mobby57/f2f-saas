@@ -30,6 +30,17 @@ export const createOrganizationSchema = z.object({
 
 export const updateOrganizationSchema = createOrganizationSchema.partial()
 
+// ─── TEAMS ───────────────────────────────────────────────────────────────────────
+
+export const createTeamSchema = z.object({
+  name: z.string().min(2, "Nom requis (min 2 caractères)"),
+  organizationId: z.string().min(1, "Organisation requise"),
+  capacity: z.number().int("La capacité doit être un entier").positive("La capacité doit être un entier positif supérieur à zéro"),
+  memberIds: z.array(z.string()).optional(),
+})
+
+export const updateTeamSchema = createTeamSchema.partial()
+
 // ─── CAMPAIGNS ───────────────────────────────────────────────────────────────────
 
 export const createCampaignSchema = z.object({
@@ -41,11 +52,23 @@ export const createCampaignSchema = z.object({
   organizationId: z.string().optional(),
 })
 
+// ─── MISSIONS ────────────────────────────────────────────────────────────────────
+
+export const createMissionSchema = z.object({
+  date: z.string().min(10, "Date requise"),
+  location: z.string().min(2, "Lieu requis"),
+  teamId: z.string().min(1, "Équipe requise"),
+  campaignId: z.string().min(1, "Campagne requise"),
+  capacity: z.number().int("La capacité doit être un entier").positive("La capacité doit être un entier positif supérieur à zéro"),
+})
+
+export const updateMissionSchema = createMissionSchema.partial()
+
 // ─── ADHESIONS ───────────────────────────────────────────────────────────────────
 
 export const createAdhesionSchema = z.object({
   campaignId: z.string().min(1, "Campaign requis"),
-  recruiterId: z.string().min(1, "Recruteur requis"),
+  recruiterId: z.string().optional(), // Optionnel : injecté depuis la session si absent
   donorFirstName: z.string().min(2, "Prénom requis"),
   donorLastName: z.string().min(2, "Nom requis"),
   donorEmail: z.string().email("Email donateur invalide"),
@@ -53,6 +76,7 @@ export const createAdhesionSchema = z.object({
   donorAddress: z.string().optional(),
   iban: z.string().min(15, "IBAN invalide").max(34, "IBAN trop long"),
   monthlyAmount: z.number().positive("Montant doit être positif").min(5, "Minimum 5€"),
+  customFields: z.string().optional(), // JSON string des champs personnalisés
 })
 
 // ─── INVOICES ────────────────────────────────────────────────────────────────────
@@ -68,7 +92,9 @@ export const createInvoiceSchema = z.object({
 export type LoginInput = z.infer<typeof loginSchema>
 export type RegisterInput = z.infer<typeof registerSchema>
 export type CreateOrganizationInput = z.infer<typeof createOrganizationSchema>
+export type CreateTeamInput = z.infer<typeof createTeamSchema>
 export type CreateCampaignInput = z.infer<typeof createCampaignSchema>
+export type CreateMissionInput = z.infer<typeof createMissionSchema>
 export type CreateAdhesionInput = z.infer<typeof createAdhesionSchema>
 
 /**

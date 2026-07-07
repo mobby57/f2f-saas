@@ -2,6 +2,7 @@ export default function OfflinePage() {
   return (
     <div className="min-h-screen flex items-center justify-center p-4">
       <div className="text-center max-w-md">
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <div className="text-6xl mb-6">📡</div>
         <h1 className="text-2xl font-bold mb-3">Vous êtes hors-ligne</h1>
         <p className="text-slate-500 mb-6">

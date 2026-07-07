@@ -25,6 +25,8 @@ async function main() {
   await prisma.mission.deleteMany()
   await prisma.adhesion.deleteMany()
   await prisma.donation.deleteMany()
+  await prisma.formTemplate.deleteMany()
+  await prisma.auditLog.deleteMany()
   await prisma.campaign.deleteMany()
   await prisma.user.deleteMany()
   await prisma.team.deleteMany()
@@ -324,6 +326,38 @@ async function main() {
     })
   }
   console.log("📍 Checkins created:", 3)
+
+  // ─── FORM TEMPLATE (exemple Greenpeace) ───────────────────────────
+  await prisma.formTemplate.create({
+    data: {
+      organizationId: org.id,
+      name: "Formulaire Greenpeace 2026",
+      isDefault: true,
+      primaryColor: "#00a651",
+      legalText: "Greenpeace France — Association loi 1901. En signant ce mandat, vous autorisez Greenpeace France (ICS FR00ZZZ000000) à envoyer des instructions à votre banque pour débiter votre compte.",
+      fieldsConfig: JSON.stringify({
+        fields: [
+          { id: "firstName", mapping: "donorFirstName", order: 1, step: 1, type: "text", required: true, label: "Prénom", placeholder: "Prénom" },
+          { id: "lastName", mapping: "donorLastName", order: 2, step: 1, type: "text", required: true, label: "Nom", placeholder: "Nom de famille" },
+          { id: "email", mapping: "donorEmail", order: 3, step: 1, type: "email", required: true, label: "Email", placeholder: "email@exemple.com" },
+          { id: "phone", mapping: "donorPhone", order: 4, step: 1, type: "phone", required: false, label: "Téléphone", placeholder: "06 12 34 56 78" },
+          { id: "birthDate", mapping: "custom", order: 5, step: 1, type: "date", required: false, label: "Date de naissance" },
+          { id: "sourceContact", mapping: "custom", order: 6, step: 1, type: "select", required: true, label: "Comment avez-vous connu Greenpeace ?", options: ["Rue / terrain", "Réseaux sociaux", "Bouche à oreille", "Médias", "Événement", "Autre"] },
+          { id: "iban", mapping: "iban", order: 10, step: 2, type: "iban", required: true, label: "IBAN", placeholder: "FR76 3000 6000 0112 3456 7890 189", validation: { minLength: 14 } },
+          { id: "monthlyAmount", mapping: "monthlyAmount", order: 11, step: 2, type: "number", required: true, label: "Montant mensuel (€)", defaultValue: 20, validation: { min: 5, max: 500 } },
+          { id: "frequency", mapping: "custom", order: 12, step: 2, type: "radio", required: true, label: "Fréquence de don", options: ["Mensuel", "Trimestriel", "Annuel"] },
+          { id: "consentNewsletter", mapping: "custom", order: 20, step: 3, type: "checkbox", required: false, label: "J'accepte de recevoir les actualités Greenpeace par email" },
+          { id: "consentSms", mapping: "custom", order: 21, step: 3, type: "checkbox", required: false, label: "J'accepte de recevoir des SMS d'information" },
+        ],
+        steps: {
+          1: { title: "Vos informations", description: "Pour mieux vous connaître" },
+          2: { title: "Votre don", description: "Montant et coordonnées bancaires" },
+          3: { title: "Confirmation", description: "Greenpeace France — Mandat de prélèvement SEPA" },
+        },
+      }),
+    },
+  })
+  console.log("📝 Form template created: Greenpeace 2026")
 
   console.log("\n✅ Seed completed!")
   console.log("\n📧 Login credentials:")

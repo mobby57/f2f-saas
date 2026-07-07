@@ -25,14 +25,25 @@ export default async function NewTeamPage() {
 
     const name = formData.get("name") as string
     const organizationId = formData.get("organizationId") as string
+    const capacityRaw = formData.get("capacity") as string
     const memberIds = formData.getAll("members") as string[]
 
     if (!name || !organizationId) return
+
+    const capacity = parseInt(capacityRaw, 10)
+    if (!Number.isInteger(capacity) || capacity <= 0) {
+      throw new Error("Capacity must be a positive integer greater than zero")
+    }
+
+    if (memberIds.length > capacity) {
+      throw new Error(`Nombre de membres (${memberIds.length}) dépasse la capacité (${capacity})`)
+    }
 
     const team = await prisma.team.create({
       data: {
         name,
         organizationId,
+        capacity,
         members: memberIds.length > 0
           ? { connect: memberIds.map((id) => ({ id })) }
           : undefined,
@@ -86,6 +97,23 @@ export default async function NewTeamPage() {
                 </option>
               ))}
             </select>
+          </div>
+
+          <div className="space-y-2">
+            <label htmlFor="capacity" className="block text-sm text-slate-500">
+              Capacité (nombre max de membres)
+            </label>
+            <input
+              id="capacity"
+              name="capacity"
+              type="number"
+              required
+              min={1}
+              step={1}
+              defaultValue={10}
+              placeholder="ex: 10"
+              className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50"
+            />
           </div>
         </div>
 

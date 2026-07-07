@@ -1,100 +1,58 @@
+import pino from 'pino'
+
+const isDev = process.env.NODE_ENV !== 'production'
+
 /**
- * Structured logging utility for F2F Manager.
- * Outputs JSON logs for easy parsing by monitoring tools (Datadog, Loki, etc.)
+ * Structured logger for the application.
+ * - Development: pretty-printed to stdout
+ * - Production: JSON format for log aggregation (Datadog, CloudWatch, etc.)
  */
+export const logger = pino({
+  level: process.env.LOG_LEVEL || (isDev ? 'debug' : 'info'),
+  ...(isDev && {
+    transport: {
+      target: 'pino-pretty',
+      options: {
+        colorize: true,
+        translateTime: 'HH:MM:ss',
+        ignore: 'pid,hostname',
+      },
+    },
+  }),
+  // Production: JSON output with structured fields
+  ...(!isDev && {
+    formatters: {
+      level: (label: string) => ({ level: label }),
+    },
+    timestamp: pino.stdTimeFunctions.isoTime,
+  }),
+  // Base fields included in every log
+  base: {
+    service: 'f2f-manager',
+    version: process.env.npm_package_version || '1.0.0',
+  },
+})
 
-type LogLevel = "debug" | "info" | "warn" | "error"
-
-interface LogEntry {
-  level: LogLevel
-  message: string
-  timestamp: string
-  context?: Record<string, unknown>
+/**
+ * Create a child logger with request context.
+ */
+export function createRequestLogger(context: {
+  requestId?: string
   userId?: string
   organizationId?: string
-  requestId?: string
-  duration?: number
-  error?: {
-    name: string
-    message: string
-    stack?: string
-  }
+  method?: string
+  path?: string
+}) {
+  return logger.child(context)
 }
-
-class Logger {
-  private context: Record<string, unknown> = {}
-
-  withContext(ctx: Record<string, unknown>): Logger {
-    const child = new Logger()
-    child.context = { ...this.context, ...ctx }
-    return child
-  }
-
-  debug(message: string, meta?: Record<string, unknown>) {
-    this.log("debug", message, meta)
-  }
-
-  info(message: string, meta?: Record<string, unknown>) {
-    this.log("info", message, meta)
-  }
-
-  warn(message: string, meta?: Record<string, unknown>) {
-    this.log("warn", message, meta)
-  }
-
-  error(message: string, error?: Error, meta?: Record<string, unknown>) {
-    this.log("error", message, {
-      ...meta,
-      error: error
-        ? {
-            name: error.name,
-            message: error.message,
-            stack: process.env.NODE_ENV === "development" ? error.stack : undefined,
-          }
-        : undefined,
-    })
-  }
-
-  private log(level: LogLevel, message: string, meta?: Record<string, unknown>) {
-    // Skip debug in production
-    if (level === "debug" && process.env.NODE_ENV === "production") return
-
-    const entry: LogEntry = {
-      level,
-      message,
-      timestamp: new Date().toISOString(),
-      ...this.context,
-      ...meta,
-    }
-
-    const output = JSON.stringify(entry)
-
-    switch (level) {
-      case "error":
-        console.error(output)
-        break
-      case "warn":
-        console.warn(output)
-        break
-      default:
-        console.log(output)
-    }
-  }
-}
-
-export const logger = new Logger()
 
 /**
- * Create a request-scoped logger with user/org context.
+ * Log levels:
+ * - fatal: System is unusable
+ * - error: Error that needs attention
+ * - warn: Unusual situation, not necessarily an error
+ * - info: Normal operational messages (default in prod)
+ * - debug: Detailed debugging info (default in dev)
+ * - trace: Very detailed tracing
  */
-export function createRequestLogger(opts: {
-  userId?: string
-  organizationId?: string | null
-  requestId?: string
-}) {
-  return logger.withContext({
-    userId: opts.userId,
-    organizationId: opts.organizationId || undefined,
-    requestId: opts.requestId || crypto.randomUUID(),
-  })
-}
+export type LogLevel = 'fatal' | 'error' | 'warn' | 'info' | 'debug' | 'trace'

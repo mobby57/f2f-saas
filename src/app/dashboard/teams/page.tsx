@@ -91,8 +91,20 @@ export default async function TeamsPage() {
                       )}
                     </div>
                     <p className="text-xs text-slate-400">
-                      {team.members.length} membre{team.members.length > 1 ? "s" : ""}
+                      {team.members.length}/{team.capacity} membre{team.members.length > 1 ? "s" : ""}
                     </p>
+                    <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-1">
+                      <div
+                        className={`h-full rounded-full transition-all ${
+                          team.members.length >= team.capacity
+                            ? "bg-amber-500"
+                            : team.members.length >= team.capacity * 0.8
+                            ? "bg-yellow-400"
+                            : "bg-blue-500"
+                        }`}
+                        style={{ width: `${Math.min(100, (team.members.length / team.capacity) * 100)}%` }}
+                      />
+                    </div>
                   </>
                 )}
               </div>

@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { createAdhesionSchema, validate } from "@/lib/validations"
 import { getSession } from "@/lib/auth"
+import { audit, auditFromRequest, AuditActions } from "@/lib/audit"
+import { logger } from "@/lib/logger"
 
 export async function GET(request: NextRequest) {
   const session = await getSession()
@@ -72,6 +74,9 @@ export async function POST(request: NextRequest) {
 
   const data = validation.data
 
+  // Injecter le recruiterId depuis la session si non fourni
+  const recruiterId = data.recruiterId || session.id
+
   // Verify campaign exists and belongs to tenant
   const campaign = await prisma.campaign.findUnique({
     where: { id: data.campaignId },
@@ -85,18 +90,38 @@ export async function POST(request: NextRequest) {
   }
 
   // Verify recruiter exists
-  const recruiter = await prisma.user.findUnique({ where: { id: data.recruiterId } })
+  const recruiter = await prisma.user.findUnique({ where: { id: recruiterId } })
   if (!recruiter) {
     return NextResponse.json({ error: "Recruteur introuvable" }, { status: 404 })
   }
 
+  // Séparer customFields des données core
+  const { customFields, recruiterId: _ignoreRecruiterId, ...coreData } = data
+
   const adhesion = await prisma.adhesion.create({
     data: {
-      ...data,
+      ...coreData,
+      recruiterId,
+      customFields: customFields || null,
       ibanValid: false,
       status: "PENDING",
     },
   })
+
+  // Audit
+  const ctx = auditFromRequest(request, session)
+  await audit(ctx, {
+    action: AuditActions.ADHESION_CREATE,
+    resource: 'adhesion',
+    resourceId: adhesion.id,
+    details: {
+      campaignId: data.campaignId,
+      donorEmail: data.donorEmail,
+      monthlyAmount: data.monthlyAmount,
+      hasCustomFields: !!customFields,
+    },
+  })
+  logger.info({ adhesionId: adhesion.id, campaignId: data.campaignId, userId: session.id }, 'Adhesion created')
 
   return NextResponse.json(adhesion, { status: 201 })
 }

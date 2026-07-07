@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { createCampaignSchema, validate } from "@/lib/validations"
 import { getSession } from "@/lib/auth"
+import { audit, auditFromRequest, AuditActions } from "@/lib/audit"
+import { logger } from "@/lib/logger"
 
 export async function GET(request: NextRequest) {
   const session = await getSession()
@@ -65,6 +67,16 @@ export async function POST(request: NextRequest) {
       organizationId: effectiveOrgId,
     },
   })
+
+  // Audit
+  const ctx = auditFromRequest(request, session)
+  await audit(ctx, {
+    action: AuditActions.CAMPAIGN_CREATE,
+    resource: "campaign",
+    resourceId: campaign.id,
+    details: { name, client, budget, organizationId: effectiveOrgId },
+  })
+  logger.info({ campaignId: campaign.id, name, client, userId: session.id }, "Campaign created")
 
   return NextResponse.json(campaign, { status: 201 })
 }

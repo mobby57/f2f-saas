@@ -71,10 +71,12 @@ export default async function AdhesionsPage() {
               {adhesions.map((adhesion) => (
                 <tr key={adhesion.id} className="hover:bg-white/[0.02] transition-colors">
                   <td className="px-4 py-3">
-                    <p className="font-medium">
-                      {adhesion.donorFirstName} {adhesion.donorLastName}
-                    </p>
-                    <p className="text-xs text-slate-400">{adhesion.donorEmail}</p>
+                    <Link href={`/dashboard/adhesions/${adhesion.id}`} className="hover:underline">
+                      <p className="font-medium">
+                        {adhesion.donorFirstName} {adhesion.donorLastName}
+                      </p>
+                      <p className="text-xs text-slate-400">{adhesion.donorEmail}</p>
+                    </Link>
                   </td>
                   <td className="px-4 py-3 text-slate-600">{adhesion.campaign.name}</td>
                   <td className="px-4 py-3 text-slate-600">{adhesion.recruiter.name}</td>

@@ -47,6 +47,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/dashboard/client/kpi", label: "Mes KPI", icon: "📊", roles: ["CLIENT"] },
   { href: "/dashboard/client/campaigns", label: "Campagnes", icon: "🎯", roles: ["CLIENT"] },
   { href: "/dashboard/client/reports", label: "Rapports", icon: "📄", roles: ["CLIENT"] },
+  { href: "/dashboard/client/form-config", label: "Formulaires", icon: "📝", roles: ["CLIENT"] },
   { href: "/dashboard/client/audit", label: "Audit RGPD", icon: "🔒", roles: ["CLIENT"] },
 ]
 

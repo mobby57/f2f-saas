@@ -51,6 +51,17 @@ export default async function MissionDetailPage({
     const currentSession = await getSession()
     if (!currentSession) return
 
+    // Enforce mission capacity
+    const currentMission = await prisma.mission.findUnique({
+      where: { id },
+      include: { _count: { select: { checkins: true } } },
+    })
+
+    if (!currentMission) return
+    if (currentMission._count.checkins >= currentMission.capacity) {
+      throw new Error(`Mission complète — capacité maximale atteinte (${currentMission.capacity} collecteurs)`)
+    }
+
     await prisma.checkin.create({
       data: {
         userId: currentSession.id,
@@ -91,6 +102,7 @@ export default async function MissionDetailPage({
   const userActiveCheckin = mission.checkins.find(
     (c) => c.user.name === session.name && !c.checkOutAt
   )
+  const missionFull = mission.checkins.length >= mission.capacity
 
   return (
     <div className="space-y-6">
@@ -116,15 +128,36 @@ export default async function MissionDetailPage({
             })}
           </p>
         </div>
-        <StatusBadge status={mission.status} />
+        <div className="flex items-center gap-3">
+          {isManager && (
+            <Link
+              href={`/dashboard/missions/${mission.id}/edit`}
+              className="px-4 py-2 rounded-lg border border-slate-200 text-sm text-slate-600 hover:bg-slate-50 transition-colors"
+            >
+              Modifier
+            </Link>
+          )}
+          <StatusBadge status={mission.status} />
+        </div>
       </div>
 
       {/* Info cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <InfoCard label="Équipe" value={mission.team.name} />
         <InfoCard label="Campagne" value={`${mission.campaign.name} (${mission.campaign.client})`} />
-        <InfoCard label="Check-ins" value={`${mission.checkins.length} / ${mission.team.members.length}`} />
+        <InfoCard label="Check-ins" value={`${mission.checkins.length} / ${mission.capacity}`} />
+        <InfoCard
+          label="Taux remplissage"
+          value={`${Math.round((mission.checkins.length / mission.capacity) * 100)}%`}
+        />
       </div>
+
+      {/* Capacity warning */}
+      {mission.checkins.length >= mission.capacity && (
+        <div className="px-4 py-3 rounded-lg bg-amber-50 border border-amber-200 text-sm text-amber-800">
+          ⚠️ Mission complète — capacité maximale atteinte ({mission.capacity} collecteurs)
+        </div>
+      )}
 
       {/* Actions */}
       <div className="flex flex-wrap gap-3">
@@ -132,14 +165,20 @@ export default async function MissionDetailPage({
         {mission.status !== "CANCELLED" && mission.status !== "COMPLETED" && (
           <>
             {!userActiveCheckin ? (
-              <form action={checkin}>
-                <button
-                  type="submit"
-                  className="px-4 py-2 rounded-lg bg-green-600 text-sm font-medium text-slate-800 hover:bg-green-700 transition-colors"
-                >
-                  ✓ Check-in
-                </button>
-              </form>
+              missionFull ? (
+                <span className="px-4 py-2 rounded-lg bg-slate-100 text-sm text-slate-400 cursor-not-allowed">
+                  Mission complète
+                </span>
+              ) : (
+                <form action={checkin}>
+                  <button
+                    type="submit"
+                    className="px-4 py-2 rounded-lg bg-green-600 text-sm font-medium text-slate-800 hover:bg-green-700 transition-colors"
+                  >
+                    ✓ Check-in
+                  </button>
+                </form>
+              )
             ) : (
               <form action={checkout}>
                 <button

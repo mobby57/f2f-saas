@@ -9,6 +9,10 @@ export type EventType =
   | "adhesion.cancelled"
   | "mission.started"
   | "mission.completed"
+  | "team.capacity_warning"
+  | "team.capacity_reached"
+  | "mission.capacity_warning"
+  | "mission.capacity_reached"
   | "quality.threshold_exceeded"
   | "invoice.generated"
 
@@ -143,6 +147,74 @@ const TRIGGERS: TriggerDefinition[] = [
           template: "invoice_notification",
           toField: "client_email",
           subject: "Nouvelle facture disponible",
+        },
+      },
+    ],
+  },
+
+  // Team capacity warning (≥80%) → notify manager
+  {
+    event: "team.capacity_warning",
+    actions: [
+      {
+        type: "notification",
+        config: {
+          target: "manager",
+          title: "⚠️ Équipe presque complète",
+          body: "L'équipe approche de sa capacité maximale (≥80%)",
+        },
+      },
+    ],
+  },
+
+  // Team capacity reached (100%) → notify manager + admin
+  {
+    event: "team.capacity_reached",
+    actions: [
+      {
+        type: "notification",
+        config: {
+          target: "manager",
+          title: "🚫 Équipe complète",
+          body: "L'équipe a atteint sa capacité maximale",
+        },
+      },
+      {
+        type: "notification",
+        config: {
+          target: "admin",
+          title: "🚫 Équipe complète",
+          body: "Une équipe a atteint sa capacité maximale — action requise",
+        },
+      },
+    ],
+  },
+
+  // Mission capacity warning (≥80%) → notify manager
+  {
+    event: "mission.capacity_warning",
+    actions: [
+      {
+        type: "notification",
+        config: {
+          target: "manager",
+          title: "⚠️ Mission presque complète",
+          body: "La mission approche de sa capacité maximale (≥80%)",
+        },
+      },
+    ],
+  },
+
+  // Mission capacity reached (100%) → notify team
+  {
+    event: "mission.capacity_reached",
+    actions: [
+      {
+        type: "notification",
+        config: {
+          target: "team",
+          title: "🚫 Mission complète",
+          body: "La mission a atteint sa capacité — plus de check-ins possibles",
         },
       },
     ],
@@ -358,4 +430,92 @@ export async function emitQualityAlert(campaignId: string, attritionRate: number
     },
     timestamp: new Date(),
   })
+}
+
+// ─── CAPACITY EVENTS ────────────────────────────────────────────────────────
+
+/**
+ * Check team capacity after member addition and emit appropriate events.
+ * Call after successfully adding a member.
+ */
+export async function checkTeamCapacity(teamId: string) {
+  const team = await prisma.team.findUnique({
+    where: { id: teamId },
+    include: { _count: { select: { members: true } } },
+  })
+  if (!team) return
+
+  const fillRate = team._count.members / team.capacity
+
+  if (fillRate >= 1) {
+    return processEvent({
+      type: "team.capacity_reached",
+      payload: {
+        teamId,
+        teamName: team.name,
+        capacity: team.capacity,
+        members: team._count.members,
+        fillRate: Math.round(fillRate * 100),
+      },
+      timestamp: new Date(),
+    })
+  }
+
+  if (fillRate >= 0.8) {
+    return processEvent({
+      type: "team.capacity_warning",
+      payload: {
+        teamId,
+        teamName: team.name,
+        capacity: team.capacity,
+        members: team._count.members,
+        fillRate: Math.round(fillRate * 100),
+      },
+      timestamp: new Date(),
+    })
+  }
+}
+
+/**
+ * Check mission capacity after check-in and emit appropriate events.
+ * Call after successfully creating a checkin.
+ */
+export async function checkMissionCapacity(missionId: string) {
+  const mission = await prisma.mission.findUnique({
+    where: { id: missionId },
+    include: { _count: { select: { checkins: true } }, team: { select: { name: true } } },
+  })
+  if (!mission) return
+
+  const fillRate = mission._count.checkins / mission.capacity
+
+  if (fillRate >= 1) {
+    return processEvent({
+      type: "mission.capacity_reached",
+      payload: {
+        missionId,
+        location: mission.location,
+        teamName: mission.team.name,
+        capacity: mission.capacity,
+        checkins: mission._count.checkins,
+        fillRate: Math.round(fillRate * 100),
+      },
+      timestamp: new Date(),
+    })
+  }
+
+  if (fillRate >= 0.8) {
+    return processEvent({
+      type: "mission.capacity_warning",
+      payload: {
+        missionId,
+        location: mission.location,
+        teamName: mission.team.name,
+        capacity: mission.capacity,
+        checkins: mission._count.checkins,
+        fillRate: Math.round(fillRate * 100),
+      },
+      timestamp: new Date(),
+    })
+  }
 }

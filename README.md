@@ -1,201 +1,270 @@
 # F2F Manager
 
-**La plateforme SaaS de pilotage Face-to-Face fundraising.**
+**L'infrastructure technologique du fundraising responsable.**
 
-Gestion terrain, scoring qualité, facturation automatique et multi-tenancy pour les agences de collecte et les ONG.
+MS Conseil crée la plateforme qui manque au secteur de la collecte face-à-face : un logiciel commun, des standards partagés, une qualité mesurable — pour que les associations, les agences partenaires et les équipes terrain travaillent enfin sur une base unique, transparente et fiable.
 
 ---
 
-## 🚀 Quick Start
+## Le problème
 
-```bash
-# Clone & install
-git clone <repo-url>
-cd f2f-saas
-npm install
+La collecte de fonds en face-à-face est le premier canal d'acquisition de donateurs réguliers pour les grandes associations. Pourtant :
 
-# Setup environment
-cp .env.example .env
+- **Pas de standard commun.** Chaque agence a ses méthodes, ses outils, ses indicateurs. Les associations comparent l'incomparable.
+- **Qualité opaque.** Le taux de maintien des adhésions à 6 ou 12 mois est souvent inconnu, tardif ou contestable.
+- **Fragmentation.** Les associations gèrent plusieurs prestataires, plusieurs reportings, plusieurs niveaux d'exigence.
 
-# Setup database
-npx prisma generate
-npx prisma db push
-npx prisma db seed
+## La solution
 
-# Run
-npm run dev
+F2F Manager est le socle technologique d'un réseau orchestré d'entreprises partenaires indépendantes qui partagent :
+
+- **Un logiciel de pilotage unifié** — source unique de vérité, temps réel, multi-tenant.
+- **Un Quality Engine** — scoring objectif des adhésions à 1, 3, 6, 12 mois avec prédiction d'attrition.
+- **Un modèle économique aligné** — la qualité est plus rentable que le volume, pour toutes les parties.
+- **Une gouvernance transparente** — règles communes, certification des partenaires, audit continu.
+
+---
+
+## Pour qui
+
+| Partie prenante | Ce que F2F Manager lui apporte |
+|-----------------|-------------------------------|
+| **Associations** | Un interlocuteur unique, une qualité mesurable, une transparence totale |
+| **Agences partenaires** | Des outils de pilotage, un accès au marché, une reconnaissance par la certification |
+| **Équipes terrain** | Une app moderne, des objectifs qualité (pas seulement volume), un cadre responsable |
+| **Investisseurs** | Un SaaS B2B récurrent + commission par adhésion, effet réseau, marché international |
+
+---
+
+## Business model (résumé)
+
+```
+Association ──── 260€/adhésion ────► MS Conseil ──── 230€ rétrocession ────► Partenaire
+                                         │
+                                         ├── 30€ marge/adhésion (pilotage + qualité)
+                                         └── SaaS récurrent (199-1499€/mois + commissions + addons)
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
-
-**Login credentials (dev):** `admin@f2f-solutions.fr` / `admin`
+**Métriques cibles (an 3) :** 25 partenaires, 3 750 adhésions/mois, ARR 224 k€ (SaaS seul), marge nette 33 %.
 
 ---
 
-## 📦 Stack
+## Référentiel stratégique
 
-| Layer      | Technology                                    |
-| ---------- | --------------------------------------------- |
-| Framework  | Next.js 16 (App Router, Turbopack)            |
-| Language   | TypeScript 5                                  |
-| Database   | SQLite (dev) / PostgreSQL (prod) via Prisma 7 |
-| Auth       | JWT (jose) + bcrypt                           |
-| Validation | Zod                                           |
-| Styling    | Tailwind CSS 4                                |
-| Testing    | Vitest (64 tests)                             |
-| CI/CD      | GitHub Actions                                |
-| Deploy     | Docker / Vercel                               |
+Le **Livre Blanc fondateur** (~136 pages) est la constitution de MS Conseil. Il couvre la vision, la gouvernance, le modèle économique, les standards qualité, le cadre contractuel et la stratégie internationale.
+
+→ [`docs/livre-blanc/`](docs/livre-blanc/00-plan.md)
 
 ---
 
-## 🏗️ Architecture
+## État du produit
+
+### Ce qui est construit (v1 — opérationnel)
+
+| Module | Statut | Détail |
+|--------|--------|--------|
+| Multi-tenancy & RBAC | ✅ Production-ready | 4 rôles, isolation systématique, 14 tests dédiés |
+| Quality Engine | ✅ Production-ready | Scoring survie, risque, coût ajusté, agrégation multi-niveaux |
+| Facturation automatique | ✅ Production-ready | Génération, PDF, cycle DRAFT→ISSUED→PAID, IBAN validation |
+| Onboarding donateur | ✅ Production-ready | Séquence complète, Brevo + Twilio, webhooks Stripe |
+| Simulation de marge | ✅ Production-ready | 3 scénarios, break-even, scoring risque |
+| Portail client (associations) | ✅ Production-ready | KPIs, qualité, audit trail, rapports |
+| Automation Engine | ✅ Production-ready | Event-driven, 4 types d'actions, seuils configurables |
+| PWA & offline | ✅ Production-ready | Service Worker, IndexedDB sync queue |
+| Pricing SaaS | ✅ Production-ready | 3 plans, 5 addons, métriques LTV/CAC/MRR |
+
+### Ce qui vient ensuite (v2 — 6-12 mois)
+
+- 🔲 IA prédictive avancée (XGBoost, +15 % précision)
+- 🔲 App mobile native (React Native)
+- 🔲 Multi-langue (FR + EN)
+- 🔲 API publique documentée (OpenAPI 3.1)
+- 🔲 Intégrations CRM bidirectionnelles (Salesforce, HubSpot)
+- 🔲 Signature électronique (eIDAS)
+- 🔲 Certification partenaires (Bronze → Platinum)
+- 🔲 Benchmark réseau anonymisé
+
+---
+
+## Stack technique
+
+| Couche | Technologie | Pourquoi |
+|--------|-------------|----------|
+| Framework | Next.js 16 (App Router, Turbopack) | SSR + SPA, performance, écosystème React |
+| Langage | TypeScript 5 end-to-end | Type-safety du schéma à l'UI |
+| Base de données | SQLite (dev) / PostgreSQL (prod) via Prisma 7 | Simplicité locale, robustesse production |
+| Auth | JWT (jose) + bcrypt (cost 12) | Stateless, scalable, sécurisé |
+| Validation | Zod | Schémas partagés client/serveur |
+| Styling | Tailwind CSS 4 | Productivité, cohérence |
+| Tests | Vitest — 138 tests, 13 suites | Rapide, TypeScript natif |
+| PWA | Service Worker + IndexedDB | Terrain offline-first |
+| CI/CD | GitHub Actions | Automatisation complète |
+| Deploy | Docker / Vercel | Flexibilité cloud ou on-premise |
+
+---
+
+## Architecture
 
 ```
 src/
 ├── app/                    # Next.js App Router
-│   ├── api/               # 36 API routes
-│   ├── dashboard/         # 28 dashboard pages
-│   ├── legal/             # RGPD pages
+│   ├── api/               # 33 API routes (REST)
+│   ├── dashboard/         # 31 pages (MANAGER, FIELD, CLIENT, ADMIN)
+│   ├── components/        # Landing page
+│   ├── legal/             # RGPD (CGU, mentions, privacy)
 │   ├── login/             # Auth UI
-│   └── page.tsx           # Landing page
-├── components/            # Shared UI components
+│   └── offline/           # PWA fallback
+├── components/            # UI kit (DataTable, Input, Button, Badge, Toast)
 └── lib/                   # Business logic
-    ├── auth.ts            # JWT auth
-    ├── billing/           # Invoice + PDF + IBAN
-    ├── email.ts           # Notification service
-    ├── logger.ts          # Structured logging
-    ├── margeSimulation.ts # P&L simulator
-    ├── onboarding/        # Onboarding automation
-    ├── pricing.ts         # SaaS pricing engine
-    ├── prisma.ts          # DB client
-    ├── qualityEngine.ts   # Attrition scoring
-    ├── rateLimit.ts       # API rate limiting
+    ├── auth.ts            # JWT lifecycle
+    ├── billing/           # Factures + PDF + IBAN
+    ├── email/             # Transport (Resend/Brevo)
+    ├── onboarding/        # Parcours donateur (engine + providers + templates)
+    ├── automation.service.ts  # Event-driven actions
+    ├── qualityEngine.ts   # Scoring & risk
+    ├── pricing.ts         # SaaS engine
+    ├── margeSimulation.ts # P&L modeling
     ├── tenant.ts          # Multi-tenant isolation
+    ├── rateLimit.ts       # 4 presets
     └── validations.ts     # Zod schemas
 ```
 
----
+### Base de données (13 modèles)
 
-## 🔑 Key Features
-
-### Multi-tenant isolation
-
-- Each organization sees only its own data
-- ADMIN sees all, MANAGER/FIELD/CLIENT scoped by org
-- API routes enforce ownership checks
-
-### Quality Engine
-
-- Scoring adhésions at 1, 3, 6, 12 months
-- Risk classification (LOW / MEDIUM / HIGH)
-- Attrition prediction (logistic model)
-- Cost adjustment per survival rate
-
-### Financial Model
-
-- 260€/adhesion (configurable per org)
-- 230€ org share / 30€ agency margin
-- Break-even analysis
-- 3 scenario simulation (optimist/conservative/stressed)
-
-### SaaS Pricing
-
-- 3 plans (Starter 199€ / Pro 499€ / Enterprise 1499€)
-- Per-adhesion commission (5€/3€/2€)
-- 5 addon modules
-- LTV/CAC/MRR metrics
+| Modèle | Rôle |
+|--------|------|
+| Organization | Tenant racine (config pricing par org) |
+| User | Auth + RBAC (ADMIN, MANAGER, FIELD, CLIENT) |
+| Team | Équipe terrain |
+| Campaign | Campagne de collecte pour une association |
+| Mission | Sortie terrain planifiée |
+| Checkin | Pointage géolocalisé |
+| Adhesion | Core business : mandat de don signé |
+| Invoice / InvoiceLine | Facturation détaillée (3 types de lignes) |
+| DonorOnboarding / OnboardingStep | Parcours post-signature automatisé |
+| AutomationTemplate | Séquences configurables (JSON) |
+| Donation | Modèle legacy (migration en cours) |
 
 ---
 
-## 🧪 Testing
+## Sécurité
+
+| Couche | Mesure |
+|--------|--------|
+| Authentification | JWT HS256, 8h expiration, cookies httpOnly/Secure/SameSite=Strict |
+| Mots de passe | bcrypt cost 12 |
+| Rate limiting | 4 presets (auth 10/min, api 100/min, export 5/min, pdf 10/min) |
+| Inputs | Validation Zod systématique |
+| Isolation | `tenantWhere()` sur chaque requête Prisma — architectural, pas optionnel |
+| Headers | X-Frame-Options, HSTS, X-Content-Type-Options, Permissions-Policy |
+| Webhooks | Vérification signature Stripe (timing-safe comparison) |
+| Secrets | Env-based uniquement, jamais dans le code |
+
+---
+
+## API (33 endpoints)
+
+| Domaine | Routes |
+|---------|--------|
+| Auth | `POST /login`, `/register`, `GET /me`, `POST /logout` |
+| Organizations | CRUD complet |
+| Campaigns | GET/POST |
+| Adhesions | GET/POST |
+| Quality | GET (scoring + prédiction attrition) |
+| Billing | GET |
+| Invoices | GET/POST, PATCH status, GET PDF, GET stats |
+| Export | CSV adhésions, campagnes, format iRaiser |
+| Onboarding | CRUD + funnel + KPIs + cron |
+| Webhooks | Stripe + onboarding events |
+| Pricing / Simulation | GET |
+| Health | GET |
+| Cron | attrition, daily-emails, weekly-report, mission-reminders |
+
+---
+
+## Tests
 
 ```bash
-npm test           # Run all tests (64)
+npm test           # 138 tests, 13 suites
 npm run test:watch # Watch mode
 ```
 
-Test suites:
-
-- `qualityEngine` — scoring logic
-- `pricing` — SaaS model calculations
-- `margeSimulation` — P&L scenarios
-- `validations` — Zod schemas
-- `iban-validation` — IBAN checksum
-- `automation` — onboarding engine
-- `quality-engine` — extended scoring
-
----
-
-## 🔒 Security
-
-- JWT with HS256 + 8h expiration
-- bcrypt password hashing (cost 12)
-- Rate limiting (10 auth/min, 100 api/min)
-- httpOnly secure cookies
-- Zod validation on all inputs
-- Tenant isolation on all queries
-- No secrets in code (env-based)
+| Suite | Tests | Couverture fonctionnelle |
+|-------|------:|--------------------------|
+| tenant | 14 | Isolation multi-tenant, tous les rôles |
+| accessibility | 17 | ARIA, contrastes, clavier, headers sécurité |
+| validations | 16 | Tous les schémas Zod |
+| rateLimit | 12 | Limites, presets, extraction IP |
+| quality-engine | 11 | Scoring étendu, risque, coût ajusté |
+| auth-flow | 10 | JWT lifecycle, rate limiting, tenant |
+| pricing | 9 | Plans, simulation, métriques SaaS |
+| margeSimulation | 9 | P&L, break-even, risque |
+| email | 9 | Templates, contenu |
+| iban-validation | 8 | Checksum mod-97, edge cases |
+| qualityEngine | 6 | Scoring de base, agrégation |
+| onboarding-sequences | 5 | Configuration séquences |
+| automation | 4 | Events, triggers, seuils |
 
 ---
 
-## 📄 API Endpoints
-
-| Category      | Endpoints                                                                          |
-| ------------- | ---------------------------------------------------------------------------------- |
-| Auth          | POST `/api/auth/login`, `/register`, GET `/me`, POST `/logout`                     |
-| Organizations | GET/POST `/api/organizations`, GET/PATCH/DELETE `/:id`                             |
-| Campaigns     | GET/POST `/api/campaigns`                                                          |
-| Adhesions     | GET/POST `/api/adhesions`                                                          |
-| Quality       | GET `/api/quality`                                                                 |
-| Billing       | GET `/api/billing`                                                                 |
-| Invoices      | GET/POST `/api/invoices`, GET `/:id`, GET `/:id/pdf`                               |
-| Export        | GET `/api/export/adhesions`, `/campaigns`                                          |
-| Pricing       | GET `/api/pricing`                                                                 |
-| Simulation    | GET `/api/simulation`                                                              |
-| Health        | GET `/api/health`                                                                  |
-| Cron          | GET `/api/cron/attrition`, `/daily-emails`, `/weekly-report`, `/mission-reminders` |
-
----
-
-## 🚢 Deployment
-
-### Vercel
+## Quick Start (développeurs)
 
 ```bash
-vercel --prod
+git clone <repo-url>
+cd f2f-saas
+npm install
+cp .env.example .env
+npx prisma generate
+npx prisma db push
+npx prisma db seed
+npm run dev
 ```
 
-### Docker
+→ [http://localhost:3000](http://localhost:3000) — login `admin@f2f-solutions.fr` / `admin`
+
+### Variables d'environnement
+
+| Variable | Requis | Description |
+|----------|--------|-------------|
+| `DATABASE_URL` | Oui | Connexion BDD |
+| `AUTH_SECRET` | Oui | Secret JWT (min 32 chars) |
+| `NEXT_PUBLIC_APP_URL` | Oui | URL publique |
+| `EMAIL_API_KEY` | Non | Clé API Brevo/Resend |
+| `EMAIL_FROM` | Non | Adresse expéditeur |
+| `TWILIO_SID` | Non | Twilio account SID |
+| `TWILIO_AUTH_TOKEN` | Non | Twilio auth token |
+| `TWILIO_PHONE` | Non | Numéro Twilio |
+| `STRIPE_WEBHOOK_SECRET` | Non | Secret webhook Stripe |
+
+### Déploiement
 
 ```bash
+# Vercel
+vercel --prod
+
+# Docker
 docker build -t f2f-manager .
 docker run -p 3000:3000 --env-file .env f2f-manager
 ```
 
 ---
 
-## 📋 Environment Variables
+## Chiffres
 
-| Variable              | Required | Description                       |
-| --------------------- | -------- | --------------------------------- |
-| `DATABASE_URL`        | Yes      | Database connection string        |
-| `AUTH_SECRET`         | Yes      | JWT signing secret (min 32 chars) |
-| `NEXT_PUBLIC_APP_URL` | Yes      | Public app URL                    |
-| `EMAIL_API_KEY`       | No       | Resend/SendGrid API key           |
-| `EMAIL_FROM`          | No       | Sender email address              |
-
----
-
-## 📊 Project Stats
-
-- **64 routes** (36 API + 28 pages)
-- **64 tests** (7 suites)
-- **10 DB models**
-- **0 build errors**
-- **< 2s** build time (Turbopack)
+| Métrique | Valeur |
+|----------|--------|
+| Routes totales | 68 (33 API + 31 pages + 4 statiques) |
+| Tests | 138 (13 suites) |
+| Modèles BDD | 13 |
+| Lignes de code | ~17 000 |
+| Erreurs TypeScript | 0 |
+| Erreurs de build | 0 |
+| Temps de build (prod) | < 15s |
 
 ---
 
-## 📜 License
+## Licence
 
-Private — All rights reserved.
+Private — Tous droits réservés.
+
+© MS Conseil 2026
