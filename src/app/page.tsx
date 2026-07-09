@@ -205,56 +205,45 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Pricing simplifié */}
+        {/* Pricing simplifié — uniquement ce qui intéresse les prospects */}
         <section className="px-6 py-16 border-t border-[#e2e8f0]">
-          <div className="max-w-4xl mx-auto">
-            <h3 className="text-2xl font-bold text-center mb-3 text-[#0f172a]">Modèle économique transparent</h3>
+          <div className="max-w-3xl mx-auto">
+            <h3 className="text-2xl font-bold text-center mb-3 text-[#0f172a]">Un modèle simple et aligné</h3>
             <p className="text-[#64748b] text-center mb-8 max-w-lg mx-auto">
-              Pas de coûts cachés. L'ONG paie par adhésion. La PME est rétrocédée. MS Conseil prend sa marge.
+              Vous payez par adhésion livrée. Pas d'abonnement, pas de coûts cachés.
+              La qualité est garantie contractuellement.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <PricingCard
-                title="ONG Cliente"
+                title="Associations"
                 price="260"
                 unit="/ adhésion validée"
                 features={[
-                  "Collecte terrain incluse",
-                  "Plateforme + portail inclus",
+                  "Collecte terrain clé en main",
+                  "Portail client temps réel",
                   "Qualité garantie (bonus/malus)",
-                  "Reporting temps réel",
-                  "RGPD & audit intégrés",
+                  "Partenaires certifiés (Bronze → Platinum)",
+                  "RGPD & conformité intégrés",
+                  "Rapports automatiques",
                 ]}
-                cta="Demander un devis"
+                cta="Demander une présentation"
                 ctaHref="/contact"
               />
               <PricingCard
-                title="PME Partenaire"
+                title="PME de collecte"
                 price="230"
                 unit="/ adhésion (rétrocession)"
                 features={[
-                  "Accès plateforme inclus",
-                  "Formation & accompagnement",
-                  "Certification automatique",
-                  "Bonus qualité en sus",
-                  "Facturation auto mensuelle",
+                  "Accès aux contrats ONG",
+                  "Formation & accompagnement inclus",
+                  "Outils terrain (app, planning, scoring)",
+                  "Certification qualité automatique",
+                  "Bonus qualité jusqu'à +20€/adhésion",
+                  "Facturation automatique mensuelle",
                 ]}
                 cta="Rejoindre le réseau"
                 ctaHref="/partners/apply"
                 highlighted
-              />
-              <PricingCard
-                title="Marge MS Conseil"
-                price="30"
-                unit="/ adhésion"
-                features={[
-                  "Orchestration & matching",
-                  "Contrôle qualité continu",
-                  "Accompagnement PME",
-                  "Plateforme technologique",
-                  "Garantie de remplacement",
-                ]}
-                cta="En savoir plus"
-                ctaHref="#ong"
               />
             </div>
           </div>
