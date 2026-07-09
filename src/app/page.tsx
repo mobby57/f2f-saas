@@ -205,46 +205,56 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Pricing simplifié — uniquement ce qui intéresse les prospects */}
+        {/* CTA double — pas de prix affiché (évolue selon les garanties) */}
         <section className="px-6 py-16 border-t border-[#e2e8f0]">
           <div className="max-w-3xl mx-auto">
-            <h3 className="text-2xl font-bold text-center mb-3 text-[#0f172a]">Un modèle simple et aligné</h3>
+            <h3 className="text-2xl font-bold text-center mb-3 text-[#0f172a]">Deux façons de travailler avec nous</h3>
             <p className="text-[#64748b] text-center mb-8 max-w-lg mx-auto">
-              Vous payez par adhésion livrée. Pas d'abonnement, pas de coûts cachés.
-              La qualité est garantie contractuellement.
+              Chaque relation est sur-mesure. Contactez-nous pour un devis adapté à vos besoins.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <PricingCard
-                title="Associations"
-                price="260"
-                unit="/ adhésion validée"
-                features={[
-                  "Collecte terrain clé en main",
-                  "Portail client temps réel",
-                  "Qualité garantie (bonus/malus)",
-                  "Partenaires certifiés (Bronze → Platinum)",
-                  "RGPD & conformité intégrés",
-                  "Rapports automatiques",
-                ]}
-                cta="Demander une présentation"
-                ctaHref="/contact"
-              />
-              <PricingCard
-                title="PME de collecte"
-                price="230"
-                unit="/ adhésion (rétrocession)"
-                features={[
-                  "Accès aux contrats ONG",
-                  "Formation & accompagnement inclus",
-                  "Outils terrain (app, planning, scoring)",
-                  "Certification qualité automatique",
-                  "Bonus qualité jusqu'à +20€/adhésion",
-                  "Facturation automatique mensuelle",
-                ]}
-                cta="Rejoindre le réseau"
-                ctaHref="/partners/apply"
-                highlighted
-              />
+              <div className="p-6 rounded-xl border border-slate-200 bg-white flex flex-col">
+                <p className="text-sm font-medium text-slate-500">Associations & Fondations</p>
+                <h4 className="text-xl font-bold text-slate-800 mt-2">Externalisez votre collecte</h4>
+                <ul className="mt-4 space-y-2 flex-1">
+                  {[
+                    "Collecte terrain clé en main",
+                    "Portail client temps réel",
+                    "Qualité garantie contractuellement",
+                    "Partenaires certifiés (Bronze → Platinum)",
+                    "RGPD & conformité intégrés",
+                    "Rapports automatiques",
+                  ].map((f, i) => (
+                    <li key={i} className="text-sm text-slate-600 flex items-center gap-2">
+                      <span className="text-green-600">✓</span>{f}
+                    </li>
+                  ))}
+                </ul>
+                <a href="/contact" className="mt-6 block text-center px-4 py-2.5 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition">
+                  Demander une présentation
+                </a>
+              </div>
+              <div className="p-6 rounded-xl border-2 border-blue-200 bg-blue-50/30 flex flex-col">
+                <p className="text-sm font-medium text-blue-600">PME de collecte</p>
+                <h4 className="text-xl font-bold text-slate-800 mt-2">Rejoignez le réseau</h4>
+                <ul className="mt-4 space-y-2 flex-1">
+                  {[
+                    "Accès aux contrats ONG nationaux",
+                    "Formation & accompagnement complet",
+                    "Outils terrain (app, planning, scoring)",
+                    "Certification qualité automatique",
+                    "Bonus qualité selon performance",
+                    "Facturation automatique mensuelle",
+                  ].map((f, i) => (
+                    <li key={i} className="text-sm text-slate-600 flex items-center gap-2">
+                      <span className="text-green-600">✓</span>{f}
+                    </li>
+                  ))}
+                </ul>
+                <a href="/partners/apply" className="mt-6 block text-center px-4 py-2.5 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition">
+                  Déposer une candidature
+                </a>
+              </div>
             </div>
           </div>
         </section>

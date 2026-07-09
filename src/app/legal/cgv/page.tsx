@@ -1,11 +1,11 @@
 export default function CGVPage() {
   return (
-    <div className="min-h-screen bg-[#0b0f19] text-white">
+    <div className="min-h-screen bg-[#f8fafc] text-[#0f172a]">
       <div className="max-w-3xl mx-auto px-6 py-16">
         <h1 className="text-3xl font-bold mb-2">Conditions Générales de Vente</h1>
-        <p className="text-sm text-gray-400 mb-8">Dernière mise à jour : juillet 2026</p>
+        <p className="text-sm text-[#64748b] mb-8">Dernière mise à jour : juillet 2026</p>
 
-        <div className="space-y-8 text-sm text-gray-300 leading-relaxed">
+        <div className="space-y-8 text-sm text-[#334155] leading-relaxed">
           <Section title="1. Objet">
             <p>
               Les présentes Conditions Générales de Vente (CGV) régissent les relations
@@ -32,7 +32,7 @@ export default function CGVPage() {
           </Section>
 
           <Section title="2. Services fournis">
-            <p className="font-semibold text-white">2.1 Services aux ONG Clientes</p>
+            <p className="font-semibold text-[#0f172a]">2.1 Services aux ONG Clientes</p>
             <ul className="list-disc pl-5 space-y-1 mt-2">
               <li>Gestion complète des campagnes de collecte face-à-face (planification, exécution, suivi)</li>
               <li>Sélection et attribution des Partenaires terrain adaptés (zone, capacité, niveau de certification)</li>
@@ -44,7 +44,7 @@ export default function CGVPage() {
               <li>Conformité RGPD intégrée (DPA, audit trail, droit des personnes)</li>
             </ul>
 
-            <p className="font-semibold text-white mt-4">2.2 Services aux Partenaires du réseau</p>
+            <p className="font-semibold text-[#0f172a] mt-4">2.2 Services aux Partenaires du réseau</p>
             <ul className="list-disc pl-5 space-y-1 mt-2">
               <li>Accès à la plateforme F2F Manager (gestion terrain, adhésions, missions, équipes)</li>
               <li>Attribution de contrats ONG selon la certification et la capacité</li>
@@ -58,7 +58,7 @@ export default function CGVPage() {
           </Section>
 
           <Section title="3. Plans et tarification">
-            <p className="font-semibold text-white">3.1 Tarification ONG Clientes</p>
+            <p className="font-semibold text-[#0f172a]">3.1 Tarification ONG Clientes</p>
             <p className="mt-1">
               La rémunération du Prestataire pour les ONG Clientes repose sur un prix
               par adhésion livrée et validée :
@@ -66,15 +66,15 @@ export default function CGVPage() {
             <div className="mt-3 rounded-lg border border-white/10 overflow-hidden">
               <table className="w-full text-xs">
                 <tbody className="divide-y divide-white/5">
-                  <tr><td className="px-3 py-2 font-semibold text-white w-1/3">Prix par adhésion</td><td className="px-3 py-2">260 € HT (tarif standard, négociable selon volume)</td></tr>
-                  <tr><td className="px-3 py-2 font-semibold text-white">Inclus</td><td className="px-3 py-2">Collecte terrain + plateforme + qualité + reporting + RGPD</td></tr>
-                  <tr><td className="px-3 py-2 font-semibold text-white">Bonus qualité</td><td className="px-3 py-2">Prime versée à l&apos;ONG si taux de survie M6 &gt; 75 % (montant contractuel)</td></tr>
-                  <tr><td className="px-3 py-2 font-semibold text-white">Accès portail</td><td className="px-3 py-2">Inclus sans surcoût (KPIs, qualité, exports, audit)</td></tr>
+                  <tr><td className="px-3 py-2 font-semibold text-[#0f172a] w-1/3">Prix par adhésion</td><td className="px-3 py-2">260 € HT (tarif standard, négociable selon volume)</td></tr>
+                  <tr><td className="px-3 py-2 font-semibold text-[#0f172a]">Inclus</td><td className="px-3 py-2">Collecte terrain + plateforme + qualité + reporting + RGPD</td></tr>
+                  <tr><td className="px-3 py-2 font-semibold text-[#0f172a]">Bonus qualité</td><td className="px-3 py-2">Prime versée à l&apos;ONG si taux de survie M6 &gt; 75 % (montant contractuel)</td></tr>
+                  <tr><td className="px-3 py-2 font-semibold text-[#0f172a]">Accès portail</td><td className="px-3 py-2">Inclus sans surcoût (KPIs, qualité, exports, audit)</td></tr>
                 </tbody>
               </table>
             </div>
 
-            <p className="font-semibold text-white mt-6">3.2 Tarification Partenaires (abonnement plateforme)</p>
+            <p className="font-semibold text-[#0f172a] mt-6">3.2 Tarification Partenaires (abonnement plateforme)</p>
             <p className="mt-1">L&apos;abonnement à la plateforme est proposé selon trois plans :</p>
             <div className="mt-3 rounded-lg border border-white/10 overflow-hidden">
               <table className="w-full text-xs">
@@ -99,7 +99,7 @@ export default function CGVPage() {
               dans la grille tarifaire en vigueur au moment de la souscription.
             </p>
 
-            <p className="font-semibold text-white mt-6">3.3 Rétrocession terrain</p>
+            <p className="font-semibold text-[#0f172a] mt-6">3.3 Rétrocession terrain</p>
             <p className="mt-1">
               Pour chaque adhésion validée réalisée par un Partenaire dans le cadre d&apos;un contrat
               ONG, le Prestataire rétrocède au Partenaire un montant défini contractuellement
@@ -110,7 +110,7 @@ export default function CGVPage() {
           </Section>
 
           <Section title="4. Commissions et rétrocessions">
-            <p className="font-semibold text-white">4.1 Commission plateforme (Partenaires)</p>
+            <p className="font-semibold text-[#0f172a]">4.1 Commission plateforme (Partenaires)</p>
             <p className="mt-1">
               En complément de l&apos;abonnement mensuel, une commission par adhésion traitée
               dans la plateforme est facturée au Partenaire selon son plan. Cette commission
@@ -118,14 +118,14 @@ export default function CGVPage() {
               soit le résultat ultérieur (maintien ou annulation).
             </p>
 
-            <p className="font-semibold text-white mt-4">4.2 Rétrocession terrain (Partenaires)</p>
+            <p className="font-semibold text-[#0f172a] mt-4">4.2 Rétrocession terrain (Partenaires)</p>
             <p className="mt-1">
               Pour chaque adhésion validée, le Prestataire verse au Partenaire la rétrocession
               définie dans la convention de partenariat. Le versement est effectué mensuellement,
               sur la base des adhésions validées du mois écoulé.
             </p>
 
-            <p className="font-semibold text-white mt-4">4.3 Bonus / Malus qualité</p>
+            <p className="font-semibold text-[#0f172a] mt-4">4.3 Bonus / Malus qualité</p>
             <p className="mt-1">
               Un système de bonus et malus basé sur les taux de survie mesurés s&apos;applique :
             </p>
@@ -190,7 +190,7 @@ export default function CGVPage() {
           </Section>
 
           <Section title="8. Obligations du Prestataire">
-            <p className="font-semibold text-white">8.1 Envers les ONG Clientes</p>
+            <p className="font-semibold text-[#0f172a]">8.1 Envers les ONG Clientes</p>
             <ul className="list-disc pl-5 space-y-1 mt-2">
               <li>Assurer la réalisation des campagnes de collecte selon les objectifs contractuels (volume, zones, calendrier)</li>
               <li>Sélectionner et superviser les Partenaires affectés aux campagnes</li>
@@ -202,7 +202,7 @@ export default function CGVPage() {
               <li>Appliquer le système de bonus/malus de manière objective et vérifiable</li>
             </ul>
 
-            <p className="font-semibold text-white mt-4">8.2 Envers les Partenaires</p>
+            <p className="font-semibold text-[#0f172a] mt-4">8.2 Envers les Partenaires</p>
             <ul className="list-disc pl-5 space-y-1 mt-2">
               <li>Fournir l&apos;accès à la plateforme dans les conditions de disponibilité définies (SLA)</li>
               <li>Assurer la maintenance corrective et évolutive de la plateforme</li>
@@ -216,7 +216,7 @@ export default function CGVPage() {
           </Section>
 
           <Section title="9. Obligations du Client">
-            <p className="font-semibold text-white">9.1 Obligations communes</p>
+            <p className="font-semibold text-[#0f172a]">9.1 Obligations communes</p>
             <ul className="list-disc pl-5 space-y-1 mt-2">
               <li>Payer les factures dans les délais convenus</li>
               <li>Fournir des informations exactes lors de la création du compte</li>
@@ -225,7 +225,7 @@ export default function CGVPage() {
               <li>Respecter la réglementation applicable (collecte de fonds, RGPD, droit du travail)</li>
             </ul>
 
-            <p className="font-semibold text-white mt-4">9.2 Obligations spécifiques des ONG Clientes</p>
+            <p className="font-semibold text-[#0f172a] mt-4">9.2 Obligations spécifiques des ONG Clientes</p>
             <ul className="list-disc pl-5 space-y-1 mt-2">
               <li>Se conformer au RGPD en tant que responsable de traitement des données donateurs</li>
               <li>Fournir les informations nécessaires à la bonne exécution des campagnes (cahier des charges, charte, contraintes spécifiques)</li>
@@ -233,7 +233,7 @@ export default function CGVPage() {
               <li>Valider ou contester les adhésions dans un délai de 15 jours</li>
             </ul>
 
-            <p className="font-semibold text-white mt-4">9.3 Obligations spécifiques des Partenaires</p>
+            <p className="font-semibold text-[#0f172a] mt-4">9.3 Obligations spécifiques des Partenaires</p>
             <ul className="list-disc pl-5 space-y-1 mt-2">
               <li>Utiliser exclusivement la plateforme F2F Manager pour la saisie des adhésions</li>
               <li>Respecter les standards qualité définis dans la convention de partenariat</li>
@@ -330,14 +330,14 @@ export default function CGVPage() {
           </Section>
 
           <Section title="15. Résiliation">
-            <p className="font-semibold text-white">15.1 Résiliation d&apos;un contrat ONG</p>
+            <p className="font-semibold text-[#0f172a]">15.1 Résiliation d&apos;un contrat ONG</p>
             <p className="mt-1"><strong>À l&apos;échéance :</strong> Avec préavis de 3 mois avant la date de fin du contrat.</p>
             <p className="mt-1"><strong>Anticipée par l&apos;ONG :</strong> Possible à tout moment moyennant un préavis de
               60 jours. Les adhésions déjà validées restent dues.</p>
             <p className="mt-1"><strong>Pour faute :</strong> En cas de manquement grave non remédié sous 30 jours
               après mise en demeure par lettre recommandée.</p>
 
-            <p className="font-semibold text-white mt-4">15.2 Résiliation d&apos;un abonnement Partenaire</p>
+            <p className="font-semibold text-[#0f172a] mt-4">15.2 Résiliation d&apos;un abonnement Partenaire</p>
             <p className="mt-1"><strong>À l&apos;échéance :</strong> Avec préavis de 3 mois avant la date anniversaire.</p>
             <p className="mt-1"><strong>Anticipée par le Partenaire :</strong> Possible à tout moment moyennant le
               paiement des sommes restant dues jusqu&apos;à l&apos;échéance en cours.</p>
@@ -347,7 +347,7 @@ export default function CGVPage() {
               violation manifeste des CGU portant atteinte à la sécurité, ou comportement
               portant atteinte à l&apos;image du réseau.</p>
 
-            <p className="font-semibold text-white mt-4">15.3 Exclusion du réseau (Partenaires)</p>
+            <p className="font-semibold text-[#0f172a] mt-4">15.3 Exclusion du réseau (Partenaires)</p>
             <p className="mt-1">
               Indépendamment de la résiliation de l&apos;abonnement, le Prestataire peut
               exclure un Partenaire du réseau (suspension puis retrait des contrats) dans
@@ -457,7 +457,7 @@ export default function CGVPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="text-lg font-bold text-white mb-3">{title}</h2>
+      <h2 className="text-lg font-bold text-[#0f172a] mb-3">{title}</h2>
       <div>{children}</div>
     </div>
   )

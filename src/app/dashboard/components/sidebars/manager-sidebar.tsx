@@ -27,6 +27,7 @@ const NAV = [
     { href: "/dashboard/performance", label: "Performance", icon: "📈" },
     { href: "/dashboard/quality", label: "Qualité", icon: "✅" },
     { href: "/dashboard/alerts", label: "Alertes", icon: "🔔" },
+    { href: "/dashboard/settings", label: "Paramètres", icon: "⚙️" },
   ]},
 ]
 

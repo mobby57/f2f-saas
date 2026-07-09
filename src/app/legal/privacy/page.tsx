@@ -1,11 +1,11 @@
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-[#0b0f19] text-white">
+    <div className="min-h-screen bg-[#f8fafc] text-[#0f172a]">
       <div className="max-w-3xl mx-auto px-6 py-16">
         <h1 className="text-3xl font-bold mb-2">Politique de confidentialité</h1>
-        <p className="text-sm text-gray-400 mb-8">Dernière mise à jour : juillet 2026</p>
+        <p className="text-sm text-[#64748b] mb-8">Dernière mise à jour : juillet 2026</p>
 
-        <div className="space-y-8 text-sm text-gray-300 leading-relaxed">
+        <div className="space-y-8 text-sm text-[#334155] leading-relaxed">
           <Section title="1. Responsable du traitement">
             <p>
               Selon le contexte, le responsable du traitement est :
@@ -76,7 +76,7 @@ export default function PrivacyPolicyPage() {
               <li><strong>Le Partenaire de collecte</strong> — uniquement les données des adhésions qu&apos;il a lui-même collectées (isolation multi-tenant)</li>
               <li><strong>Sous-traitants techniques</strong> — hébergement, email, SMS (voir article 7)</li>
             </ul>
-            <p className="mt-3 font-semibold text-white">Isolation des données entre Partenaires</p>
+            <p className="mt-3 font-semibold text-[#0f172a]">Isolation des données entre Partenaires</p>
             <p className="mt-1">
               L&apos;architecture multi-tenant de la plateforme garantit qu&apos;aucun Partenaire ne peut
               accéder aux données d&apos;un autre Partenaire. Cette isolation est architecturale
@@ -86,7 +86,7 @@ export default function PrivacyPolicyPage() {
           </Section>
 
           <Section title="7. Sous-traitants">
-            <p className="font-semibold text-white">7.1 Partenaires de collecte (sous-traitants ultérieurs)</p>
+            <p className="font-semibold text-[#0f172a]">7.1 Partenaires de collecte (sous-traitants ultérieurs)</p>
             <p className="mt-1">
               Les PME partenaires du réseau MS Conseils collectent les données sur le terrain.
               Elles sont encadrées par une convention de partenariat incluant un DPA miroir
@@ -97,7 +97,7 @@ export default function PrivacyPolicyPage() {
               <a href="/partners" className="text-blue-400">page réseau</a>.
             </p>
 
-            <p className="font-semibold text-white mt-4">7.2 Prestataires techniques</p>
+            <p className="font-semibold text-[#0f172a] mt-4">7.2 Prestataires techniques</p>
             <div className="mt-2 rounded-lg border border-white/10 overflow-hidden">
               <table className="w-full text-xs">
                 <thead className="bg-white/5">
@@ -171,7 +171,7 @@ export default function PrivacyPolicyPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="text-lg font-bold text-white mb-3">{title}</h2>
+      <h2 className="text-lg font-bold text-[#0f172a] mb-3">{title}</h2>
       <div>{children}</div>
     </div>
   )

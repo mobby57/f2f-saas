@@ -1,12 +1,12 @@
 export default function DPAPage() {
   return (
-    <div className="min-h-screen bg-[#0b0f19] text-white">
+    <div className="min-h-screen bg-[#f8fafc] text-[#0f172a]">
       <div className="max-w-3xl mx-auto px-6 py-16">
         <h1 className="text-3xl font-bold mb-2">Accord de traitement des données (DPA)</h1>
         <p className="text-sm text-gray-400 mb-2">Data Processing Agreement — Article 28 du RGPD</p>
-        <p className="text-sm text-gray-400 mb-8">Dernière mise à jour : juillet 2026</p>
+        <p className="text-sm text-[#64748b] mb-8">Dernière mise à jour : juillet 2026</p>
 
-        <div className="space-y-8 text-sm text-gray-300 leading-relaxed">
+        <div className="space-y-8 text-sm text-[#334155] leading-relaxed">
           <Section title="1. Objet">
             <p>
               Le présent Accord de traitement des données (ci-après « DPA ») définit les
@@ -42,13 +42,13 @@ export default function DPAPage() {
             <div className="mt-3 rounded-lg border border-white/10 overflow-hidden">
               <table className="w-full text-xs">
                 <tbody className="divide-y divide-white/5">
-                  <tr><td className="px-3 py-2 font-semibold text-white w-1/3">Finalité</td><td className="px-3 py-2">Gestion des adhésions, suivi qualité, facturation, onboarding donateur, scoring qualité des partenaires</td></tr>
-                  <tr><td className="px-3 py-2 font-semibold text-white">Catégories de données</td><td className="px-3 py-2">Nom, prénom, email, téléphone, adresse, date de naissance, IBAN, données de paiement, géolocalisation terrain</td></tr>
-                  <tr><td className="px-3 py-2 font-semibold text-white">Personnes concernées</td><td className="px-3 py-2">Donateurs (personnes physiques signataires d&apos;un mandat SEPA), collecteurs terrain (salariés des Partenaires)</td></tr>
-                  <tr><td className="px-3 py-2 font-semibold text-white">Nature du traitement</td><td className="px-3 py-2">Collecte, enregistrement, stockage, consultation, extraction, scoring qualité, agrégation statistique, transmission au Responsable</td></tr>
-                  <tr><td className="px-3 py-2 font-semibold text-white">Flux des données</td><td className="px-3 py-2">Collecteur terrain (Partenaire) → Plateforme F2F Manager (MS Conseils) → Association (Responsable)</td></tr>
-                  <tr><td className="px-3 py-2 font-semibold text-white">Durée du traitement</td><td className="px-3 py-2">Durée du contrat + 30 jours (période d&apos;export)</td></tr>
-                  <tr><td className="px-3 py-2 font-semibold text-white">Localisation</td><td className="px-3 py-2">Union Européenne exclusivement</td></tr>
+                  <tr><td className="px-3 py-2 font-semibold text-[#0f172a] w-1/3">Finalité</td><td className="px-3 py-2">Gestion des adhésions, suivi qualité, facturation, onboarding donateur, scoring qualité des partenaires</td></tr>
+                  <tr><td className="px-3 py-2 font-semibold text-[#0f172a]">Catégories de données</td><td className="px-3 py-2">Nom, prénom, email, téléphone, adresse, date de naissance, IBAN, données de paiement, géolocalisation terrain</td></tr>
+                  <tr><td className="px-3 py-2 font-semibold text-[#0f172a]">Personnes concernées</td><td className="px-3 py-2">Donateurs (personnes physiques signataires d&apos;un mandat SEPA), collecteurs terrain (salariés des Partenaires)</td></tr>
+                  <tr><td className="px-3 py-2 font-semibold text-[#0f172a]">Nature du traitement</td><td className="px-3 py-2">Collecte, enregistrement, stockage, consultation, extraction, scoring qualité, agrégation statistique, transmission au Responsable</td></tr>
+                  <tr><td className="px-3 py-2 font-semibold text-[#0f172a]">Flux des données</td><td className="px-3 py-2">Collecteur terrain (Partenaire) → Plateforme F2F Manager (MS Conseils) → Association (Responsable)</td></tr>
+                  <tr><td className="px-3 py-2 font-semibold text-[#0f172a]">Durée du traitement</td><td className="px-3 py-2">Durée du contrat + 30 jours (période d&apos;export)</td></tr>
+                  <tr><td className="px-3 py-2 font-semibold text-[#0f172a]">Localisation</td><td className="px-3 py-2">Union Européenne exclusivement</td></tr>
                 </tbody>
               </table>
             </div>
@@ -187,7 +187,7 @@ export default function DPAPage() {
               Le Sous-traitant recourt à deux catégories de sous-traitants ultérieurs :
             </p>
 
-            <h3 className="font-semibold text-white mt-4 mb-2">7.1 Partenaires de collecte (PME du réseau)</h3>
+            <h3 className="font-semibold text-[#0f172a] mt-4 mb-2">7.1 Partenaires de collecte (PME du réseau)</h3>
             <p>
               Les entreprises partenaires du réseau MS Conseils collectent les données
               personnelles des donateurs sur le terrain pour le compte des associations.
@@ -221,7 +221,7 @@ export default function DPAPage() {
               </table>
             </div>
 
-            <h3 className="font-semibold text-white mt-6 mb-2">7.2 Prestataires techniques</h3>
+            <h3 className="font-semibold text-[#0f172a] mt-6 mb-2">7.2 Prestataires techniques</h3>
             <p>
               Le Responsable autorise le Sous-traitant à recourir aux prestataires
               techniques suivants :
@@ -245,7 +245,7 @@ export default function DPAPage() {
               </table>
             </div>
 
-            <h3 className="font-semibold text-white mt-6 mb-2">7.3 Information et opposition</h3>
+            <h3 className="font-semibold text-[#0f172a] mt-6 mb-2">7.3 Information et opposition</h3>
             <p>
               Le Sous-traitant informe le Responsable de tout changement dans la liste des
               sous-traitants ultérieurs (ajout d&apos;un nouveau Partenaire ou prestataire technique)
@@ -359,7 +359,7 @@ export default function DPAPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="text-lg font-bold text-white mb-3">{title}</h2>
+      <h2 className="text-lg font-bold text-[#0f172a] mb-3">{title}</h2>
       <div>{children}</div>
     </div>
   )
