@@ -29,9 +29,13 @@ const NAV_ITEMS: NavItem[] = [
 
   // Manager (Partenaire)
   { href: "/dashboard/partner", label: "Mon réseau", icon: "🤝", roles: ["MANAGER"] },
+  { href: "/dashboard/partner/contracts", label: "Mes contrats", icon: "📄", roles: ["MANAGER"] },
+  { href: "/dashboard/partner/invoices", label: "Mes factures", icon: "💰", roles: ["MANAGER"] },
   { href: "/dashboard/team", label: "Mon équipe", icon: "👥", roles: ["MANAGER"] },
   { href: "/dashboard/missions", label: "Missions", icon: "📍", roles: ["MANAGER", "ADMIN"] },
   { href: "/dashboard/performance", label: "Performance", icon: "📈", roles: ["MANAGER", "ADMIN"] },
+  { href: "/dashboard/quality", label: "Qualité", icon: "✅", roles: ["MANAGER", "ADMIN"] },
+  { href: "/dashboard/certification", label: "Certification", icon: "🏅", roles: ["MANAGER"] },
   { href: "/dashboard/alerts", label: "Alertes", icon: "🔔", roles: ["MANAGER", "ADMIN"] },
   { href: "/dashboard/planning", label: "Planning", icon: "📅", roles: ["MANAGER", "ADMIN"] },
 
@@ -52,6 +56,7 @@ const NAV_ITEMS: NavItem[] = [
 
   // Client ONG
   { href: "/dashboard/client/portal", label: "Portail", icon: "🏢", roles: ["CLIENT"] },
+  { href: "/dashboard/client/contracts", label: "Mes contrats", icon: "📄", roles: ["CLIENT"] },
   { href: "/dashboard/client/kpi", label: "Mes KPI", icon: "📊", roles: ["CLIENT"] },
   { href: "/dashboard/client/campaigns", label: "Campagnes", icon: "🎯", roles: ["CLIENT"] },
   { href: "/dashboard/client/reports", label: "Rapports", icon: "📄", roles: ["CLIENT"] },
