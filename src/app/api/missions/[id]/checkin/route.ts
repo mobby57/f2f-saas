@@ -17,11 +17,19 @@ export async function POST(
   // Verify mission exists and is active
   const mission = await prisma.mission.findUnique({
     where: { id: missionId },
-    include: { _count: { select: { checkins: true } } },
+    include: {
+      _count: { select: { checkins: true } },
+      campaign: { select: { organizationId: true } },
+    },
   })
 
   if (!mission) {
     return NextResponse.json({ error: "Mission introuvable" }, { status: 404 })
+  }
+
+  // Tenant isolation
+  if (session.role !== "ADMIN" && mission.campaign.organizationId !== session.organizationId) {
+    return NextResponse.json({ error: "Accès refusé" }, { status: 403 })
   }
 
   if (mission.status === "CANCELLED" || mission.status === "COMPLETED") {

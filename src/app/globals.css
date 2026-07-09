@@ -1,337 +1,171 @@
 @import "tailwindcss";
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   F2F MANAGER — CHARTE GRAPHIQUE
-   Style : SaaS professionnel, lisible terrain, sobre et crédible
+   F2F MANAGER — Design System
+   
+   Convention : 
+   - Design tokens dans :root (variables CSS)
+   - Styling via Tailwind UNIQUEMENT dans les composants
+   - Pas de !important
+   - Ce fichier = tokens + resets + utilitaires globaux seulement
    ═══════════════════════════════════════════════════════════════════════════ */
 
+/* ─── DESIGN TOKENS ───────────────────────────────────────────────────────── */
+
 :root {
-  /* Fond */
-  --bg-page: #f8fafc;
-  --bg-card: #ffffff;
-  --bg-sidebar: #1e293b;
+  /* Surfaces */
+  --color-bg-page: #f8fafc;
+  --color-bg-card: #ffffff;
+  --color-bg-sidebar: #1e293b;
+  --color-bg-hover: #f1f5f9;
 
   /* Texte */
-  --text-primary: #0f172a;
-  --text-body: #334155;
-  --text-secondary: #64748b;
-  --text-muted: #94a3b8;
+  --color-text-primary: #0f172a;
+  --color-text-body: #334155;
+  --color-text-secondary: #64748b;
+  --color-text-muted: #94a3b8;
+  --color-text-on-dark: #ffffff;
+  --color-text-on-dark-secondary: #cbd5e1;
 
-  /* Action */
-  --blue: #2563eb;
-  --blue-hover: #1d4ed8;
-  --blue-light: #eff6ff;
+  /* Marque */
+  --color-brand: #2563eb;
+  --color-brand-hover: #1d4ed8;
+  --color-brand-light: #eff6ff;
 
   /* Sémantique */
-  --success-bg: #f0fdf4;
-  --success-text: #166534;
-  --success-border: #bbf7d0;
-  --warning-bg: #fffbeb;
-  --warning-text: #92400e;
-  --warning-border: #fde68a;
-  --error-bg: #fef2f2;
-  --error-text: #991b1b;
-  --error-border: #fecaca;
-  --info-bg: #eff6ff;
-  --info-text: #1e40af;
-  --info-border: #bfdbfe;
+  --color-success: #16a34a;
+  --color-success-light: #f0fdf4;
+  --color-warning: #ca8a04;
+  --color-warning-light: #fffbeb;
+  --color-error: #dc2626;
+  --color-error-light: #fef2f2;
+  --color-info: #2563eb;
+  --color-info-light: #eff6ff;
 
-  /* Bordure */
-  --border: #e2e8f0;
-  --border-light: #f1f5f9;
+  /* Bordures */
+  --color-border: #e2e8f0;
+  --color-border-light: #f1f5f9;
 
   /* Ombres */
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
-  --shadow-md: 0 4px 6px rgba(0,0,0,0.05);
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.03);
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.04), 0 1px 2px -1px rgb(0 0 0 / 0.04);
+
+  /* Rayons */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Typographie */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Fira Code", monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
 }
+
+/* ─── TAILWIND THEME ──────────────────────────────────────────────────────── */
 
 @theme inline {
-  --color-background: var(--bg-page);
-  --color-foreground: var(--text-primary);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--color-bg-page);
+  --color-foreground: var(--color-text-primary);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
 
-/* ─── BASE ────────────────────────────────────────────────────────────────── */
+/* ─── BASE RESET ──────────────────────────────────────────────────────────── */
 
 body {
-  background: var(--bg-page);
-  color: var(--text-body);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
-  font-size: 14px;
+  background-color: var(--color-bg-page);
+  color: var(--color-text-body);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4 {
-  color: var(--text-primary);
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-text-primary);
+  font-weight: 700;
 }
 
-/* ─── LAYOUT ──────────────────────────────────────────────────────────────── */
-
-/* Le fond gris clair de la page */
-main {
-  background: var(--bg-page);
-}
-
-/* ─── CARTES ──────────────────────────────────────────────────────────────── */
-
-[class*="rounded-xl"][class*="border"],
-[class*="rounded-lg"][class*="border"] {
-  background-color: var(--bg-card) !important;
-  border-color: var(--border) !important;
-  box-shadow: var(--shadow-sm);
-}
-
-/* Transparences dark → blanc */
-[class*="bg-white/[0.0"],
-[class*="bg-white/[0.04]"],
-[class*="bg-white/[0.06]"] {
-  background-color: var(--bg-card) !important;
-}
-
-/* ─── TEXTE ───────────────────────────────────────────────────────────────── */
-
-/* Tous les gris trop clairs (dark mode) → gris lisibles */
-.text-slate-200 { color: var(--text-primary) !important; }
-.text-slate-300 { color: var(--text-body) !important; }
-.text-slate-400 { color: var(--text-secondary) !important; }
-.text-slate-500 { color: var(--text-secondary) !important; }
-.text-gray-300 { color: var(--text-body) !important; }
-.text-gray-400 { color: var(--text-secondary) !important; }
-.text-gray-500 { color: var(--text-secondary) !important; }
-
-/* SAUF dans la sidebar (qui reste dark) */
-aside .text-slate-200 { color: #e2e8f0 !important; }
-aside .text-slate-300 { color: #cbd5e1 !important; }
-aside .text-slate-400 { color: #94a3b8 !important; }
-aside .text-slate-500 { color: #94a3b8 !important; }
-aside .text-white { color: #ffffff !important; }
-
-/* Texte "blanc" dans les pages (résidu dark mode) */
-.text-white:not(aside .text-white):not(button .text-white):not([class*="bg-blue"] .text-white):not([class*="bg-green"] .text-white):not([class*="bg-red"] .text-white):not([class*="bg-orange"] .text-white) {
-  color: var(--text-primary) !important;
-}
-
-/* ─── BORDURES ────────────────────────────────────────────────────────────── */
-
-[class*="border-white/"],
-[class*="border-slate-"],
-.border {
-  border-color: var(--border) !important;
-}
-
-[class*="divide-white/"] > * + * {
-  border-color: var(--border-light) !important;
-}
-
-/* ─── INPUTS ──────────────────────────────────────────────────────────────── */
-
-input, select, textarea {
-  background-color: #ffffff !important;
-  border: 1px solid #d1d5db !important;
-  border-radius: 8px !important;
-  color: var(--text-primary) !important;
-  font-size: 14px !important;
-  padding: 10px 14px !important;
-}
-
-input:focus, select:focus, textarea:focus {
-  border-color: var(--blue) !important;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1) !important;
-  outline: none !important;
-}
-
-input::placeholder, textarea::placeholder {
-  color: #9ca3af !important;
-}
-
-/* ─── BOUTONS ─────────────────────────────────────────────────────────────── */
-
-/* Primaire (bleu) */
-button[class*="bg-blue"],
-a[class*="bg-blue"] {
-  background-color: var(--blue) !important;
-  color: #ffffff !important;
-  border-radius: 8px !important;
-  font-weight: 500 !important;
-}
-button[class*="bg-blue"]:hover,
-a[class*="bg-blue"]:hover {
-  background-color: var(--blue-hover) !important;
-}
-
-/* Succès (vert) */
-button[class*="bg-green"] {
-  background-color: #16a34a !important;
-  color: #ffffff !important;
-}
-button[class*="bg-green"]:hover {
-  background-color: #15803d !important;
-}
-
-/* Danger (rouge) */
-button[class*="bg-red"] {
-  background-color: #dc2626 !important;
-  color: #ffffff !important;
-}
-button[class*="bg-red"]:hover {
-  background-color: #b91c1c !important;
-}
-
-/* Orange */
-button[class*="bg-orange"] {
-  background-color: #ea580c !important;
-  color: #ffffff !important;
-}
-
-/* Bouton texte sombre (résidu dark: text-slate-800 sur fond bleu) */
-button .text-slate-800 {
-  color: #ffffff !important;
-}
-
-/* ─── BADGES / PILLS ──────────────────────────────────────────────────────── */
-
-[class*="bg-green-500/"],
-[class*="bg-green-100"],
-[class*="bg-emerald-100"] {
-  background-color: var(--success-bg) !important;
-  color: var(--success-text) !important;
-  border-color: var(--success-border) !important;
-}
-
-[class*="bg-red-500/"],
-[class*="bg-red-100"] {
-  background-color: var(--error-bg) !important;
-  color: var(--error-text) !important;
-  border-color: var(--error-border) !important;
-}
-
-[class*="bg-yellow-500/"],
-[class*="bg-amber-100"] {
-  background-color: var(--warning-bg) !important;
-  color: var(--warning-text) !important;
-  border-color: var(--warning-border) !important;
-}
-
-[class*="bg-blue-500/"],
-[class*="bg-blue-100"],
-[class*="bg-indigo-100"] {
-  background-color: var(--info-bg) !important;
-  color: var(--info-text) !important;
-  border-color: var(--info-border) !important;
-}
-
-[class*="bg-orange-500/"] {
-  background-color: #fff7ed !important;
-  color: #9a3412 !important;
-}
-
-/* Texte coloré des KPIs */
-.text-green-400, .text-green-500, .text-green-600 { color: #16a34a !important; }
-.text-red-400, .text-red-500, .text-red-600 { color: #dc2626 !important; }
-.text-yellow-400, .text-yellow-500 { color: #ca8a04 !important; }
-.text-blue-400, .text-blue-500 { color: #2563eb !important; }
-.text-orange-400 { color: #ea580c !important; }
-
-/* ─── PROGRESS BARS ───────────────────────────────────────────────────────── */
-
-.bg-slate-100 { background-color: #e2e8f0 !important; }
-[class*="bg-blue-500"]:not(button):not(a) { background-color: var(--blue) !important; }
-[class*="bg-green-500"]:not(button):not(a):not([class*="/"]) { background-color: #16a34a !important; }
-[class*="bg-yellow-500"]:not(button):not(a):not([class*="/"]) { background-color: #eab308 !important; }
-
-/* ─── TABLE / LISTES ──────────────────────────────────────────────────────── */
-
-[class*="divide-y"] > * + * {
-  border-color: var(--border-light) !important;
-}
-
-/* ─── SIDEBAR ─────────────────────────────────────────────────────────────── */
-
-aside {
-  background-color: var(--bg-sidebar) !important;
-}
-
-/* ─── LOGIN (garde le dark) ───────────────────────────────────────────────── */
-
-[data-login] {
-  background: #0f172a !important;
-}
-[data-login] * {
-  /* Ne pas overrider les couleurs du login */
-}
-[data-login] input {
-  background-color: rgba(255,255,255,0.05) !important;
-  border-color: rgba(255,255,255,0.1) !important;
-  color: #ffffff !important;
-}
-[data-login] input::placeholder {
-  color: #6b7280 !important;
-}
-[data-login] label {
-  color: #d1d5db !important;
-}
-[data-login] h1, [data-login] .text-blue-400 {
-  color: #60a5fa !important;
-}
-[data-login] p {
-  color: #9ca3af !important;
-}
-[data-login] .text-red-400 {
-  color: #f87171 !important;
-}
-
-/* ─── ACCESSIBILITÉ ───────────────────────────────────────────────────────── */
+/* ─── FOCUS VISIBLE (Accessibilité) ───────────────────────────────────────── */
 
 *:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--color-brand);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
-.skip-link {
-  position: absolute;
-  top: -100%;
-  left: 0;
-  padding: 0.75rem 1.5rem;
-  background: var(--blue);
-  color: white;
-  font-weight: 600;
-  z-index: 9999;
-  transition: top 0.2s;
+/* ─── SCROLLBAR ───────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
-.skip-link:focus { top: 0; }
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* ─── REDUCED MOTION ──────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }
-
-/* Touch targets */
-button, a, [role="button"] {
-  min-height: 44px;
-  min-width: 44px;
-}
-p a, li a, td a, span a {
-  min-height: auto;
-  min-width: auto;
-}
-
-/* ─── SCROLLBAR ───────────────────────────────────────────────────────────── */
-
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg-page); }
-::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
 /* ─── PRINT ───────────────────────────────────────────────────────────────── */
 
 @media print {
-  body { background: white; color: black; }
-  nav, aside, .no-print { display: none !important; }
+  body {
+    background: white;
+    color: black;
+  }
+  nav, aside, footer, .no-print {
+    display: none !important;
+  }
+}
+
+/* ─── SKIP LINK (Accessibilité) ───────────────────────────────────────────── */
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  padding: 0.75rem 1.5rem;
+  background: var(--color-brand);
+  color: white;
+  font-weight: 600;
+  z-index: 9999;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 0;
 }

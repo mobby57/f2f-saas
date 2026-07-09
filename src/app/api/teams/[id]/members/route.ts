@@ -49,6 +49,11 @@ export async function POST(
     return NextResponse.json({ error: "Équipe introuvable" }, { status: 404 })
   }
 
+  // Tenant isolation
+  if (session.role !== "ADMIN" && team.organizationId !== session.organizationId) {
+    return NextResponse.json({ error: "Accès refusé" }, { status: 403 })
+  }
+
   if (team._count.members >= team.capacity) {
     return NextResponse.json(
       { error: `Équipe complète — capacité maximale atteinte (${team.capacity} membres)` },
@@ -101,6 +106,15 @@ export async function DELETE(
   }
 
   const { userId } = parsed.data
+
+  // Verify team exists and tenant isolation
+  const team = await prisma.team.findUnique({ where: { id: teamId } })
+  if (!team) {
+    return NextResponse.json({ error: "Équipe introuvable" }, { status: 404 })
+  }
+  if (session.role !== "ADMIN" && team.organizationId !== session.organizationId) {
+    return NextResponse.json({ error: "Accès refusé" }, { status: 403 })
+  }
 
   // Verify user belongs to this team
   const user = await prisma.user.findUnique({ where: { id: userId } })

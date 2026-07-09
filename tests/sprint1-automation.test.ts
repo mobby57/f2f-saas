@@ -11,7 +11,7 @@ describe("Adaptive Onboarding — Risk Assessment Logic", () => {
     })
 
     it("missing phone adds 12 points", () => {
-      const phone = ""
+      const phone: string = ""
       const triggered = !phone || phone.length < 8
       expect(triggered).toBe(true)
     })

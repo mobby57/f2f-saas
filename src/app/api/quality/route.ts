@@ -1,12 +1,24 @@
 import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
+import { getSession } from "@/lib/auth"
 
 export async function GET(request: NextRequest) {
+  const session = await getSession()
+  if (!session) {
+    return NextResponse.json({ error: "Non authentifié" }, { status: 401 })
+  }
+
   const { searchParams } = new URL(request.url)
   const campaignId = searchParams.get("campaignId")
 
+  // Tenant isolation: scope to user's organization
   const where: Record<string, unknown> = { status: "VALIDATED" }
-  if (campaignId) where.campaignId = campaignId
+  if (campaignId) {
+    where.campaignId = campaignId
+  }
+  if (session.role !== "ADMIN") {
+    where.campaign = { organizationId: session.organizationId }
+  }
 
   const adhesions = await prisma.adhesion.findMany({
     where,

@@ -21,7 +21,7 @@ export async function GET(
       team: {
         include: { members: { select: { id: true, name: true, email: true } } },
       },
-      campaign: { select: { id: true, name: true, client: true } },
+      campaign: { select: { id: true, name: true, client: true, organizationId: true } },
       checkins: {
         include: { user: { select: { id: true, name: true } } },
         orderBy: { checkInAt: "asc" },
@@ -32,6 +32,11 @@ export async function GET(
 
   if (!mission) {
     return NextResponse.json({ error: "Mission introuvable" }, { status: 404 })
+  }
+
+  // Tenant isolation
+  if (session.role !== "ADMIN" && mission.campaign.organizationId !== session.organizationId) {
+    return NextResponse.json({ error: "Accès refusé" }, { status: 403 })
   }
 
   return NextResponse.json(mission)
@@ -60,11 +65,19 @@ export async function PATCH(
 
   const existing = await prisma.mission.findUnique({
     where: { id },
-    include: { _count: { select: { checkins: true } } },
+    include: {
+      _count: { select: { checkins: true } },
+      campaign: { select: { organizationId: true } },
+    },
   })
 
   if (!existing) {
     return NextResponse.json({ error: "Mission introuvable" }, { status: 404 })
+  }
+
+  // Tenant isolation
+  if (session.role !== "ADMIN" && existing.campaign.organizationId !== session.organizationId) {
+    return NextResponse.json({ error: "Accès refusé" }, { status: 403 })
   }
 
   // Cannot reduce capacity below current check-in count
@@ -127,9 +140,17 @@ export async function DELETE(
 
   const { id } = await params
 
-  const existing = await prisma.mission.findUnique({ where: { id } })
+  const existing = await prisma.mission.findUnique({
+    where: { id },
+    include: { campaign: { select: { organizationId: true } } },
+  })
   if (!existing) {
     return NextResponse.json({ error: "Mission introuvable" }, { status: 404 })
+  }
+
+  // Tenant isolation
+  if (session.role !== "ADMIN" && existing.campaign.organizationId !== session.organizationId) {
+    return NextResponse.json({ error: "Accès refusé" }, { status: 403 })
   }
 
   // Cannot delete a mission in progress

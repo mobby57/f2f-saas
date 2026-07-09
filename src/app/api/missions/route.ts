@@ -9,7 +9,13 @@ export async function GET(_req: NextRequest) {
     return NextResponse.json({ error: "Non authentifié" }, { status: 401 })
   }
 
+  // Tenant isolation: scope missions to user's organization
+  const orgFilter = session.role === "ADMIN" ? {} : {
+    campaign: { organizationId: session.organizationId },
+  }
+
   const missions = await prisma.mission.findMany({
+    where: orgFilter,
     orderBy: { date: "desc" },
     take: 100,
     include: {
@@ -41,16 +47,22 @@ export async function POST(req: NextRequest) {
 
   const { date, location, teamId, campaignId, capacity } = validation.data
 
-  // Verify team exists
+  // Verify team exists and belongs to the user's org
   const team = await prisma.team.findUnique({ where: { id: teamId } })
   if (!team) {
     return NextResponse.json({ error: "Équipe introuvable" }, { status: 404 })
   }
+  if (session.role !== "ADMIN" && team.organizationId !== session.organizationId) {
+    return NextResponse.json({ error: "Accès refusé" }, { status: 403 })
+  }
 
-  // Verify campaign exists and is active
+  // Verify campaign exists, is active, and belongs to the user's org
   const campaign = await prisma.campaign.findUnique({ where: { id: campaignId } })
   if (!campaign) {
     return NextResponse.json({ error: "Campagne introuvable" }, { status: 404 })
+  }
+  if (session.role !== "ADMIN" && campaign.organizationId !== session.organizationId) {
+    return NextResponse.json({ error: "Accès refusé" }, { status: 403 })
   }
 
   const mission = await prisma.mission.create({

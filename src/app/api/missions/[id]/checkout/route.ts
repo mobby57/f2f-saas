@@ -13,6 +13,20 @@ export async function POST(
 
   const { id: missionId } = await params
 
+  // Verify mission exists and tenant isolation
+  const mission = await prisma.mission.findUnique({
+    where: { id: missionId },
+    include: { campaign: { select: { organizationId: true } } },
+  })
+
+  if (!mission) {
+    return NextResponse.json({ error: "Mission introuvable" }, { status: 404 })
+  }
+
+  if (session.role !== "ADMIN" && mission.campaign.organizationId !== session.organizationId) {
+    return NextResponse.json({ error: "Accès refusé" }, { status: 403 })
+  }
+
   // Find active checkin for this user on this mission
   const existingCheckin = await prisma.checkin.findFirst({
     where: {

@@ -18,7 +18,7 @@ export async function GET(
   const team = await prisma.team.findUnique({
     where: { id },
     include: {
-      organization: { select: { name: true } },
+      organization: { select: { name: true, id: true } },
       members: { select: { id: true, name: true, email: true, role: true } },
       missions: {
         orderBy: { date: "desc" },
@@ -31,6 +31,11 @@ export async function GET(
 
   if (!team) {
     return NextResponse.json({ error: "Équipe introuvable" }, { status: 404 })
+  }
+
+  // Tenant isolation
+  if (session.role !== "ADMIN" && team.organizationId !== session.organizationId) {
+    return NextResponse.json({ error: "Accès refusé" }, { status: 403 })
   }
 
   return NextResponse.json(team)
@@ -65,6 +70,11 @@ export async function PATCH(
 
   if (!existing) {
     return NextResponse.json({ error: "Équipe introuvable" }, { status: 404 })
+  }
+
+  // Tenant isolation
+  if (session.role !== "ADMIN" && existing.organizationId !== session.organizationId) {
+    return NextResponse.json({ error: "Accès refusé" }, { status: 403 })
   }
 
   // Cannot reduce capacity below current member count
@@ -126,6 +136,11 @@ export async function DELETE(
 
   if (!existing) {
     return NextResponse.json({ error: "Équipe introuvable" }, { status: 404 })
+  }
+
+  // Tenant isolation (even ADMIN must own the team's org in multi-tenant context)
+  if (existing.organizationId !== session.organizationId && session.role !== "ADMIN") {
+    return NextResponse.json({ error: "Accès refusé" }, { status: 403 })
   }
 
   // Disconnect members before deleting

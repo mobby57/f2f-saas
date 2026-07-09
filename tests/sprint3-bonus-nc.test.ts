@@ -149,7 +149,7 @@ describe("Bonus/Malus Service — Sprint 3", () => {
     })
 
     it("not approved if contested", () => {
-      const status = "CONTESTED"
+      const status: string = "CONTESTED"
       const canAutoApprove = status === "CALCULATED"
       expect(canAutoApprove).toBe(false)
     })

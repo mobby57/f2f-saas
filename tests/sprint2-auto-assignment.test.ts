@@ -171,7 +171,7 @@ describe("Auto-Assignment Service — Sprint 2", () => {
 
   describe("Mode supervised vs auto", () => {
     it("supervised mode does not create assignments", () => {
-      const mode = "supervised"
+      const mode: string = "supervised"
       const shouldExecute = mode === "auto"
       expect(shouldExecute).toBe(false)
     })
