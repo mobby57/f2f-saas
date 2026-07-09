@@ -40,6 +40,10 @@
       "schedule": "0 6 1 * *"
     },
     {
+      "path": "/api/cron/anonymization",
+      "schedule": "0 3 15 * *"
+    },
+    {
       "path": "/api/cron/donor-retention",
       "schedule": "0 8 * * 2,5"
     },

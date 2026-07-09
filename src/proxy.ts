@@ -97,6 +97,12 @@ function checkRateLimit(key: string, config: RateLimitConfig): { allowed: boolea
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
+  // ─── CORS PREFLIGHT ────────────────────────────────────────────────────
+  if (pathname.startsWith("/api/") && request.method === "OPTIONS") {
+    const response = new NextResponse(null, { status: 204 })
+    return addCorsHeaders(addSecurityHeaders(response), request)
+  }
+
   // Allow public paths without any checks
   if (PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(p + "/"))) {
     return addSecurityHeaders(NextResponse.next())
@@ -149,7 +155,8 @@ export async function proxy(request: NextRequest) {
     response.headers.set("x-user-role", (payload.role as string) || "")
     response.headers.set("x-user-org", (payload.organizationId as string) || "")
 
-    return addSecurityHeaders(response)
+    const secured = addSecurityHeaders(response)
+    return pathname.startsWith("/api/") ? addCorsHeaders(secured, request) : secured
   } catch {
     if (pathname.startsWith("/api/")) {
       return NextResponse.json({ error: "Session expirée" }, { status: 401 })
@@ -161,11 +168,56 @@ export async function proxy(request: NextRequest) {
 // ─── SECURITY HEADERS ───────────────────────────────────────────────────────
 
 function addSecurityHeaders(response: NextResponse): NextResponse {
+  // Clickjacking
   response.headers.set("X-Frame-Options", "DENY")
+  // MIME sniffing
   response.headers.set("X-Content-Type-Options", "nosniff")
+  // XSS (legacy)
   response.headers.set("X-XSS-Protection", "1; mode=block")
+  // Referrer
   response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin")
+  // Permissions
   response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(self)")
+  // HSTS (force HTTPS)
+  response.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+  // CSP — restrictive but functional for Next.js
+  response.headers.set(
+    "Content-Security-Policy",
+    [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",  // Next.js requires inline + eval in dev
+      "style-src 'self' 'unsafe-inline'",                  // Tailwind injects styles
+      "img-src 'self' data: https:",
+      "font-src 'self' data:",
+      "connect-src 'self' https:",
+      "frame-ancestors 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+    ].join("; ")
+  )
+  return response
+}
+
+// ─── CORS (API routes only) ─────────────────────────────────────────────────
+
+function addCorsHeaders(response: NextResponse, request: NextRequest): NextResponse {
+  const origin = request.headers.get("origin")
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
+
+  // Allow same-origin and configured app URL
+  const allowedOrigins = [appUrl]
+  if (process.env.CORS_ALLOWED_ORIGINS) {
+    allowedOrigins.push(...process.env.CORS_ALLOWED_ORIGINS.split(",").map((o) => o.trim()))
+  }
+
+  if (origin && allowedOrigins.includes(origin)) {
+    response.headers.set("Access-Control-Allow-Origin", origin)
+    response.headers.set("Access-Control-Allow-Methods", "GET, POST, PATCH, PUT, DELETE, OPTIONS")
+    response.headers.set("Access-Control-Allow-Headers", "Content-Type, Authorization")
+    response.headers.set("Access-Control-Allow-Credentials", "true")
+    response.headers.set("Access-Control-Max-Age", "86400")
+  }
+
   return response
 }
 
