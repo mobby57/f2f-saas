@@ -1,8 +1,11 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { FormTemplateConfig, FormFieldConfig, DEFAULT_FORM_TEMPLATE } from '@/lib/form-templates/types'
 import { DynamicField } from '@/components/DynamicField'
+import { SignaturePad } from '@/components/SignaturePad'
+import { GeolocationCapture, GeoPosition } from '@/components/GeolocationCapture'
+import { InteractionTimer } from '@/components/InteractionTimer'
 import { saveAdhesionOffline, useOnlineStatus } from '@/lib/offline'
 
 interface Campaign {
@@ -32,6 +35,11 @@ export function AdhesionForm({ campaigns, formTemplate }: Props) {
   const [step, setStep] = useState(1)
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState<{ success: boolean; error?: string; offline?: boolean } | null>(null)
+
+  // Signature, géolocalisation, timer
+  const [signature, setSignature] = useState("")
+  const [geoPosition, setGeoPosition] = useState<{ latitude: number; longitude: number; accuracy: number } | null>(null)
+  const [interactionDuration, setInteractionDuration] = useState(0)
 
   // Résoudre le template (props ou défaut)
   const template = formTemplate ?? DEFAULT_FORM_TEMPLATE
@@ -127,6 +135,19 @@ export function AdhesionForm({ campaigns, formTemplate }: Props) {
       } else if (field.mapping === 'custom' || !CORE_MAPPINGS.includes(field.mapping)) {
         customFields[field.id] = val
       }
+    }
+
+    // Enrichissement terrain (signature, géoloc, durée)
+    if (signature) {
+      coreFields.signature = signature
+    }
+    if (geoPosition) {
+      coreFields.geoLatitude = geoPosition.latitude
+      coreFields.geoLongitude = geoPosition.longitude
+      coreFields.geoAccuracy = geoPosition.accuracy
+    }
+    if (interactionDuration > 0) {
+      coreFields.interactionDuration = interactionDuration
     }
 
     if (Object.keys(customFields).length > 0) {
@@ -226,9 +247,17 @@ export function AdhesionForm({ campaigns, formTemplate }: Props) {
 
   return (
     <div className="max-w-lg mx-auto">
+      {/* Timer d'interaction */}
+      <InteractionTimer
+        onDurationChange={setInteractionDuration}
+        autoStart={true}
+        showTimer={true}
+        label="Durée de l'échange"
+      />
+
       {/* Progress */}
       <div
-        className="flex items-center gap-2 mb-8"
+        className="flex items-center gap-2 mb-8 mt-4"
         role="progressbar"
         aria-valuenow={step}
         aria-valuemin={1}
@@ -389,6 +418,20 @@ export function AdhesionForm({ campaigns, formTemplate }: Props) {
               </>
             )}
           </div>
+
+          {/* Signature électronique */}
+          <SignaturePad
+            onSignature={setSignature}
+            label="Signature du donateur (mandat SEPA)"
+            required={true}
+          />
+
+          {/* Géolocalisation */}
+          <GeolocationCapture
+            onCapture={(pos) => setGeoPosition({ latitude: pos.latitude, longitude: pos.longitude, accuracy: pos.accuracy })}
+            autoCapture={true}
+            label="Lieu de collecte"
+          />
 
           <div className="flex gap-3 mt-4">
             <button

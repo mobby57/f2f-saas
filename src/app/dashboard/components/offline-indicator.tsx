@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { usePendingSync } from "@/lib/offline"
 
 /**
@@ -8,7 +8,8 @@ import { usePendingSync } from "@/lib/offline"
  * À placer dans le layout principal.
  */
 export function OfflineIndicator() {
-  const { isOnline, pendingCount } = usePendingSync()
+  const { isOnline, pendingCount, refresh } = usePendingSync()
+  const [syncing, setSyncing] = useState(false)
 
   useEffect(() => {
     // Register service worker
@@ -19,6 +20,31 @@ export function OfflineIndicator() {
     }
   }, [])
 
+  async function handleManualSync() {
+    if (syncing || !isOnline) return
+    setSyncing(true)
+
+    try {
+      // Try Background Sync API first
+      if ("serviceWorker" in navigator && "SyncManager" in window) {
+        const reg = await navigator.serviceWorker.ready
+        await (reg as unknown as { sync: { register: (tag: string) => Promise<void> } }).sync.register("sync-adhesions")
+      } else {
+        // Fallback: sync directly from the client
+        const { syncPendingAdhesions } = await import("@/lib/offline")
+        await syncPendingAdhesions()
+      }
+    } catch (err) {
+      console.warn("[Sync] Manual sync failed:", err)
+    } finally {
+      // Refresh count after a short delay to allow SW to process
+      setTimeout(() => {
+        refresh()
+        setSyncing(false)
+      }, 2000)
+    }
+  }
+
   if (isOnline && pendingCount === 0) return null
 
   return (
@@ -26,11 +52,24 @@ export function OfflineIndicator() {
       {!isOnline && (
         <div className="bg-yellow-500/90 text-yellow-900 text-center py-1.5 text-xs font-medium">
           📡 Mode hors-ligne — les adhésions seront synchronisées au retour du réseau
+          {pendingCount > 0 && (
+            <span className="ml-2">({pendingCount} en attente)</span>
+          )}
         </div>
       )}
       {isOnline && pendingCount > 0 && (
-        <div className="bg-blue-500/90 text-slate-800 text-center py-1.5 text-xs font-medium">
-          🔄 Synchronisation en cours — {pendingCount} adhésion{pendingCount > 1 ? "s" : ""} en attente
+        <div className="bg-blue-500/90 text-white text-center py-1.5 text-xs font-medium flex items-center justify-center gap-3">
+          <span>
+            🔄 {pendingCount} adhésion{pendingCount > 1 ? "s" : ""} en attente de synchronisation
+          </span>
+          <button
+            onClick={handleManualSync}
+            disabled={syncing}
+            className="px-3 py-0.5 rounded bg-white/20 hover:bg-white/30 disabled:opacity-50 transition-colors text-xs font-medium"
+            aria-label="Synchroniser les adhésions en attente"
+          >
+            {syncing ? "Sync..." : "Synchroniser"}
+          </button>
         </div>
       )}
     </div>

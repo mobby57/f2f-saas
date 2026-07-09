@@ -108,6 +108,34 @@ export async function POST(request: NextRequest) {
     },
   })
 
+  // ─── AUTOMATION: déclencher les événements post-création ────────────────
+  try {
+    const { emitAdhesionCreated } = await import("@/lib/automation.service")
+    await emitAdhesionCreated(adhesion.id)
+  } catch {
+    // Non-bloquant : l'automation ne doit pas empêcher la création
+  }
+
+  // ─── ONBOARDING ADAPTATIF: parcours personnalisé selon le risque ──────────
+  try {
+    const { initAdaptiveOnboarding } = await import("@/lib/adaptive-onboarding.service")
+    const result = await initAdaptiveOnboarding(adhesion.id)
+    // Log le niveau de risque pour monitoring
+    if (result.riskAssessment.level === "HIGH") {
+      console.warn(`[Adaptive] HIGH risk adhesion: ${adhesion.id} (score: ${result.riskAssessment.score})`)
+    }
+  } catch {
+    // Fallback : onboarding standard si l'adaptatif échoue
+    try {
+      const { OnboardingService } = await import("@/lib/onboarding/onboarding.service")
+      const firstDebitDate = new Date()
+      firstDebitDate.setDate(firstDebitDate.getDate() + 30)
+      await OnboardingService.initiate(adhesion.id, firstDebitDate)
+    } catch {
+      // Non-bloquant : sera récupéré par le cron si échec
+    }
+  }
+
   // Audit
   const ctx = auditFromRequest(request, session)
   await audit(ctx, {
@@ -122,6 +150,22 @@ export async function POST(request: NextRequest) {
     },
   })
   logger.info({ adhesionId: adhesion.id, campaignId: data.campaignId, userId: session.id }, 'Adhesion created')
+
+  // ─── ORCHESTRATEUR: mettre à jour le volumeRealized si campagne liée à un contrat ──
+  try {
+    const campaign = await prisma.campaign.findUnique({
+      where: { id: data.campaignId },
+      select: { assignmentId: true },
+    })
+    if (campaign?.assignmentId) {
+      await prisma.contractAssignment.update({
+        where: { id: campaign.assignmentId },
+        data: { volumeRealized: { increment: 1 } },
+      })
+    }
+  } catch {
+    // Non-bloquant
+  }
 
   return NextResponse.json(adhesion, { status: 201 })
 }

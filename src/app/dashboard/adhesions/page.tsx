@@ -33,12 +33,21 @@ export default async function AdhesionsPage() {
             Suivi des adhésions terrain et validation
           </p>
         </div>
-        <Link
-          href="/dashboard/adhesions/new"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
-        >
-          + Nouvelle adhésion
-        </Link>
+        <div className="flex gap-2">
+          <a
+            href="/api/export/adhesions"
+            download
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+          >
+            📥 Exporter CSV
+          </a>
+          <Link
+            href="/dashboard/adhesions/new"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
+          >
+            + Nouvelle adhésion
+          </Link>
+        </div>
       </div>
 
       {/* Stats */}

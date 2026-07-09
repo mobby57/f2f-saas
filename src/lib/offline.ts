@@ -95,6 +95,54 @@ export function useOnlineStatus() {
 
 // ─── HOOK: PENDING SYNC ────────────────────────────────────────────────────
 
+// ─── MANUAL SYNC (fallback when Background Sync unavailable) ────────────────
+
+export async function syncPendingAdhesions(): Promise<{ synced: number; failed: number }> {
+  const db = await openDB()
+  const entries: PendingAdhesion[] = await new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, "readonly")
+    const store = tx.objectStore(STORE_NAME)
+    const request = store.getAll()
+    request.onsuccess = () => resolve(request.result.filter((e: PendingAdhesion) => !e.synced))
+    request.onerror = () => reject(request.error)
+  })
+
+  let synced = 0
+  let failed = 0
+
+  for (const entry of entries) {
+    try {
+      const response = await fetch("/api/adhesions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(entry.data),
+      })
+
+      if (response.ok) {
+        // Remove from IDB
+        const delDb = await openDB()
+        await new Promise<void>((resolve, reject) => {
+          const tx = delDb.transaction(STORE_NAME, "readwrite")
+          const store = tx.objectStore(STORE_NAME)
+          const req = store.delete(entry.id)
+          req.onsuccess = () => resolve()
+          req.onerror = () => reject(req.error)
+        })
+        synced++
+      } else {
+        failed++
+      }
+    } catch {
+      // Network error — stop
+      break
+    }
+  }
+
+  return { synced, failed }
+}
+
+// ─── HOOK: PENDING SYNC ────────────────────────────────────────────────────
+
 export function usePendingSync() {
   const [pendingCount, setPendingCount] = useState(0)
   const isOnline = useOnlineStatus()

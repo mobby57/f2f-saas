@@ -32,46 +32,85 @@ export default function DPAPage() {
           </Section>
 
           <Section title="3. Description du traitement">
-            <div className="mt-2 rounded-lg border border-white/10 overflow-hidden">
+            <p>
+              Dans le cadre de son activité d&apos;orchestrateur de réseau, MS Conseils agit en
+              qualité de Sous-traitant pour le compte des associations (Responsables de traitement).
+              Les données personnelles des donateurs sont collectées sur le terrain par des
+              entreprises partenaires indépendantes (« Partenaires »), labellisées et supervisées
+              par MS Conseils, qui opèrent en tant que sous-traitants ultérieurs.
+            </p>
+            <div className="mt-3 rounded-lg border border-white/10 overflow-hidden">
               <table className="w-full text-xs">
                 <tbody className="divide-y divide-white/5">
-                  <tr><td className="px-3 py-2 font-semibold text-white w-1/3">Finalité</td><td className="px-3 py-2">Gestion des adhésions, suivi qualité, facturation, onboarding donateur</td></tr>
-                  <tr><td className="px-3 py-2 font-semibold text-white">Catégories de données</td><td className="px-3 py-2">Nom, prénom, email, téléphone, adresse, IBAN, données de paiement</td></tr>
-                  <tr><td className="px-3 py-2 font-semibold text-white">Personnes concernées</td><td className="px-3 py-2">Donateurs (personnes physiques signataires d&apos;un mandat)</td></tr>
-                  <tr><td className="px-3 py-2 font-semibold text-white">Nature du traitement</td><td className="px-3 py-2">Collecte, enregistrement, stockage, consultation, extraction, scoring, transmission au Responsable</td></tr>
+                  <tr><td className="px-3 py-2 font-semibold text-white w-1/3">Finalité</td><td className="px-3 py-2">Gestion des adhésions, suivi qualité, facturation, onboarding donateur, scoring qualité des partenaires</td></tr>
+                  <tr><td className="px-3 py-2 font-semibold text-white">Catégories de données</td><td className="px-3 py-2">Nom, prénom, email, téléphone, adresse, date de naissance, IBAN, données de paiement, géolocalisation terrain</td></tr>
+                  <tr><td className="px-3 py-2 font-semibold text-white">Personnes concernées</td><td className="px-3 py-2">Donateurs (personnes physiques signataires d&apos;un mandat SEPA), collecteurs terrain (salariés des Partenaires)</td></tr>
+                  <tr><td className="px-3 py-2 font-semibold text-white">Nature du traitement</td><td className="px-3 py-2">Collecte, enregistrement, stockage, consultation, extraction, scoring qualité, agrégation statistique, transmission au Responsable</td></tr>
+                  <tr><td className="px-3 py-2 font-semibold text-white">Flux des données</td><td className="px-3 py-2">Collecteur terrain (Partenaire) → Plateforme F2F Manager (MS Conseils) → Association (Responsable)</td></tr>
                   <tr><td className="px-3 py-2 font-semibold text-white">Durée du traitement</td><td className="px-3 py-2">Durée du contrat + 30 jours (période d&apos;export)</td></tr>
                   <tr><td className="px-3 py-2 font-semibold text-white">Localisation</td><td className="px-3 py-2">Union Européenne exclusivement</td></tr>
                 </tbody>
               </table>
             </div>
+            <p className="mt-3">
+              <strong>Schéma de responsabilité :</strong>
+            </p>
+            <div className="mt-2 bg-white/5 rounded-lg p-4 font-mono text-xs">
+              <p>Association (Responsable de traitement)</p>
+              <p className="ml-4">↕ Contrat principal + DPA</p>
+              <p>MS Conseils (Sous-traitant — orchestrateur & plateforme)</p>
+              <p className="ml-4">↕ Convention partenariat + DPA miroir</p>
+              <p>PME Partenaire labellisée (Sous-traitant ultérieur — collecte terrain)</p>
+              <p className="ml-4">↕ Collecte sur le terrain</p>
+              <p>Donateur (Personne concernée)</p>
+            </div>
           </Section>
 
           <Section title="4. Obligations du Sous-traitant">
-            <p>Le Sous-traitant s&apos;engage à :</p>
+            <p>Le Sous-traitant (MS Conseils) s&apos;engage à :</p>
             <ul className="list-disc pl-5 space-y-2 mt-2">
               <li>
                 <strong>Traiter les données uniquement sur instructions documentées</strong> du
                 Responsable de traitement. Les instructions sont réputées données par la
-                configuration du compte Client dans la plateforme.
+                configuration du compte Client dans la plateforme et par le contrat de collecte signé.
               </li>
               <li>
                 <strong>Garantir la confidentialité :</strong> Veiller à ce que les personnes
-                autorisées à traiter les données s&apos;engagent à respecter la confidentialité
-                ou soient soumises à une obligation légale de confidentialité.
+                autorisées à traiter les données (y compris les collecteurs des Partenaires)
+                s&apos;engagent à respecter la confidentialité ou soient soumises à une obligation
+                légale de confidentialité.
+              </li>
+              <li>
+                <strong>Encadrer contractuellement les Partenaires :</strong> Imposer aux PME
+                partenaires du réseau des obligations de protection des données au moins
+                équivalentes à celles du présent DPA, via une convention de partenariat incluant
+                un DPA miroir (voir article 7).
+              </li>
+              <li>
+                <strong>Contrôler la conformité des Partenaires :</strong> Via le système de
+                certification intégré à la plateforme (scoring qualité, audit automatisé,
+                label Bronze → Platinum), vérifier en continu le respect des engagements
+                par les Partenaires. Tout Partenaire défaillant peut être suspendu ou exclu du réseau.
               </li>
               <li>
                 <strong>Mettre en œuvre les mesures de sécurité appropriées</strong> (art. 32 RGPD),
                 notamment :
                 <ul className="list-disc pl-5 space-y-1 mt-1">
                   <li>Chiffrement des données en transit (TLS 1.3)</li>
-                  <li>Hashage des données sensibles (bcrypt cost 12 pour les mots de passe)</li>
-                  <li>Isolation multi-tenant des données entre organisations</li>
-                  <li>Contrôle d&apos;accès par rôle (RBAC) avec 4 niveaux</li>
-                  <li>Journalisation des accès et actions sur données personnelles</li>
-                  <li>Rate limiting et protection contre les attaques</li>
+                  <li>Chiffrement des IBAN au repos (AES-256-GCM)</li>
+                  <li>Hashage des mots de passe (bcrypt cost 12)</li>
+                  <li>Isolation multi-tenant stricte des données entre organisations partenaires</li>
+                  <li>Contrôle d&apos;accès par rôle (RBAC) avec 4 niveaux (ADMIN, MANAGER, FIELD, CLIENT)</li>
+                  <li>Journalisation exhaustive des accès et actions (audit trail)</li>
+                  <li>Rate limiting et protection contre les attaques (4 presets)</li>
                   <li>Sauvegardes régulières avec chiffrement</li>
                   <li>Tests de sécurité réguliers</li>
                 </ul>
+              </li>
+              <li>
+                <strong>Limiter l&apos;accès des Partenaires :</strong> Chaque Partenaire n&apos;accède
+                qu&apos;aux données des adhésions qu&apos;il a lui-même collectées (isolation par tenant).
+                Aucun Partenaire ne peut consulter les données d&apos;un autre Partenaire.
               </li>
               <li>
                 <strong>Ne pas recruter de sous-traitant ultérieur</strong> sans autorisation écrite
@@ -88,14 +127,15 @@ export default function DPAPage() {
               </li>
               <li>
                 <strong>Notifier toute violation</strong> de données dans un délai de 24 heures après
-                en avoir pris connaissance, avec les informations suivantes : nature de la
-                violation, catégories et nombre de personnes concernées, conséquences
-                probables, mesures prises ou proposées.
+                en avoir pris connaissance, y compris les violations survenant chez un Partenaire,
+                avec les informations suivantes : nature de la violation, catégories et nombre
+                de personnes concernées, conséquences probables, mesures prises ou proposées.
               </li>
               <li>
                 <strong>Supprimer ou restituer</strong> l&apos;ensemble des données personnelles au terme
                 du contrat, selon le choix du Responsable (export CSV/JSON puis suppression
-                sous 90 jours).
+                sous 90 jours). Le Sous-traitant s&apos;assure que les Partenaires procèdent
+                également à la suppression.
               </li>
               <li>
                 <strong>Mettre à disposition</strong> toutes les informations nécessaires pour démontrer
@@ -144,8 +184,47 @@ export default function DPAPage() {
 
           <Section title="7. Sous-traitants ultérieurs">
             <p>
-              Le Responsable autorise le Sous-traitant à recourir aux sous-traitants
-              ultérieurs suivants :
+              Le Sous-traitant recourt à deux catégories de sous-traitants ultérieurs :
+            </p>
+
+            <h3 className="font-semibold text-white mt-4 mb-2">7.1 Partenaires de collecte (PME du réseau)</h3>
+            <p>
+              Les entreprises partenaires du réseau MS Conseils collectent les données
+              personnelles des donateurs sur le terrain pour le compte des associations.
+              Elles constituent des sous-traitants ultérieurs au sens de l&apos;article 28 du RGPD.
+            </p>
+            <p className="mt-2"><strong>Encadrement spécifique des Partenaires :</strong></p>
+            <ul className="list-disc pl-5 space-y-1 mt-1">
+              <li>Chaque Partenaire signe une convention de partenariat incluant un <strong>DPA miroir</strong> reprenant les obligations du présent accord</li>
+              <li>L&apos;accès aux données est strictement limité par l&apos;isolation multi-tenant (le Partenaire ne voit que ses propres adhésions)</li>
+              <li>Les collecteurs terrain utilisent exclusivement la plateforme F2F Manager — aucune copie locale de données n&apos;est autorisée</li>
+              <li>Le niveau de certification du Partenaire (Bronze → Platinum) intègre un critère de conformité RGPD vérifié en continu</li>
+              <li>MS Conseils peut suspendre ou révoquer l&apos;accès d&apos;un Partenaire à tout moment en cas de manquement</li>
+              <li>La liste des Partenaires actifs est communiquée au Responsable de traitement sur demande et mise à jour dans la plateforme</li>
+            </ul>
+            <div className="mt-3 rounded-lg border border-white/10 overflow-hidden">
+              <table className="w-full text-xs">
+                <thead className="bg-white/5">
+                  <tr>
+                    <th className="px-3 py-2 text-left">Garantie</th>
+                    <th className="px-3 py-2 text-left">Moyen de contrôle</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5">
+                  <tr><td className="px-3 py-2">DPA miroir signé</td><td className="px-3 py-2">Convention partenariat (vérifiée à l&apos;onboarding)</td></tr>
+                  <tr><td className="px-3 py-2">Isolation des données</td><td className="px-3 py-2">Multi-tenant architectural (tenantWhere systématique)</td></tr>
+                  <tr><td className="px-3 py-2">Pas de copie locale</td><td className="px-3 py-2">App PWA sans stockage persistant de données nominatives</td></tr>
+                  <tr><td className="px-3 py-2">Formation RGPD</td><td className="px-3 py-2">Étape obligatoire du plan d&apos;accompagnement</td></tr>
+                  <tr><td className="px-3 py-2">Audit de conformité</td><td className="px-3 py-2">Intégré au scoring certification (critère compliance)</td></tr>
+                  <tr><td className="px-3 py-2">Révocation possible</td><td className="px-3 py-2">Suspension immédiate du compte dans la plateforme</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 className="font-semibold text-white mt-6 mb-2">7.2 Prestataires techniques</h3>
+            <p>
+              Le Responsable autorise le Sous-traitant à recourir aux prestataires
+              techniques suivants :
             </p>
             <div className="mt-2 rounded-lg border border-white/10 overflow-hidden">
               <table className="w-full text-xs">
@@ -161,18 +240,28 @@ export default function DPAPage() {
                   <tr><td className="px-3 py-2">Brevo (Sendinblue)</td><td className="px-3 py-2">Emails transactionnels</td><td className="px-3 py-2">France (UE)</td><td className="px-3 py-2">DPA signé, certifié ISO 27001</td></tr>
                   <tr><td className="px-3 py-2">Twilio</td><td className="px-3 py-2">SMS transactionnels</td><td className="px-3 py-2">USA + UE</td><td className="px-3 py-2">Clauses contractuelles types (CCT)</td></tr>
                   <tr><td className="px-3 py-2">Vercel / Hébergeur</td><td className="px-3 py-2">Hébergement applicatif</td><td className="px-3 py-2">UE</td><td className="px-3 py-2">Conforme RGPD, DPA</td></tr>
+                  <tr><td className="px-3 py-2">Stripe</td><td className="px-3 py-2">Webhooks de paiement</td><td className="px-3 py-2">UE + USA</td><td className="px-3 py-2">CCT, certifié PCI-DSS Level 1</td></tr>
                 </tbody>
               </table>
             </div>
-            <p className="mt-3">
+
+            <h3 className="font-semibold text-white mt-6 mb-2">7.3 Information et opposition</h3>
+            <p>
               Le Sous-traitant informe le Responsable de tout changement dans la liste des
-              sous-traitants ultérieurs avec un préavis de 30 jours. Le Responsable peut
-              s&apos;opposer au changement dans un délai de 15 jours. En cas d&apos;opposition non
-              résolue, le Responsable peut résilier le contrat.
+              sous-traitants ultérieurs (ajout d&apos;un nouveau Partenaire ou prestataire technique)
+              avec un préavis de 30 jours. Le Responsable peut s&apos;opposer au changement dans
+              un délai de 15 jours.
             </p>
             <p className="mt-2">
-              Le Sous-traitant impose à ses sous-traitants ultérieurs les mêmes obligations
-              que celles prévues au présent DPA.
+              En cas d&apos;opposition non résolue concernant un prestataire technique, le
+              Responsable peut résilier le contrat. En cas d&apos;opposition concernant un
+              Partenaire de collecte, MS Conseils s&apos;engage à ne pas attribuer les missions
+              du Responsable au Partenaire concerné.
+            </p>
+            <p className="mt-2">
+              Le Sous-traitant impose à tous ses sous-traitants ultérieurs (Partenaires
+              et prestataires techniques) les mêmes obligations que celles prévues au
+              présent DPA.
             </p>
           </Section>
 
@@ -201,9 +290,16 @@ export default function DPAPage() {
               <li>L&apos;auditeur est soumis à une obligation de confidentialité</li>
               <li>Les frais d&apos;audit sont à la charge du Responsable (sauf si l&apos;audit révèle un manquement)</li>
             </ul>
+            <p className="mt-3"><strong>Audit des Partenaires :</strong></p>
+            <ul className="list-disc pl-5 space-y-1 mt-1">
+              <li>Le Responsable peut demander un audit d&apos;un Partenaire spécifique auquel ses missions sont attribuées</li>
+              <li>MS Conseils coordonne l&apos;audit et fournit les données de scoring/certification comme base documentaire</li>
+              <li>L&apos;accès aux données du portail client (audit trail, qualité, KPIs) constitue un moyen d&apos;audit permanent en temps réel</li>
+            </ul>
             <p className="mt-2">
-              Le Sous-traitant met à disposition les certifications, rapports de tests et
-              documentation de sécurité pertinents pour faciliter les audits.
+              Le Sous-traitant met à disposition les certifications, rapports de tests,
+              documentation de sécurité et résultats de certification des Partenaires pour
+              faciliter les audits.
             </p>
           </Section>
 
@@ -215,6 +311,13 @@ export default function DPAPage() {
               <li>Documente la violation (nature, portée, conséquences, mesures correctives)</li>
               <li>Coopère avec le Responsable pour la notification à la CNIL (72h) et aux personnes concernées si nécessaire</li>
               <li>Met en œuvre immédiatement les mesures nécessaires pour limiter l&apos;impact</li>
+            </ul>
+            <p className="mt-3"><strong>Chaîne de notification via les Partenaires :</strong></p>
+            <ul className="list-disc pl-5 space-y-1 mt-1">
+              <li>Chaque Partenaire est contractuellement tenu de notifier MS Conseils dans un délai de <strong>12 heures</strong> après prise de connaissance d&apos;une violation</li>
+              <li>MS Conseils dispose ensuite de 12 heures supplémentaires pour notifier le Responsable (soit 24h maximum au total)</li>
+              <li>En cas de violation chez un Partenaire, MS Conseils peut immédiatement suspendre l&apos;accès du Partenaire à la plateforme le temps de l&apos;investigation</li>
+              <li>Le Partenaire responsable de la violation est identifié dans la notification au Responsable</li>
             </ul>
           </Section>
 

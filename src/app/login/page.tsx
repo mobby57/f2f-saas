@@ -1,10 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { useRouter } from "next/navigation"
 
 export default function LoginPage() {
-  const router = useRouter()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [error, setError] = useState("")
@@ -28,7 +26,7 @@ export default function LoginPage() {
         return
       }
 
-      router.push("/dashboard")
+      window.location.href = "/dashboard"
     } catch {
       setError("Erreur réseau")
     } finally {
@@ -37,59 +35,59 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="w-full max-w-sm px-4">
+    <div className="min-h-screen flex items-center justify-center bg-[#f8fafc]">
+      <div className="w-full max-w-md px-4">
         {/* Card */}
-        <div className="p-8 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm">
-          {/* Header */}
+        <div className="bg-white rounded-2xl shadow-lg border border-[#e2e8f0] p-8">
+          {/* Logo */}
           <div className="text-center mb-8">
-            <h1 className="text-2xl font-bold">
-              F2F <span className="text-blue-400">OS</span>
+            <h1 className="text-3xl font-bold text-[#0f172a]">
+              F2F <span className="text-[#2563eb]">Manager</span>
             </h1>
-            <p className="text-sm text-gray-400 mt-1">
-              Connectez-vous à votre espace
+            <p className="text-sm text-[#64748b] mt-2">
+              Connectez-vous à votre espace de pilotage
             </p>
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1.5">
+              <label className="block text-sm font-medium text-[#334155] mb-1.5">
                 Email
               </label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.05] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition"
+                className="w-full px-4 py-3 rounded-lg bg-white border border-[#d1d5db] text-[#0f172a] placeholder-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-[#2563eb]/20 focus:border-[#2563eb] transition"
                 placeholder="admin@f2f.com"
                 required
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1.5">
+              <label className="block text-sm font-medium text-[#334155] mb-1.5">
                 Mot de passe
               </label>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.05] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition"
+                className="w-full px-4 py-3 rounded-lg bg-white border border-[#d1d5db] text-[#0f172a] placeholder-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-[#2563eb]/20 focus:border-[#2563eb] transition"
                 placeholder="••••••••"
                 required
               />
             </div>
 
             {error && (
-              <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20">
-                <p className="text-red-400 text-sm">{error}</p>
+              <div className="p-3 rounded-lg bg-[#fef2f2] border border-[#fecaca]">
+                <p className="text-[#991b1b] text-sm">{error}</p>
               </div>
             )}
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-3 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
             >
               {loading ? "Connexion..." : "Se connecter"}
             </button>
@@ -97,7 +95,7 @@ export default function LoginPage() {
         </div>
 
         {/* Footer */}
-        <p className="text-xs text-gray-500 mt-4 text-center">
+        <p className="text-xs text-[#94a3b8] mt-6 text-center">
           Démo : admin@f2f.com / admin
         </p>
       </div>

@@ -10,31 +10,72 @@ export default function CGVPage() {
             <p>
               Les présentes Conditions Générales de Vente (CGV) régissent les relations
               commerciales entre MS Conseils (SIREN 939 086 773, RCS Metz), ci-après
-              « le Prestataire », éditeur de la plateforme F2F Manager, et toute entreprise
-              souscrivant un abonnement à la plateforme, ci-après « le Client ».
+              « le Prestataire », opérant sous la marque F2F Manager, et toute entité
+              souscrivant aux services de la plateforme, ci-après « le Client ».
             </p>
             <p className="mt-2">
-              Le Client peut être une entreprise partenaire du réseau MS Conseil (agence de
-              collecte) ou une association/fondation utilisatrice du portail client.
+              MS Conseils opère en tant qu&apos;orchestrateur d&apos;un réseau de collecte face-à-face
+              responsable. À ce titre, le Prestataire :
             </p>
+            <ul className="list-disc pl-5 space-y-1 mt-2">
+              <li>Contractualise avec les associations et fondations (« ONG Clientes ») pour la réalisation de campagnes de collecte de donateurs réguliers</li>
+              <li>Sous-traite l&apos;exécution terrain à des entreprises partenaires indépendantes (« Partenaires »), sélectionnées, accompagnées et labellisées</li>
+              <li>Fournit la plateforme technologique F2F Manager comme outil de pilotage, de qualité et de transparence</li>
+            </ul>
+            <p className="mt-2">
+              Le Client peut être :
+            </p>
+            <ul className="list-disc pl-5 space-y-1 mt-1">
+              <li><strong>Une ONG Cliente</strong> — association ou fondation souhaitant externaliser tout ou partie de sa collecte face-à-face</li>
+              <li><strong>Un Partenaire du réseau</strong> — PME de collecte intégrée au réseau MS Conseils, soumise à certification</li>
+            </ul>
           </Section>
 
           <Section title="2. Services fournis">
-            <p>Le Prestataire fournit au Client l&apos;accès à la plateforme F2F Manager comprenant :</p>
+            <p className="font-semibold text-white">2.1 Services aux ONG Clientes</p>
             <ul className="list-disc pl-5 space-y-1 mt-2">
-              <li>Gestion des campagnes de collecte face-à-face</li>
-              <li>Enregistrement et suivi des adhésions</li>
-              <li>Quality Engine : scoring qualité et prédiction d&apos;attrition</li>
-              <li>Facturation automatique et génération de PDF</li>
+              <li>Gestion complète des campagnes de collecte face-à-face (planification, exécution, suivi)</li>
+              <li>Sélection et attribution des Partenaires terrain adaptés (zone, capacité, niveau de certification)</li>
+              <li>Quality Engine : scoring qualité des adhésions, prédiction d&apos;attrition, taux de survie M1/M3/M6/M12</li>
+              <li>Reporting temps réel via portail client dédié (KPIs, adhésions, qualité, audit trail)</li>
+              <li>Facturation centralisée — un seul interlocuteur contractuel</li>
+              <li>Exports de données (CSV, JSON, format iRaiser)</li>
+              <li>Garantie de qualité via le système de certification des Partenaires</li>
+              <li>Conformité RGPD intégrée (DPA, audit trail, droit des personnes)</li>
+            </ul>
+
+            <p className="font-semibold text-white mt-4">2.2 Services aux Partenaires du réseau</p>
+            <ul className="list-disc pl-5 space-y-1 mt-2">
+              <li>Accès à la plateforme F2F Manager (gestion terrain, adhésions, missions, équipes)</li>
+              <li>Attribution de contrats ONG selon la certification et la capacité</li>
+              <li>Accompagnement structuré (formation, outils, méthodologie) — plan d&apos;onboarding en 12 étapes</li>
+              <li>Certification qualité mesurable (Bronze → Silver → Gold → Platinum)</li>
+              <li>Facturation automatique et rétrocession</li>
+              <li>Application terrain PWA pour les collecteurs (mode offline)</li>
               <li>Onboarding donateur automatisé (email + SMS)</li>
-              <li>Portail client avec KPIs et rapports</li>
-              <li>Exports de données (CSV, format iRaiser)</li>
               <li>Modules complémentaires selon le plan souscrit</li>
             </ul>
           </Section>
 
           <Section title="3. Plans et tarification">
-            <p>L&apos;abonnement est proposé selon trois plans :</p>
+            <p className="font-semibold text-white">3.1 Tarification ONG Clientes</p>
+            <p className="mt-1">
+              La rémunération du Prestataire pour les ONG Clientes repose sur un prix
+              par adhésion livrée et validée :
+            </p>
+            <div className="mt-3 rounded-lg border border-white/10 overflow-hidden">
+              <table className="w-full text-xs">
+                <tbody className="divide-y divide-white/5">
+                  <tr><td className="px-3 py-2 font-semibold text-white w-1/3">Prix par adhésion</td><td className="px-3 py-2">260 € HT (tarif standard, négociable selon volume)</td></tr>
+                  <tr><td className="px-3 py-2 font-semibold text-white">Inclus</td><td className="px-3 py-2">Collecte terrain + plateforme + qualité + reporting + RGPD</td></tr>
+                  <tr><td className="px-3 py-2 font-semibold text-white">Bonus qualité</td><td className="px-3 py-2">Prime versée à l&apos;ONG si taux de survie M6 &gt; 75 % (montant contractuel)</td></tr>
+                  <tr><td className="px-3 py-2 font-semibold text-white">Accès portail</td><td className="px-3 py-2">Inclus sans surcoût (KPIs, qualité, exports, audit)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p className="font-semibold text-white mt-6">3.2 Tarification Partenaires (abonnement plateforme)</p>
+            <p className="mt-1">L&apos;abonnement à la plateforme est proposé selon trois plans :</p>
             <div className="mt-3 rounded-lg border border-white/10 overflow-hidden">
               <table className="w-full text-xs">
                 <thead className="bg-white/5">
@@ -57,14 +98,59 @@ export default function CGVPage() {
               automatique, App Terrain, Analytics IA, Intégrations CRM) aux tarifs indiqués
               dans la grille tarifaire en vigueur au moment de la souscription.
             </p>
+
+            <p className="font-semibold text-white mt-6">3.3 Rétrocession terrain</p>
+            <p className="mt-1">
+              Pour chaque adhésion validée réalisée par un Partenaire dans le cadre d&apos;un contrat
+              ONG, le Prestataire rétrocède au Partenaire un montant défini contractuellement
+              (tarif standard : 230 € HT par adhésion). La marge du Prestataire (tarif standard :
+              30 € par adhésion) couvre l&apos;orchestration, la plateforme, le contrôle qualité et
+              l&apos;accompagnement.
+            </p>
           </Section>
 
-          <Section title="4. Commissions sur adhésions">
-            <p>
+          <Section title="4. Commissions et rétrocessions">
+            <p className="font-semibold text-white">4.1 Commission plateforme (Partenaires)</p>
+            <p className="mt-1">
               En complément de l&apos;abonnement mensuel, une commission par adhésion traitée
-              dans la plateforme est facturée au Client selon son plan. Cette commission
+              dans la plateforme est facturée au Partenaire selon son plan. Cette commission
               est due pour chaque adhésion saisie et validée dans F2F Manager, quel que
               soit le résultat ultérieur (maintien ou annulation).
+            </p>
+
+            <p className="font-semibold text-white mt-4">4.2 Rétrocession terrain (Partenaires)</p>
+            <p className="mt-1">
+              Pour chaque adhésion validée, le Prestataire verse au Partenaire la rétrocession
+              définie dans la convention de partenariat. Le versement est effectué mensuellement,
+              sur la base des adhésions validées du mois écoulé.
+            </p>
+
+            <p className="font-semibold text-white mt-4">4.3 Bonus / Malus qualité</p>
+            <p className="mt-1">
+              Un système de bonus et malus basé sur les taux de survie mesurés s&apos;applique :
+            </p>
+            <div className="mt-2 rounded-lg border border-white/10 overflow-hidden">
+              <table className="w-full text-xs">
+                <thead className="bg-white/5">
+                  <tr>
+                    <th className="px-3 py-2 text-left">Type</th>
+                    <th className="px-3 py-2 text-left">Condition</th>
+                    <th className="px-3 py-2 text-left">Montant</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5">
+                  <tr><td className="px-3 py-2 text-emerald-400">Bonus M3</td><td className="px-3 py-2">Survie M3 &gt; 80 %</td><td className="px-3 py-2">+5 € / adhésion éligible</td></tr>
+                  <tr><td className="px-3 py-2 text-emerald-400">Bonus M6</td><td className="px-3 py-2">Survie M6 &gt; 70 %</td><td className="px-3 py-2">+8 € / adhésion éligible</td></tr>
+                  <tr><td className="px-3 py-2 text-emerald-400">Bonus M12</td><td className="px-3 py-2">Survie M12 &gt; 60 %</td><td className="px-3 py-2">+12 € / adhésion éligible</td></tr>
+                  <tr><td className="px-3 py-2 text-red-400">Malus M1</td><td className="px-3 py-2">Survie M1 &lt; 85 %</td><td className="px-3 py-2">−10 € / adhésion en excès</td></tr>
+                  <tr><td className="px-3 py-2 text-red-400">Malus M3</td><td className="px-3 py-2">Survie M3 &lt; 65 %</td><td className="px-3 py-2">−15 € / adhésion en excès</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2">
+              Les bonus et malus sont calculés automatiquement par le Quality Engine et
+              intégrés à la facturation mensuelle. Ils sont contestables sous 15 jours
+              à compter de leur notification.
             </p>
           </Section>
 
@@ -104,25 +190,59 @@ export default function CGVPage() {
           </Section>
 
           <Section title="8. Obligations du Prestataire">
-            <ul className="list-disc pl-5 space-y-1">
+            <p className="font-semibold text-white">8.1 Envers les ONG Clientes</p>
+            <ul className="list-disc pl-5 space-y-1 mt-2">
+              <li>Assurer la réalisation des campagnes de collecte selon les objectifs contractuels (volume, zones, calendrier)</li>
+              <li>Sélectionner et superviser les Partenaires affectés aux campagnes</li>
+              <li>Garantir un niveau de qualité mesurable via le Quality Engine (scoring, survie, attrition)</li>
+              <li>Fournir l&apos;accès au portail client avec reporting temps réel</li>
+              <li>Assurer la conformité RGPD de l&apos;ensemble de la chaîne (DPA, audit trail)</li>
+              <li>Communiquer les résultats de manière transparente, y compris les performances négatives</li>
+              <li>Remplacer un Partenaire défaillant dans un délai raisonnable</li>
+              <li>Appliquer le système de bonus/malus de manière objective et vérifiable</li>
+            </ul>
+
+            <p className="font-semibold text-white mt-4">8.2 Envers les Partenaires</p>
+            <ul className="list-disc pl-5 space-y-1 mt-2">
               <li>Fournir l&apos;accès à la plateforme dans les conditions de disponibilité définies (SLA)</li>
               <li>Assurer la maintenance corrective et évolutive de la plateforme</li>
-              <li>Garantir la sécurité et la confidentialité des données hébergées</li>
+              <li>Attribuer des contrats en fonction de la certification et de la capacité du Partenaire</li>
+              <li>Fournir un accompagnement structuré (onboarding, formation, mentorat)</li>
+              <li>Rétrocéder les montants dus dans les délais contractuels</li>
+              <li>Évaluer la certification de manière objective et transparente, sur la base de données mesurables</li>
               <li>Communiquer les maintenances planifiées avec un préavis de 48h</li>
               <li>Fournir un support technique selon le plan souscrit</li>
-              <li>Se conformer au RGPD en tant que sous-traitant des données</li>
             </ul>
           </Section>
 
           <Section title="9. Obligations du Client">
-            <ul className="list-disc pl-5 space-y-1">
+            <p className="font-semibold text-white">9.1 Obligations communes</p>
+            <ul className="list-disc pl-5 space-y-1 mt-2">
               <li>Payer les factures dans les délais convenus</li>
               <li>Fournir des informations exactes lors de la création du compte</li>
-              <li>Utiliser la plateforme conformément à sa destination et aux CGU</li>
               <li>Assurer la confidentialité des identifiants de ses utilisateurs</li>
-              <li>Se conformer au RGPD en tant que responsable de traitement des données donateurs</li>
-              <li>Respecter la réglementation applicable à la collecte de fonds</li>
               <li>Informer le Prestataire de tout incident de sécurité constaté sous 48h</li>
+              <li>Respecter la réglementation applicable (collecte de fonds, RGPD, droit du travail)</li>
+            </ul>
+
+            <p className="font-semibold text-white mt-4">9.2 Obligations spécifiques des ONG Clientes</p>
+            <ul className="list-disc pl-5 space-y-1 mt-2">
+              <li>Se conformer au RGPD en tant que responsable de traitement des données donateurs</li>
+              <li>Fournir les informations nécessaires à la bonne exécution des campagnes (cahier des charges, charte, contraintes spécifiques)</li>
+              <li>Notifier les changements de stratégie impactant les campagnes en cours dans un délai raisonnable</li>
+              <li>Valider ou contester les adhésions dans un délai de 15 jours</li>
+            </ul>
+
+            <p className="font-semibold text-white mt-4">9.3 Obligations spécifiques des Partenaires</p>
+            <ul className="list-disc pl-5 space-y-1 mt-2">
+              <li>Utiliser exclusivement la plateforme F2F Manager pour la saisie des adhésions</li>
+              <li>Respecter les standards qualité définis dans la convention de partenariat</li>
+              <li>Se soumettre aux évaluations de certification et au scoring qualité</li>
+              <li>Former ses collecteurs à l&apos;utilisation des outils et au respect du RGPD</li>
+              <li>Ne pas démarcher directement les ONG Clientes du réseau sans accord du Prestataire</li>
+              <li>Respecter les zones géographiques et volumes attribués pour chaque contrat</li>
+              <li>Signaler tout incident terrain (plainte, agression, fraude) sous 24h</li>
+              <li>Maintenir une assurance RC Professionnelle couvrant l&apos;activité de collecte</li>
             </ul>
           </Section>
 
@@ -210,16 +330,84 @@ export default function CGVPage() {
           </Section>
 
           <Section title="15. Résiliation">
-            <p><strong>Résiliation à l&apos;échéance :</strong> Avec préavis de 3 mois avant la date anniversaire.</p>
-            <p className="mt-1"><strong>Résiliation anticipée par le Client :</strong> Possible à tout moment moyennant
-              le paiement des sommes restant dues jusqu&apos;à l&apos;échéance en cours.</p>
+            <p className="font-semibold text-white">15.1 Résiliation d&apos;un contrat ONG</p>
+            <p className="mt-1"><strong>À l&apos;échéance :</strong> Avec préavis de 3 mois avant la date de fin du contrat.</p>
+            <p className="mt-1"><strong>Anticipée par l&apos;ONG :</strong> Possible à tout moment moyennant un préavis de
+              60 jours. Les adhésions déjà validées restent dues.</p>
+            <p className="mt-1"><strong>Pour faute :</strong> En cas de manquement grave non remédié sous 30 jours
+              après mise en demeure par lettre recommandée.</p>
+
+            <p className="font-semibold text-white mt-4">15.2 Résiliation d&apos;un abonnement Partenaire</p>
+            <p className="mt-1"><strong>À l&apos;échéance :</strong> Avec préavis de 3 mois avant la date anniversaire.</p>
+            <p className="mt-1"><strong>Anticipée par le Partenaire :</strong> Possible à tout moment moyennant le
+              paiement des sommes restant dues jusqu&apos;à l&apos;échéance en cours.</p>
             <p className="mt-1"><strong>Résiliation pour faute :</strong> En cas de manquement grave non remédié sous
               30 jours après mise en demeure par lettre recommandée.</p>
             <p className="mt-1"><strong>Résiliation immédiate :</strong> En cas de fraude, impayé de plus de 60 jours,
-              ou violation manifeste des CGU portant atteinte à la sécurité de la plateforme.</p>
+              violation manifeste des CGU portant atteinte à la sécurité, ou comportement
+              portant atteinte à l&apos;image du réseau.</p>
+
+            <p className="font-semibold text-white mt-4">15.3 Exclusion du réseau (Partenaires)</p>
+            <p className="mt-1">
+              Indépendamment de la résiliation de l&apos;abonnement, le Prestataire peut
+              exclure un Partenaire du réseau (suspension puis retrait des contrats) dans
+              les cas suivants :
+            </p>
+            <ul className="list-disc pl-5 space-y-1 mt-1">
+              <li>Certification descendue sous Bronze pendant 3 mois consécutifs</li>
+              <li>Taux de survie M3 inférieur à 60 % sur 2 mois consécutifs</li>
+              <li>Fraude avérée (fausses adhésions, falsification de données)</li>
+              <li>Non-conformité RGPD grave (fuite de données, non-coopération)</li>
+              <li>Plaintes répétées de donateurs ou d&apos;ONG (≥ 3 en 30 jours)</li>
+              <li>Refus de se soumettre à un audit qualité ou de sécurité</li>
+            </ul>
+            <p className="mt-2">
+              L&apos;exclusion est notifiée par écrit avec un préavis de 15 jours (sauf urgence :
+              effet immédiat). Le Partenaire exclu conserve le droit d&apos;accès à ses données
+              pendant 30 jours pour export.
+            </p>
           </Section>
 
-          <Section title="16. Protection des données personnelles">
+          <Section title="16. Certification et label qualité">
+            <p>
+              Le Prestataire opère un système de certification des Partenaires basé sur
+              des indicateurs objectifs et mesurables :
+            </p>
+            <div className="mt-3 rounded-lg border border-white/10 overflow-hidden">
+              <table className="w-full text-xs">
+                <thead className="bg-white/5">
+                  <tr>
+                    <th className="px-3 py-2 text-left">Niveau</th>
+                    <th className="px-3 py-2 text-left">Critères principaux</th>
+                    <th className="px-3 py-2 text-left">Avantages</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5">
+                  <tr><td className="px-3 py-2">🥉 Bronze</td><td className="px-3 py-2">Survie M3 ≥ 70 %, Audit ≥ 60, Conformité ≥ 80 %</td><td className="px-3 py-2">Accès aux contrats standards</td></tr>
+                  <tr><td className="px-3 py-2">🥈 Silver</td><td className="px-3 py-2">Survie M3 ≥ 78 %, M6 ≥ 65 %, Audit ≥ 70</td><td className="px-3 py-2">Priorité attribution + volume élargi</td></tr>
+                  <tr><td className="px-3 py-2">🥇 Gold</td><td className="px-3 py-2">Survie M6 ≥ 75 %, M12 ≥ 60 %, Audit ≥ 80</td><td className="px-3 py-2">Contrats premium + bonus majorés</td></tr>
+                  <tr><td className="px-3 py-2">💎 Platinum</td><td className="px-3 py-2">Survie M12 ≥ 70 %, Audit ≥ 90, 12+ mois d&apos;ancienneté</td><td className="px-3 py-2">Priorité absolue + vitrine publique</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3">
+              La certification est évaluée automatiquement par le Quality Engine sur la base
+              des données réelles de la plateforme. Elle est valide 12 mois et réévaluée
+              mensuellement. Le Partenaire est notifié de toute montée ou descente de niveau.
+            </p>
+            <p className="mt-2">
+              Le label est affiché sur la page publique du réseau. Le Partenaire autorise
+              le Prestataire à mentionner son nom et son niveau de certification à des fins
+              de transparence envers les ONG Clientes.
+            </p>
+            <p className="mt-2">
+              En cas de contestation d&apos;une évaluation, le Partenaire dispose d&apos;un délai de
+              15 jours pour demander une réévaluation motivée. Le Prestataire fournit les
+              données détaillées ayant conduit au score et traite la demande sous 10 jours ouvrés.
+            </p>
+          </Section>
+
+          <Section title="17. Protection des données personnelles">
             <p>
               Le traitement des données personnelles est régi par la Politique de
               confidentialité accessible sur la plateforme et par le Data Processing
@@ -227,11 +415,17 @@ export default function CGVPage() {
             </p>
             <p className="mt-2">
               Le Prestataire agit en qualité de sous-traitant au sens de l&apos;article 28 du
-              RGPD pour les données des donateurs. Le Client est responsable de traitement.
+              RGPD pour les données des donateurs. L&apos;ONG Cliente est responsable de traitement.
+              Les Partenaires sont sous-traitants ultérieurs, encadrés par un DPA miroir.
+            </p>
+            <p className="mt-2">
+              L&apos;architecture multi-tenant de la plateforme garantit l&apos;isolation stricte des
+              données entre Partenaires. Chaque Partenaire n&apos;accède qu&apos;aux données des
+              adhésions qu&apos;il a lui-même collectées.
             </p>
           </Section>
 
-          <Section title="17. Médiation">
+          <Section title="18. Médiation">
             <p>
               En cas de litige, les parties s&apos;engagent à rechercher une solution amiable
               avant toute action judiciaire. La médiation est confiée au Centre de Médiation
@@ -240,18 +434,18 @@ export default function CGVPage() {
             </p>
           </Section>
 
-          <Section title="18. Droit applicable et juridiction">
+          <Section title="19. Droit applicable et juridiction">
             <p>
               Les présentes CGV sont régies par le droit français. En cas de litige non
               résolu par la médiation, les tribunaux de commerce de Paris sont seuls compétents.
             </p>
           </Section>
 
-          <Section title="19. Acceptation">
+          <Section title="20. Acceptation">
             <p>
-              La souscription à un plan F2F Manager implique l&apos;acceptation sans réserve
-              des présentes CGV. Le Client reconnaît en avoir pris connaissance préalablement
-              à la signature du contrat.
+              La souscription à un plan F2F Manager ou la signature d&apos;un contrat de collecte
+              implique l&apos;acceptation sans réserve des présentes CGV. Le Client reconnaît en
+              avoir pris connaissance préalablement à la signature du contrat.
             </p>
           </Section>
         </div>

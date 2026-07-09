@@ -327,13 +327,13 @@ describe("API Teams & Missions — Contracts", () => {
 
     it("can delete PLANNED mission", () => {
       const status = "PLANNED"
-      const canDelete = status !== "IN_PROGRESS"
+      const canDelete = (status as string) !== "IN_PROGRESS"
       expect(canDelete).toBe(true)
     })
 
     it("can delete COMPLETED mission", () => {
       const status = "COMPLETED"
-      const canDelete = status !== "IN_PROGRESS"
+      const canDelete = (status as string) !== "IN_PROGRESS"
       expect(canDelete).toBe(true)
     })
   })

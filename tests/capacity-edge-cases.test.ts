@@ -68,7 +68,7 @@ describe("Capacity — Edge Cases Complets", () => {
       // Business logic: reassignment is allowed, user moves to new team
       const userCurrentTeam = "team_old"
       const targetTeam = "team_new"
-      const isReassignment = userCurrentTeam !== null && userCurrentTeam !== targetTeam
+      const isReassignment = (userCurrentTeam as string) !== null && (userCurrentTeam as string) !== targetTeam
       expect(isReassignment).toBe(true)
     })
   })
@@ -96,13 +96,13 @@ describe("Capacity — Edge Cases Complets", () => {
   describe("Check-in — status guards", () => {
     it("blocks check-in on CANCELLED mission", () => {
       const status = "CANCELLED"
-      const canCheckin = status !== "CANCELLED" && status !== "COMPLETED"
+      const canCheckin = (status as string) !== "CANCELLED" && (status as string) !== "COMPLETED"
       expect(canCheckin).toBe(false)
     })
 
     it("blocks check-in on COMPLETED mission", () => {
       const status = "COMPLETED"
-      const canCheckin = status !== "CANCELLED" && status !== "COMPLETED"
+      const canCheckin = (status as string) !== "CANCELLED" && (status as string) !== "COMPLETED"
       expect(canCheckin).toBe(false)
     })
   })

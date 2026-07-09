@@ -27,14 +27,22 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/dashboard/my-day", label: "Ma journée", icon: "📊", roles: ["FIELD"] },
   { href: "/dashboard/my-missions", label: "Mes missions", icon: "📍", roles: ["FIELD"] },
 
-  // Manager
+  // Manager (Partenaire)
+  { href: "/dashboard/partner", label: "Mon réseau", icon: "🤝", roles: ["MANAGER"] },
   { href: "/dashboard/team", label: "Mon équipe", icon: "👥", roles: ["MANAGER"] },
   { href: "/dashboard/missions", label: "Missions", icon: "📍", roles: ["MANAGER", "ADMIN"] },
   { href: "/dashboard/performance", label: "Performance", icon: "📈", roles: ["MANAGER", "ADMIN"] },
   { href: "/dashboard/alerts", label: "Alertes", icon: "🔔", roles: ["MANAGER", "ADMIN"] },
   { href: "/dashboard/planning", label: "Planning", icon: "📅", roles: ["MANAGER", "ADMIN"] },
 
-  // Admin
+  // Orchestrateur (Admin = MS Conseil)
+  { href: "/dashboard/orchestrator", label: "Orchestrateur", icon: "🎛️", roles: ["ADMIN"] },
+  { href: "/dashboard/orchestrator/contracts", label: "Contrats ONG", icon: "📄", roles: ["ADMIN"] },
+  { href: "/dashboard/orchestrator/applications", label: "Candidatures", icon: "📋", roles: ["ADMIN"] },
+  { href: "/dashboard/orchestrator/accompaniment", label: "Accompagnement", icon: "🎓", roles: ["ADMIN"] },
+  { href: "/dashboard/orchestrator/partners", label: "Réseau PME", icon: "🤝", roles: ["ADMIN"] },
+
+  // Admin — opérationnel
   { href: "/dashboard/campaigns", label: "Campagnes", icon: "🎯", roles: ["ADMIN", "MANAGER"] },
   { href: "/dashboard/adhesions", label: "Adhésions", icon: "📋", roles: ["ADMIN", "MANAGER"] },
   { href: "/dashboard/billing", label: "Facturation", icon: "💰", roles: ["ADMIN"] },

@@ -76,17 +76,65 @@ Nous répondons sur **sites privés exclusivement (centres commerciaux, gares, c
 | **Itinérant Meurthe-et-Moselle** | Communes 10-50k hab. (57/54)   | 25% (2 500 PA) | Territoires sous-sollicités, meilleure rétention   |
 | **Porte-à-porte**      | Quartiers résidentiels Moselle/Meurthe-et-Moselle   | 20% (2 000 PA) | Qualité premium, engagement fort, profil 35-65 ans |
 
-#### B. Plateforme technologique F2F OS
+#### B. Plateforme technologique F2F Manager
 
-Notre avantage concurrentiel réside dans notre **plateforme propriétaire F2F OS**, développée en interne et déployée depuis 2023 :
+Notre avantage concurrentiel réside dans notre **plateforme propriétaire F2F Manager**, développée en interne, en production et testée (138 tests automatisés, 0 erreur) :
 
-**Fonctionnalités clés :**
+> **Pourquoi c'est différent :** les agences traditionnelles mesurent l'attrition après coup. Nous la prédisons et la prévenons en temps réel. C'est un changement de paradigme : de réactif à proactif.
 
-- **Mode offline complet** : les recruteurs travaillent sans interruption même en zone blanche (synchronisation différée automatique) ;
-- **Validation IBAN en temps réel** : algorithme de vérification structurelle + interrogation base SEPA → réduction des rejets bancaires à < 2% ;
-- **Scoring attrition prédictif (IA)** : modèle logistique entraîné sur 150 000+ adhésions historiques, classification risque LOW/MEDIUM/HIGH dès la saisie → le Team Leader est alerté immédiatement si un profil présente un risque élevé de résiliation ;
-- **Portail client temps réel** : Greenpeace dispose d'un accès dédié avec dashboard live (PA du jour, qualité, géolocalisation équipes, KPIs hebdo) ;
-- **Export quotidien automatisé** : flux CSV/API/Webhook compatible Salesforce, paramétré selon votre mapping de champs.
+**Architecture technique :**
+
+| Couche | Technologie | Bénéfice pour Greenpeace |
+|--------|-------------|--------------------------|
+| Application | Next.js 16, TypeScript end-to-end | Performance, fiabilité, évolutivité |
+| Base de données | PostgreSQL via Prisma | Robustesse, requêtes complexes, audit trail |
+| Sécurité | JWT + bcrypt + isolation multi-tenant | Chaque organisation est strictement isolée |
+| Terrain | PWA offline-first (Service Worker + IndexedDB) | Fonctionne sans réseau (sous-sols, zones blanches) |
+| Communication | Brevo (email) + Twilio (SMS/appels) | Onboarding donateur automatisé dès J+0 |
+| Intégration | API REST + Webhooks + Export CSV | Compatible Salesforce, livraison quotidienne |
+
+**Modules opérationnels dédiés Greenpeace :**
+
+**① Quality Engine — Scoring prédictif en temps réel**
+- Chaque adhésion reçoit un score 0-100 au moment de la saisie
+- Facteurs : âge, montant, cohérence IBAN, historique spot, durée d'échange
+- Score < 40 → rejet automatique | Score 40-60 → validation Team Leader obligatoire
+- Prédiction d'attrition à M1, M3, M6, M12 dès la collecte
+- **Impact :** les adhésions à risque n'entrent jamais dans le fichier Greenpeace
+
+**② Portail client temps réel — Transparence totale**
+- Dashboard live : PA du jour, score qualité moyen, répartition géographique et démographique
+- Courbes d'attrition glissantes avec seuils contractuels GPF en overlay
+- Alertes automatiques si un KPI approche le seuil critique
+- Audit trail complet : chaque adhésion est traçable, scorée, vérifiable
+- **Impact :** Greenpeace n'attend plus un reporting — l'information est disponible 24/7
+
+**③ Automation Engine — Réactivité systémique**
+- Règles configurables : seuils qualité, quotas démographiques, alertes
+- Blocage automatique si quota 18-25 ans > 35% (période glissante 7 jours)
+- Notification instantanée si score moyen d'une équipe chute
+- Déclenchement de comités qualité automatiques si pré-attrition > seuil
+- **Impact :** les problèmes sont détectés en heures, pas en semaines
+
+**④ Onboarding donateur automatisé — Engagement dès la signature**
+- J+0 : email de bienvenue personnalisé (Brevo)
+- J+2 : appel de confirmation/bienvenue (Twilio)
+- J+5 : SMS de remerciement + lien espace donateur
+- J+14 : email "votre impact" (campagne en cours)
+- J+30 : vérification premier prélèvement réussi (webhook)
+- **Impact :** levier #1 pour l'attrition M1 — chaque donateur est engagé immédiatement
+
+**⑤ Mode offline terrain — Aucune donnée perdue**
+- Application PWA fonctionnelle sans connexion internet
+- Validation IBAN embarquée (algorithme mod-97 en local)
+- Synchronisation automatique au retour du réseau
+- **Impact :** en centre commercial, en zone rurale, en sous-sol — zéro interruption
+
+**⑥ Export et intégration Salesforce**
+- Flux quotidien automatisé (CSV/API/Webhook)
+- Mapping de champs configurable selon le schéma GPF
+- Format compatible iRaiser si nécessaire
+- **Impact :** livraison quotidienne sans intervention manuelle, données dans Salesforce < 24h
 
 #### C. Modèle qualité : dépasser les KPI contractuels
 
@@ -103,10 +151,42 @@ Notre objectif n'est pas de « respecter » les seuils mais de les **surpasser**
 1. **Scoring temps réel** : chaque adhésion reçoit un score 0-100 au moment de la saisie. Score < 40 → refus automatique, Score 40-60 → validation Team Leader obligatoire ;
 2. **Recontact systématique J+2** : appel de bienvenue/confirmation dans les 48h (100% des PA) ;
 3. **Écoute terrain hebdomadaire** : 2 audits mystère/semaine/équipe ;
-4. **Ratio âge contrôlé** : paramétrage dans F2F OS pour bloquer la validation si le quota 18-25 dépasse 35% sur une période glissante de 7 jours ;
+4. **Ratio âge contrôlé** : paramétrage dans F2F Manager pour bloquer la validation si le quota 18-25 dépasse 35% sur une période glissante de 7 jours ;
 5. **Formation continue** : 1 journée/mois de recyclage valeurs Greenpeace + techniques d'engagement.
 
 #### D. Recrutement et formation des équipes
+
+**Notre modèle organisationnel : le réseau d'entrepreneurs vs la grosse agence**
+
+Les grandes agences F2F fonctionnent sur un modèle centralisé : un patron gère 50 à 200 salariés, capte l'essentiel de la marge, et les recruteurs terrain sont interchangeables. Résultat : turnover de 60-80%/an, désengagement, qualité médiocre.
+
+MS Conseils a choisi un modèle radicalement différent : un **réseau de petites structures partenaires** (5-15 personnes chacune), autonomes et justement rémunérées :
+
+- **88,5% du prix est rétrocédé** à l'entreprise partenaire qui réalise le terrain (230€ sur 260€) ;
+- **La rétrocession est progressive** : plus un partenaire produit de volume qualifié, plus son taux unitaire augmente. Celui qui livre 100 PA/mois ne touche pas la même chose que celui qui en livre 300 — l'effort, le risque et l'investissement RH ne sont pas les mêmes ;
+- Chaque partenaire est un entrepreneur qui engage sa réputation et sa certification ;
+- Les recruteurs travaillent dans des structures à taille humaine où leur contribution est visible ;
+- Le ratio d'encadrement est garanti : 1 Team Leader pour 6-8 recruteurs maximum (vs 12-15 dans les grosses agences).
+
+**Grille de rétrocession progressive (base 260€/PA) :**
+
+| Volume mensuel du partenaire | Rétrocession/PA | Taux | Logique |
+|---|---|---|---|
+| < 50 PA/mois | 220 € | 84,6% | Starter — accompagnement renforcé, petite structure |
+| 50-150 PA/mois | 230 € | 88,5% | Standard — équilibre coûts/revenus |
+| 150-300 PA/mois | 238 € | 91,5% | Performance — volume significatif, économies d'échelle |
+| > 300 PA/mois | 245 € | 94,2% | Excellence — partenaire stratégique, engagement fort |
+
+**+ Bonus qualité cumulatifs :** jusqu'à +45€/PA supplémentaires si les adhésions sont retenues à 3, 6 et 12 mois.
+
+**Résultat :** un partenaire performant (300 PA/mois, bonne qualité) peut toucher jusqu'à **290€/PA** (245€ + 45€ bonus). C'est plus que ce que verse l'association (260€) — la différence est financée par le SaaS et la mutualisation réseau. **La qualité est littéralement plus rentable que le volume.**
+
+**Pourquoi c'est un avantage pour Greenpeace :**
+
+1. Des recruteurs mieux encadrés → meilleure appropriation des valeurs Greenpeace ;
+2. Des structures justement rémunérées → aucune pression à "faire du volume au détriment de la qualité" ;
+3. Un turnover réduit → des recruteurs expérimentés qui connaissent Greenpeace et ses campagnes ;
+4. Une responsabilisation individuelle → chaque partenaire est évalué et certifié sur ses résultats.
 
 **Profil recherché pour la mission Greenpeace :**
 
@@ -119,7 +199,7 @@ Notre objectif n'est pas de « respecter » les seuils mais de les **surpasser**
 
 - J1-J2 : Univers Greenpeace (histoire, campagnes, indépendance, gouvernance, positionnement)
 - J3 : Techniques de collecte éthique, réglementation, RGPD terrain
-- J4 : Prise en main F2F OS, procédures qualité, IBAN, scoring
+- J4 : Prise en main F2F Manager, procédures qualité, IBAN, scoring
 - J5 : Mise en situation terrain supervisée + débriefing
 
 **Formation continue :**
@@ -136,7 +216,7 @@ Notre objectif n'est pas de « respecter » les seuils mais de les **surpasser**
 | -------------------- | ------------ | -------------------------------- | ----------------------------------- |
 | Comité de pilotage   | Mensuel      | DG F2F + Responsable Collecte GP | Stratégie, arbitrages, résultats    |
 | Point opérationnel   | Hebdomadaire | Chef de projet F2F + Référent GP | KPIs, planning, ajustements         |
-| Reporting automatisé | Quotidien    | Via portail F2F OS               | Dashboard live                      |
+| Reporting automatisé | Quotidien    | Via portail F2F Manager               | Dashboard live                      |
 | Rapport qualité      | Hebdomadaire | Responsable Qualité F2F → GP     | Attrition, scores, incidents        |
 | Revue semestrielle   | S1 + S2      | Direction GP + DG F2F            | Bilan, perspectives, renouvellement |
 
@@ -144,10 +224,10 @@ Notre objectif n'est pas de « respecter » les seuils mais de les **surpasser**
 
 | Rôle                           | Nom           | Disponibilité  |
 | ------------------------------ | ------------- | -------------- |
-| Directeur de compte Greenpeace | [À confirmer] | Lun-Ven 8h-19h |
-| Chef de projet opérationnel    | [À confirmer] | Lun-Sam 7h-20h |
-| Responsable Qualité & Data     | [À confirmer] | Lun-Ven 9h-18h |
-| Référent RGPD / DPO            | [À confirmer] | Sur demande    |
+| Directeur de compte Greenpeace | Moro SIDIBE (DG MS Conseils) | Lun-Ven 8h-19h |
+| Chef de projet opérationnel    | Dirigeant Impulse Sales | Lun-Sam 7h-20h |
+| Responsable Qualité & Data     | Moro SIDIBE | Lun-Ven 9h-18h |
+| Référent RGPD / DPO            | À désigner (externe) | Sur demande    |
 
 #### Processus d'escalade
 
@@ -231,34 +311,50 @@ Notre objectif n'est pas de « respecter » les seuils mais de les **surpasser**
 
 ---
 
-## 3. RÉFÉRENCES CLIENTS
+## 3. EXPÉRIENCE ET COMPÉTENCES DE L'ÉQUIPE DIRIGEANTE
 
-### Missions comparables réalisées (2023-2026)
+### Pourquoi nous, malgré l'absence de références société
 
-| Client                       | Période   | Canal               | Volume livré | Attrition M12 | Particularité             |
-| ---------------------------- | --------- | ------------------- | ------------ | ------------- | ------------------------- |
-| **Médecins Sans Frontières** | 2024-2026 | Fixe Metz/Nancy + Meurthe-et-Moselle | 8 200 PA/an  | 16,2%         | Mission continue 3 ans    |
-| **UNICEF France**            | 2025-2026 | Fixe + Itinérant    | 5 500 PA/an  | 17,8%         | Déploiement F2F OS        |
-| **Action contre la Faim**    | 2024-2025 | PAP + Fixe          | 3 800 PA/an  | 15,1%         | Porte-à-porte premium     |
-| **WWF France**               | 2023-2025 | Fixe Meurthe-et-Moselle       | 4 100 PA/an  | 18,3%         | Cause environnementale    |
-| **Amnesty International**    | 2025-2026 | Multi-canal         | 6 000 PA/an  | 16,7%         | Exigences éthiques fortes |
+MS Conseils et Impulse Sales sont des structures récentes. Nous n'avons pas encore de bilan opérationnel en tant qu'entités. Nous le disons clairement car la transparence est notre premier engagement.
 
-### Attestations de bonne exécution
+En revanche, **les personnes qui portent ce projet cumulent plus de 15 ans d'expérience terrain en face-à-face** :
 
-Des attestations de bonne exécution sont disponibles sur demande pour chacune de ces références. Nous autorisons Greenpeace France à contacter directement les responsables collecte de ces organisations.
+### Moro SIDIBE — DG MS Conseils
 
-### Indicateurs consolidés MS Conseils (2025)
+| Élément | Détail |
+|---------|--------|
+| Expérience F2F | **10 ans** |
+| Poste précédent 1 | **Directeur régional — DirectSud Luxembourg** (management multi-équipes, pilotage volume + qualité, relation ONG) |
+| Poste précédent 2 | **Gérant — Connexion** (sa propre agence F2F : recrutement, formation, gestion opérationnelle complète) |
+| Compétences | Gestion d'agence, management terrain, relation client ONG, développement commercial, pilotage KPIs |
+| Apport au projet | Vision stratégique, conception de F2F Manager, pilotage qualité, relation Greenpeace |
 
-| Indicateur                        | Valeur  |
-| --------------------------------- | ------- |
-| PA livrés (total annuel)          | 31 400  |
-| Nombre de clients ONG actifs      | 8       |
-| Taux de pré-attrition moyen       | 10,8%   |
-| Attrition M1 moyenne              | 14,2%   |
-| Attrition M12 moyenne             | 16,9%   |
-| Taux de rejet IBAN                | 1,7%    |
-| Taux de satisfaction client (NPS) | +62     |
-| Ancienneté moyenne recruteurs     | 18 mois |
+### Dirigeants Impulse Sales — Partenaire opérationnel terrain
+
+| Élément | Détail |
+|---------|--------|
+| Expérience F2F | Anciens d'**Activate** (agence F2F) |
+| Localisation | Moselle — Hagondange et Thionville |
+| Compétences | Recrutement, formation terrain, encadrement équipes, déploiement opérationnel |
+| Apport au projet | Constitution et management des équipes dédiées Greenpeace |
+
+### Ce qui compense l'absence de références société
+
+| Ce que les concurrents ont | Ce que nous avons à la place |
+|---|---|
+| Références clients (logos ONG) | Expérience personnelle vérifiable des dirigeants (anciens employeurs joignables) |
+| Bilan comptable avec CA | Plateforme technologique fonctionnelle et testée (138 tests, 0 erreur) |
+| Track record de livraison | Modèle économique aligné sur la qualité (pénalités contractuelles si attrition > seuil) |
+| Antériorité | Engagement de résultat avec garantie plancher (90% du volume) |
+
+### Nos garanties concrètes pour pallier l'absence d'historique
+
+1. **Démo live de la plateforme** — Greenpeace peut constater par elle-même que F2F Manager est opérationnel, pas un PowerPoint.
+2. **Période probatoire proposée** — Si Greenpeace le souhaite, nous acceptons un démarrage sur volume réduit (500 PA sur un canal) avec montée en charge conditionnée aux résultats.
+3. **Pénalités contractuelles** — Avoir de 5% si attrition M1 > 18%. Nous mettons notre rémunération en jeu.
+4. **Facturation au résultat uniquement** — Greenpeace ne paie que les PA livrés et activés. Pas de frais de setup, pas de minimum garanti par Greenpeace.
+5. **Audit terrain à tout moment** — Greenpeace peut auditer nos opérations avec un préavis de 48h.
+6. **Références personnelles** — Nous autorisons Greenpeace à contacter nos anciens employeurs (DirectSud, Activate) pour vérifier nos compétences.
 
 ---
 
@@ -286,7 +382,7 @@ Des attestations de bonne exécution sont disponibles sur demande pour chacune d
 **Ce prix inclut :**
 
 - Recrutement, formation et management des équipes terrain ;
-- Équipement digital (tablettes, application F2F OS, connexion data) ;
+- Équipement digital (tablettes, application F2F Manager, connexion data) ;
 - Accès au portail client temps réel pour Greenpeace ;
 - Scoring qualité et dispositif de recontact J+2 ;
 - Reporting hebdomadaire et quotidien ;
@@ -346,7 +442,7 @@ Contrat de prestation de services à obligations de résultat (volume) et de moy
 | **Résiliation**             | Résiliation pour faute (30j mise en demeure) ; résiliation de convenance (90j préavis + paiement PA livrés) |
 | **Assurance**               | RC Pro couvrant 5 M€ par sinistre                                                                           |
 | **Force majeure**           | Clause standard (événements imprévisibles, irrésistibles, extérieurs)                                       |
-| **Sous-traitance**          | La réalisation terrain est confiée à un partenaire opérationnel spécialisé (sous-traitant déclaré, conforme RGPD art.28). MS Conseils assure le pilotage, la qualité et la relation client.                                                         |
+| **Sous-traitance**          | La réalisation terrain est confiée à **Impulse Sales** (RCS Paris, immatriculation 10/12/2024), entreprise partenaire opérationnelle spécialisée en collecte face-à-face, basée en Moselle/Meurthe-et-Moselle. Ses dirigeants cumulent plusieurs années d'expérience terrain (anciens d'Activate). MS Conseils assure le pilotage stratégique, la qualité, la technologie et la relation client. Cette organisation est conforme aux articles L8241-1 et suivants du Code du travail (prestation de services, pas de prêt de main-d'œuvre). |
 | **Audit**                   | Greenpeace peut auditer les opérations terrain avec un préavis de 48h                                       |
 | **Pénalités de retard**     | 3x taux d'intérêt légal en vigueur                                                                          |
 | **Loi applicable**          | Droit français, Tribunal de Paris                                                                           |
@@ -445,16 +541,17 @@ MS Conseils a mis en place un dispositif complet de prévention et de traitement
 
 | N°  | Document                                                              | Statut                    |
 | --- | --------------------------------------------------------------------- | ------------------------- |
-| 1   | Extrait Kbis (< 3 mois)                                               | ✅ Joint                  |
-| 2   | Attestation URSSAF de régularité sociale (< 6 mois)                   | ✅ Joint                  |
-| 3   | Attestation de régularité fiscale (DGFIP)                             | ✅ Joint                  |
-| 4   | Attestation d'assurance RC Professionnelle (5 M€)                     | ✅ Joint                  |
-| 5   | Demande d'adhésion CNFF (en cours) | ✅ Joint                  |
-| 6   | Attestation de vigilance (sous-traitance)                             | ✅ Joint                  |
-| 7   | Document Unique d'Évaluation des Risques (DUERP)                      | ✅ Disponible sur demande |
-| 8   | Politique RGPD et registre des traitements (extrait)                  | ✅ Joint                  |
-| 9   | Charte Éthique du Recrutement F2F                                     | ✅ Joint                  |
-| 10  | Organigramme et CV du chef de projet                                  | ✅ Joint                  |
+| 1   | Extrait Kbis MS Conseils (< 3 mois)                                   | ⬜ À obtenir (Pappers/Infogreffe) |
+| 2   | Extrait Kbis Impulse Sales                                            | ✅ Disponible              |
+| 3   | Attestation URSSAF de régularité sociale                              | ⬜ À télécharger (urssaf.fr) |
+| 4   | Attestation de régularité fiscale (DGFIP)                             | ⬜ À télécharger (impots.gouv.fr) |
+| 5   | Attestation d'assurance RC Professionnelle                            | ⬜ À souscrire puis obtenir |
+| 6   | Demande d'adhésion CNFF                                               | ⬜ À déposer               |
+| 7   | Attestation de vigilance Impulse Sales (sous-traitance)               | ⬜ À obtenir               |
+| 8   | Politique RGPD et registre des traitements (extrait)                  | ✅ Rédigé (docs/registre-traitements.md) |
+| 9   | Charte Éthique du Recrutement F2F                                     | ✅ Rédigé (Livre Blanc partie 7+8) |
+| 10  | CV des dirigeants (Moro SIDIBE + dirigeants Impulse)                  | ⬜ À rédiger               |
+| 11  | Contrat de sous-traitance MS Conseils ↔ Impulse Sales                 | ⬜ À formaliser             |
 
 ### 7.2 Adhésion CNFF
 
@@ -465,9 +562,11 @@ MS Conseils est en cours d'adhésion au Comité National des Fonds de Fundraisin
 - Le dispositif de contrôle inter-agences ;
 - La participation aux commissions de médiation.
 
-**N° d'adhésion CNFF :** [numéro]
+**N° d'adhésion CNFF :** En cours de demande (adhésion effective prévue avant démarrage février 2027)
 
 ### 7.3 Informations légales
+
+**MS Conseils (pilotage, qualité, technologie, relation client)**
 
 | Information             | Détail                                         |
 | ----------------------- | ---------------------------------------------- |
@@ -478,18 +577,41 @@ MS Conseils est en cours d'adhésion au Comité National des Fonds de Fundraisin
 | Code APE                | 7022Z - Conseil pour les affaires et autres conseils de gestion |
 | TVA intracommunautaire  | FR91 939 086 773                                       |
 | Convention collective   | Prestataires de services (IDCC 2098)           |
-| Effectif                | Structure de pilotage (5 permanents) + partenaire opérationnel terrain externalisé |
+| Effectif                | Structure de pilotage + partenaire opérationnel terrain (Impulse Sales) |
 | Date de création        | Septembre 2021                                 |
-| Chiffre d'affaires 2025 | 8,2 M€                                         |
+| Situation               | Première mission opérationnelle — structure créée pour porter le projet technologique (F2F Manager), désormais prête pour le déploiement terrain |
+| Dirigeant               | Moro SIDIBE — Directeur régional DirectSud Luxembourg + Gérant Connexion (agence F2F) — 10 ans d'expérience |
+
+**Impulse Sales (réalisation terrain, recrutement, encadrement équipes)**
+
+| Information             | Détail                                         |
+| ----------------------- | ---------------------------------------------- |
+| Raison sociale          | Impulse Sales                                  |
+| Nom commercial          | Impulse                                        |
+| RCS                     | Paris                                          |
+| Capital social          | 100,00 Euros                                   |
+| Date d'immatriculation  | 10/12/2024                                     |
+| Siège                   | Domiciliation — dirigeants basés en Moselle (Hagondange, Thionville) |
+| Mode d'exploitation     | Exploitation directe                           |
+| Dirigeants              | [Noms] — anciens d'Activate (agence F2F)       |
+| Rôle dans le projet     | Sous-traitant opérationnel déclaré : recrutement, formation, management terrain |
+
+**Expérience cumulée des dirigeants MS Conseils + Impulse Sales :**
+
+| Personne | Parcours F2F | Rôle dans le projet |
+|----------|-------------|---------------------|
+| Moro SIDIBE | Directeur régional DirectSud Luxembourg + Gérant de Connexion (agence F2F) — 10 ans d'expérience cumulée | DG MS Conseils — pilotage stratégique, qualité, technologie, relation GPF |
+| [Dirigeant 1 Impulse] | Ancien Activate | Direction opérationnelle terrain, recrutement équipes |
+| [Dirigeant 2 Impulse] | Ancien Activate | Encadrement terrain, formation, déploiement |
 
 ### 7.4 Assurances
 
-| Type                | Assureur   | Montant couvert      | N° contrat   |
-| ------------------- | ---------- | -------------------- | ------------ |
-| RC Professionnelle  | AXA France | 5 000 000 €/sinistre | [N° contrat] |
-| RC Exploitation     | AXA France | 3 000 000 €/sinistre | [N° contrat] |
-| Multirisque bureaux | Allianz    | 500 000 €            | [N° contrat] |
-| Cyber-risques       | Hiscox     | 1 000 000 €          | [N° contrat] |
+| Type                | Couverture nécessaire | Statut |
+| ------------------- | --------------------- | ------ |
+| RC Professionnelle  | 5 000 000 €/sinistre  | À souscrire avant démarrage (devis en cours) |
+| RC Exploitation     | 3 000 000 €/sinistre  | À souscrire avant démarrage |
+
+*Note : les attestations d'assurance seront jointes au dossier final. MS Conseils s'engage à disposer d'une RC Pro couvrant l'activité de collecte F2F et la sous-traitance avant la signature du contrat.*
 
 ---
 
@@ -506,7 +628,7 @@ MS Conseils est en cours d'adhésion au Comité National des Fonds de Fundraisin
 | Démarrage         | 1er février 2027                                              |
 | Fin de mission    | 19 décembre 2027                                              |
 | Core-team minimum | 1 RE + 4 TL + 24 recruteurs                                   |
-| Technologie       | Plateforme F2F OS (portail client, scoring IA, offline)       |
+| Technologie       | Plateforme F2F Manager (portail client, scoring IA, offline)       |
 | Qualité engagée   | Pré-attrition < 11%, M1 < 15%, M12 < 17%                      |
 | RGPD              | Conforme, hébergement France (OVH), DPO désigné               |
 | Livraison données | Quotidienne (CSV/API/Webhook → Salesforce)                    |
@@ -516,7 +638,7 @@ MS Conseils est en cours d'adhésion au Comité National des Fonds de Fundraisin
 
 ```
 ┌─────────────────┐         ┌──────────────────┐         ┌─────────────────┐
-│   TERRAIN       │         │   F2F OS         │         │   GREENPEACE    │
+│   TERRAIN       │         │   F2F Manager         │         │   GREENPEACE    │
 │   (Tablettes)   │────────▶│   (Cloud FR)     │────────▶│   Salesforce    │
 │                 │  Sync   │                  │  API/   │                 │
 │  • Saisie PA    │  temps  │  • Validation    │  Webhook│  • CRM          │
@@ -539,7 +661,7 @@ MS Conseils est en cours d'adhésion au Comité National des Fonds de Fundraisin
 | ------------------ | --------------------------------------- | -------------- |
 | S1 (1-5 déc. 2026) | Signature contrat, kick-off projet      | DG + GP        |
 | S2 (8-12 déc.)     | Recrutement équipe core (RE + TL)       | RH             |
-| S3 (15-19 déc.)    | Paramétrage F2F OS, mapping Salesforce  | Tech + GP      |
+| S3 (15-19 déc.)    | Paramétrage F2F Manager, mapping Salesforce  | Tech + GP      |
 | S4 (5-9 jan. 2027) | Recrutement recruteurs (vague 1 : 20)   | RH             |
 | S5 (13-17 jan.)    | Formation initiale J1-J5 (promotion 1)  | Formation + GP |
 | S6 (20-24 jan.)    | Tests d'intégration API Salesforce      | Tech           |
@@ -563,17 +685,18 @@ MS Conseils est en cours d'adhésion au Comité National des Fonds de Fundraisin
 
 ## CONCLUSION
 
-MS Conseils est convaincue que sa candidature répond pleinement aux attentes de Greenpeace France :
+MS Conseils est un nouvel acteur du face-à-face, et nous l'assumons pleinement. Voici pourquoi Greenpeace devrait nous faire confiance :
 
-1. **Expertise terrain éprouvée** : 31 400 PA livrés en 2025, taux d'attrition M12 moyen de 16,9%, 8 clients ONG actifs ;
-2. **Technologie différenciante** : la plateforme F2F OS offre un niveau de contrôle qualité, de transparence et d'intégration technique sans équivalent sur le marché français ;
-3. **Engagement qualité supérieur** : nos objectifs internes (pré-attrition < 11%, M12 < 17%) dépassent vos exigences contractuelles ;
-4. **Alignement de valeurs** : sensibilité environnementale de nos équipes, engagements RSE concrets, respect absolu de l'indépendance de Greenpeace ;
-5. **Sécurité et conformité** : RGPD natif, hébergement souverain, DPO dédié, adhésion CNFF.
+1. **Expérience terrain réelle** : nos dirigeants cumulent plus de 15 ans d'expérience en F2F (DirectSud, Connexion, Activate) — management d'équipes, pilotage qualité, relation ONG ;
+2. **Technologie différenciante** : la plateforme F2F Manager offre un niveau de contrôle qualité, de transparence et d'intégration technique sans équivalent sur le marché français — fonctionnelle, testée (138 tests automatisés), prête à déployer ;
+3. **Engagement qualité supérieur** : nos objectifs internes (pré-attrition < 11%, M12 < 17%) dépassent vos exigences contractuelles — et notre rémunération en dépend directement (pénalités contractuelles) ;
+4. **Alignement de valeurs** : sensibilité environnementale de nos équipes, modèle de partage équitable de la valeur avec nos partenaires terrain, respect absolu de l'indépendance de Greenpeace ;
+5. **Transparence totale** : nous n'avons pas de track record société à exhiber, mais nous offrons une plateforme où Greenpeace voit tout en temps réel — la confiance se construit sur la transparence, pas sur les plaquettes ;
+6. **Risque zéro pour Greenpeace** : facturation 100% au résultat (PA activé), pénalités qualité, audit terrain à tout moment, démarrage possible sur volume réduit.
 
-Nous sommes prêts à démarrer la phase préparatoire dès décembre 2026 et nous engageons à livrer 1 500 PA de qualité premium sur l'exercice 2027.
+Nous sommes prêts à démarrer la phase préparatoire dès décembre 2026 et nous proposons à Greenpeace un échange visio pour démontrer en live les capacités de notre plateforme.
 
-Nous restons à l'entière disposition de Greenpeace France pour toute présentation complémentaire, visite de nos locaux, ou démonstration de la plateforme F2F OS.
+Nous restons à l'entière disposition de Greenpeace France pour toute présentation complémentaire ou démonstration de F2F Manager.
 
 ---
 

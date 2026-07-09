@@ -53,10 +53,74 @@ Sur chaque adhésion, MS Conseil conserve une marge brute :
 | Composante | Montant | Pourcentage |
 |-----------|---------|-------------|
 | Prix association | 260 € | 100 % |
-| Rétrocession partenaire | -230 € | 88,5 % |
-| **Marge brute MS Conseil par adhésion** | **30 €** | **11,5 %** |
+| Rétrocession partenaire | -220 à -245 € | 84,6 à 94,2 % |
+| **Marge brute MS Conseil par adhésion** | **15 à 40 €** | **5,8 à 15,4 %** |
 
-Cette marge brute de 30 € par adhésion finance :
+**La rétrocession est variable et progressive** — elle dépend du volume mensuel livré par le partenaire. Ce choix est structurant : il récompense l'investissement, la montée en charge et la prise de risque.
+
+### Grille de rétrocession progressive
+
+| Palier (volume mensuel du partenaire) | Rétrocession/PA | Taux | Marge MS Conseil | Logique |
+|---|---|---|---|---|
+| **Starter** — < 50 PA/mois | 220 € | 84,6% | 40 € | Petite structure, accompagnement renforcé, risque limité |
+| **Standard** — 50 à 150 PA/mois | 230 € | 88,5% | 30 € | Taille d'équilibre, coûts fixes amortis |
+| **Performance** — 150 à 300 PA/mois | 238 € | 91,5% | 22 € | Volume significatif, économies d'échelle, équipe structurée |
+| **Excellence** — > 300 PA/mois | 245 € | 94,2% | 15 € | Partenaire stratégique, engagement fort, structure multi-équipes |
+
+**Principes de la grille :**
+
+1. **Celui qui fait 100 PA/mois et celui qui en fait 300 ne touchent pas la même chose.** Le second investit plus (masse salariale, encadrement, logistique, risque de trésorerie) et mérite un meilleur taux unitaire.
+2. **La progression est automatique.** Dès qu'un partenaire franchit un palier sur un mois glissant de 3 mois, son nouveau taux s'applique. Pas besoin de renégocier.
+3. **La marge MS Conseil diminue par PA mais augmente en volume absolu.** Un partenaire Excellence à 300 PA génère 4 500€/mois de marge (300 × 15€) vs 1 200€ pour un Starter à 30 PA (30 × 40€). Le modèle s'auto-finance.
+4. **Les paliers sont transparents et identiques pour tous.** Aucune négociation de gré à gré, aucun favoritisme — à volume égal, taux égal.
+
+### Bonus qualité (cumulatifs avec la grille volume)
+
+En plus de la rétrocession de base, les partenaires dont les adhésions survivent au-delà des seuils de référence perçoivent des bonus :
+
+| Indicateur | Seuil bonus | Bonus par adhésion |
+|-----------|------------|-------------------:|
+| Maintien à 3 mois > 85 % | Excellent | +10 € |
+| Maintien à 6 mois > 75 % | Excellent | +15 € |
+| Maintien à 12 mois > 65 % | Excellent | +20 € |
+
+**Ces bonus sont cumulatifs** entre eux ET avec la grille progressive.
+
+**Exemple concret — partenaire Excellence + qualité haute :**
+- Rétrocession base : 245 €/PA
+- Bonus M3 : +10 €
+- Bonus M6 : +15 €
+- Bonus M12 : +20 €
+- **Total perçu : 290 €/PA**
+
+Ce partenaire perçoit **plus que le prix payé par l'association** (260 €). La différence (30 €/PA) est financée par les revenus SaaS et la mutualisation réseau. C'est un choix délibéré : **la qualité exceptionnelle doit être économiquement supérieure au volume médiocre.**
+
+### Pénalités attrition (mécanisme miroir)
+
+Inversement, les adhésions dont l'attrition dépasse les seuils contractuels entraînent un ajustement :
+
+| Indicateur | Seuil pénalité | Pénalité par adhésion excédentaire |
+|-----------|---------------|-----------------------------------:|
+| Attrition à 1 mois > 15 % | Alerte | -20 € |
+| Attrition à 3 mois > 25 % | Avertissement | -35 € |
+| Attrition à 6 mois > 35 % | Sanction | -50 € |
+
+**Principe de proportionnalité :** La pénalité ne s'applique qu'aux adhésions dépassant le seuil, pas à l'ensemble du volume.
+
+### Synthèse : le partenaire est toujours incité à monter
+
+| Partenaire type | Volume | Rétrocession base | Bonus qualité | Total/PA | Revenu mensuel brut |
+|---|---|---|---|---|---|
+| Petit (débutant) | 30 PA/mois | 220 € | 0 € | 220 € | 6 600 € |
+| Standard (1 équipe) | 100 PA/mois | 230 € | +10 € (M3) | 240 € | 24 000 € |
+| Performant (2 équipes) | 200 PA/mois | 238 € | +25 € (M3+M6) | 263 € | 52 600 € |
+| Excellence (3+ équipes) | 350 PA/mois | 245 € | +45 € (tous) | 290 € | 101 500 € |
+
+**Le message est clair :** investir dans la qualité et la croissance est systématiquement récompensé. Il n'y a aucun plafond de verre.
+
+---
+
+Cette marge brute variable de MS Conseil (15 à 40 € selon le palier) finance :
 
 | Poste | Allocation indicative |
 |-------|----------------------|
@@ -109,14 +173,16 @@ La plateforme F2F Manager est commercialisée selon trois plans :
 
 ### Simulation de revenus (scénarios)
 
-**Hypothèses communes :** Plan Pro moyen, 2 addons par partenaire (248 €/mois d'addons), 150 adhésions/mois par partenaire.
+**Hypothèses communes :** Répartition partenaires : 20% Starter, 40% Standard, 30% Performance, 10% Excellence. Plan Pro moyen, 2 addons par partenaire (248 €/mois d'addons).
 
-| Scénario | Partenaires | Adhésions/mois réseau | MRR SaaS | Marge adhésions/mois | Revenu mensuel total |
+| Scénario | Partenaires | Adhésions/mois réseau | MRR SaaS | Marge adhésions/mois (moyenne pondérée) | Revenu mensuel total |
 |----------|-------------|----------------------:|---------:|---------------------:|--------------------:|
-| **Démarrage** (an 1) | 3 | 450 | 2 241 € | 13 500 € | 15 741 € |
-| **Croissance** (an 2) | 10 | 1 500 | 7 470 € | 45 000 € | 52 470 € |
-| **Maturité** (an 3) | 25 | 3 750 | 18 675 € | 112 500 € | 131 175 € |
-| **Ambition** (an 5) | 50 | 7 500 | 37 350 € | 225 000 € | 262 350 € |
+| **Démarrage** (an 1) | 3 | 450 | 2 241 € | 12 150 € (27€ moyen) | 14 391 € |
+| **Croissance** (an 2) | 10 | 1 500 | 7 470 € | 37 500 € (25€ moyen) | 44 970 € |
+| **Maturité** (an 3) | 25 | 3 750 | 18 675 € | 86 250 € (23€ moyen) | 104 925 € |
+| **Ambition** (an 5) | 50 | 7 500 | 37 350 € | 157 500 € (21€ moyen) | 194 850 € |
+
+**Note :** La marge moyenne par adhésion diminue avec la maturité du réseau (plus de partenaires aux paliers élevés), mais le volume compense largement. C'est un choix stratégique : un réseau de partenaires bien rémunérés est plus stable, plus qualitatif, et génère un volume total supérieur à long terme.
 
 ### Métriques SaaS clés (cible an 3)
 
@@ -134,63 +200,93 @@ La plateforme F2F Manager est commercialisée selon trois plans :
 
 ## 4.6 Le modèle économique du partenaire
 
-### Structure de coûts type (partenaire avec 1 équipe de 5 recruteurs)
+### Structure de coûts type (partenaire Standard — 1 équipe de 5-8 recruteurs)
 
 | Poste | Coût mensuel estimé |
 |-------|--------------------:|
-| Masse salariale recruteurs (5 × brut chargé) | 15 000 - 20 000 € |
-| Chef d'équipe | 3 500 - 4 500 € |
+| Masse salariale recruteurs (6 × brut chargé) | 18 000 - 24 000 € |
+| Chef d'équipe / Team Leader | 3 500 - 4 500 € |
 | Frais terrain (transport, matériel, titres) | 2 000 - 3 000 € |
 | Abonnement SaaS (plan Pro) | 499 € |
 | Modules optionnels | 200 - 500 € |
 | Frais administratifs, comptable, assurances | 1 500 - 2 500 € |
-| **Total coûts mensuels** | **22 700 - 31 000 €** |
+| **Total coûts mensuels** | **25 700 - 35 000 €** |
 
-### Revenus type (150 adhésions/mois à 230 € de rétrocession)
+### Simulation par palier
 
-| Poste | Montant mensuel |
-|-------|----------------:|
-| Rétrocession MS Conseil (150 × 230 €) | 34 500 € |
-| Commissions SaaS déduites (150 × 3 €) | -450 € |
-| **Revenu net** | **34 050 €** |
+#### Partenaire Starter (30 PA/mois, 1 mini-équipe)
 
-### Marge partenaire
+| Poste | Montant |
+|-------|--------:|
+| Rétrocession (30 × 220 €) | 6 600 € |
+| Commissions SaaS déduites (30 × 5 €) | -150 € |
+| Abonnement Starter | -199 € |
+| **Revenu net** | **6 251 €** |
+| Coûts estimés (3 recruteurs + 1 TL temps partiel) | ~10 000 € |
+| **Marge** | **-3 749 €** (non viable seul — transition vers Standard nécessaire) |
 
-| Scénario | Coûts | Revenu net | Marge nette | Taux de marge |
-|----------|------:|----------:|------------:|--------------:|
-| Conservateur | 31 000 € | 34 050 € | 3 050 € | 9 % |
-| Médian | 26 500 € | 34 050 € | 7 550 € | 22 % |
-| Optimiste | 22 700 € | 34 050 € | 11 350 € | 33 % |
+#### Partenaire Standard (100 PA/mois, 1 équipe)
 
-**Facteurs de différenciation :** La marge du partenaire dépend principalement de sa productivité (adhésions par recruteur par jour), de son taux de turnover (coût de remplacement) et de sa qualité (absence de pénalités attrition).
+| Poste | Montant |
+|-------|--------:|
+| Rétrocession (100 × 230 €) | 23 000 € |
+| Bonus qualité M3 estimé (100 × 10 €) | +1 000 € |
+| Commissions SaaS déduites (100 × 3 €) | -300 € |
+| Abonnement Pro | -499 € |
+| **Revenu net** | **23 201 €** |
+| Coûts estimés (6 recruteurs + 1 TL) | ~28 000 € |
+| **Marge** | **-4 799 €** à **+1 201 €** selon productivité |
+
+#### Partenaire Performance (200 PA/mois, 2 équipes)
+
+| Poste | Montant |
+|-------|--------:|
+| Rétrocession (200 × 238 €) | 47 600 € |
+| Bonus qualité M3+M6 estimé (200 × 25 €) | +5 000 € |
+| Commissions SaaS déduites (200 × 3 €) | -600 € |
+| Abonnement Pro | -499 € |
+| **Revenu net** | **51 501 €** |
+| Coûts estimés (12 recruteurs + 2 TL + 1 RE) | ~48 000 € |
+| **Marge** | **+3 501 €** (7% de marge) |
+
+#### Partenaire Excellence (350 PA/mois, 3+ équipes)
+
+| Poste | Montant |
+|-------|--------:|
+| Rétrocession (350 × 245 €) | 85 750 € |
+| Bonus qualité tous paliers (350 × 45 €) | +15 750 € |
+| Commissions SaaS déduites (350 × 2 €) | -700 € |
+| Abonnement Enterprise | -1 499 € |
+| **Revenu net** | **99 301 €** |
+| Coûts estimés (20 recruteurs + 3 TL + 1 RE + 1 admin) | ~72 000 € |
+| **Marge** | **+27 301 €** (27% de marge) |
+
+### Ce que montrent ces simulations
+
+1. **Le palier Starter n'est pas viable seul** — c'est un tremplin, pas un objectif. MS Conseil accompagne activement les Starters pour qu'ils atteignent le palier Standard en 3-6 mois.
+2. **Le Standard est le point d'équilibre** — rentable si la productivité est bonne (1,8+ PA/recruteur/jour).
+3. **La vraie rentabilité commence au palier Performance** — les économies d'échelle (1 RE pour 2 équipes, mutualisation logistique) et le meilleur taux de rétrocession créent un cercle vertueux.
+4. **L'Excellence est l'objectif stratégique** — 27% de marge, sécurité économique, diversification des campagnes.
+
+**Le message pour les jeunes entrepreneurs F2F :** tu ne restes pas coincé au même taux toute ta vie. Plus tu grandis, plus tu gagnes. Et MS Conseil t'aide à grandir (outils, formation, accès campagnes) au lieu de capter ta marge.
 
 ---
 
 ## 4.7 Mécanismes d'alignement qualité-rémunération
 
-### Bonus qualité
+> Les bonus et pénalités sont détaillés dans la section 4.3 (grille de rétrocession progressive). Cette section résume la logique d'ensemble et les mécanismes complémentaires.
 
-Les partenaires dont les adhésions affichent un taux de maintien supérieur aux seuils de référence bénéficient d'un bonus :
+### Synthèse des leviers d'alignement
 
-| Indicateur | Seuil bonus | Bonus par adhésion |
-|-----------|------------|-------------------:|
-| Maintien à 3 mois > 85 % | Excellent | +10 € |
-| Maintien à 6 mois > 75 % | Excellent | +15 € |
-| Maintien à 12 mois > 65 % | Excellent | +20 € |
+Le partenaire est rémunéré selon **trois axes cumulatifs** :
 
-Ces bonus sont cumulatifs : un partenaire dont les adhésions survivent massivement peut gagner jusqu'à 45 € supplémentaires par adhésion sur 12 mois.
+| Axe | Mécanisme | Impact financier |
+|-----|-----------|-----------------|
+| **Volume** | Grille progressive (4 paliers) | +25€/PA entre Starter et Excellence |
+| **Qualité** | Bonus maintien (M3, M6, M12) | Jusqu'à +45€/PA |
+| **Qualité** | Pénalités attrition | Jusqu'à -50€/PA excédentaire |
 
-### Pénalités attrition
-
-Inversement, les adhésions dont l'attrition dépasse les seuils contractuels entraînent un ajustement :
-
-| Indicateur | Seuil pénalité | Pénalité par adhésion excédentaire |
-|-----------|---------------|-----------------------------------:|
-| Attrition à 1 mois > 15 % | Alerte | -20 € |
-| Attrition à 3 mois > 25 % | Avertissement | -35 € |
-| Attrition à 6 mois > 35 % | Sanction | -50 € |
-
-**Principe de proportionnalité :** La pénalité ne s'applique qu'aux adhésions dépassant le seuil, pas à l'ensemble du volume.
+**Résultat :** l'écart entre un partenaire médiocre (Starter, pas de bonus, pénalités) et un partenaire excellent (Excellence, tous bonus) peut atteindre **120€/PA**. C'est un différentiel massif qui rend impossible de "rester médiocre" de manière rentable.
 
 ### Certification et accès au marché
 
@@ -199,6 +295,15 @@ Le niveau de certification du partenaire détermine :
 - les types de campagnes auxquelles il peut accéder (grands comptes = certification Gold requise) ;
 - le volume maximum de terrain qui peut lui être confié ;
 - sa visibilité dans le référencement auprès des associations.
+
+La certification est liée aux KPIs mesurés dans F2F Manager — ce n'est pas un label déclaratif mais un classement objectif et continu.
+
+| Certification | Critères principaux | Accès |
+|---|---|---|
+| **Bronze** | < 6 mois réseau, en probation | Campagnes locales, volume limité |
+| **Silver** | Attrition M12 < 30%, > 6 mois, > 50 PA/mois | Campagnes régionales |
+| **Gold** | Attrition M12 < 20%, > 12 mois, > 150 PA/mois | Grands comptes nationaux |
+| **Platinum** | Attrition M12 < 15%, > 24 mois, > 300 PA/mois | Campagnes stratégiques, comité réseau |
 
 ---
 

@@ -107,21 +107,21 @@ describe("Auth Flow Integration", () => {
     it("ADMIN gets empty where clause", async () => {
       const { tenantWhere } = await import("@/lib/tenant")
 
-      const ctx = { user: {} as unknown, organizationId: "org-1", isAdmin: true }
+      const ctx = { user: {} as unknown, organizationId: "org-1", isAdmin: true } as any
       expect(tenantWhere(ctx)).toEqual({})
     })
 
     it("non-ADMIN gets scoped where clause", async () => {
       const { tenantWhere } = await import("@/lib/tenant")
 
-      const ctx = { user: {} as unknown, organizationId: "org-1", isAdmin: false }
+      const ctx = { user: {} as unknown, organizationId: "org-1", isAdmin: false } as any
       expect(tenantWhere(ctx)).toEqual({ organizationId: "org-1" })
     })
 
     it("null orgId returns null filter", async () => {
       const { tenantWhere } = await import("@/lib/tenant")
 
-      const ctx = { user: {} as unknown, organizationId: null, isAdmin: false }
+      const ctx = { user: {} as unknown, organizationId: null, isAdmin: false } as any
       expect(tenantWhere(ctx)).toEqual({ organizationId: null })
     })
   })

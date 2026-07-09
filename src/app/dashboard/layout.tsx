@@ -12,14 +12,14 @@ export default async function DashboardLayout({
   if (!session) redirect("/login")
 
   return (
-    <div className="flex h-screen overflow-hidden bg-slate-50">
+    <div className="flex h-screen overflow-hidden">
       {/* Desktop sidebar */}
       <div className="hidden lg:block">
         <Sidebar user={session} />
       </div>
 
       {/* Main content */}
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col overflow-hidden bg-[#f8fafc]">
         {/* Mobile header */}
         <MobileNav user={session} />
 

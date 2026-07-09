@@ -8,30 +8,44 @@ export default function PrivacyPolicyPage() {
         <div className="space-y-8 text-sm text-gray-300 leading-relaxed">
           <Section title="1. Responsable du traitement">
             <p>
-              MS Conseils (SIREN 939 086 773, RCS Metz) est responsable du traitement
-              des données personnelles collectées via la plateforme F2F Manager.
+              Selon le contexte, le responsable du traitement est :
             </p>
-            <p>Siège : 11 Rue du Pigeonnier, 57070 Metz</p>
+            <ul className="list-disc pl-5 space-y-1 mt-2">
+              <li><strong>Pour les données des donateurs :</strong> L&apos;association (ONG) pour le compte de laquelle la collecte est réalisée</li>
+              <li><strong>Pour les données des utilisateurs de la plateforme</strong> (collecteurs, managers, clients) : MS Conseils</li>
+              <li><strong>Pour les données des candidats Partenaires :</strong> MS Conseils</li>
+            </ul>
+            <p className="mt-3">
+              MS Conseils (SIREN 939 086 773, RCS Metz) agit en tant que sous-traitant pour les
+              données donateurs et en tant que responsable de traitement pour les données
+              des utilisateurs et des Partenaires du réseau.
+            </p>
+            <p className="mt-1">Siège : 11 Rue du Pigeonnier, 57070 Metz</p>
             <p>Contact DPO : dpo@f2f-manager.fr</p>
           </Section>
 
           <Section title="2. Données collectées">
             <p>Nous collectons les catégories de données suivantes :</p>
             <ul className="list-disc pl-5 space-y-1 mt-2">
-              <li><strong>Utilisateurs (recruteurs, managers) :</strong> nom, prénom, email professionnel, rôle, organisation</li>
-              <li><strong>Donateurs (adhésions) :</strong> nom, prénom, email, téléphone, adresse, IBAN</li>
-              <li><strong>Données de navigation :</strong> logs de connexion, adresse IP (anonymisée)</li>
-              <li><strong>Données terrain :</strong> géolocalisation des check-ins (avec consentement)</li>
+              <li><strong>Utilisateurs (collecteurs, managers) :</strong> nom, prénom, email professionnel, rôle, organisation, équipe</li>
+              <li><strong>Donateurs (adhésions) :</strong> nom, prénom, email, téléphone, adresse, date de naissance, IBAN (chiffré AES-256-GCM)</li>
+              <li><strong>Partenaires candidats :</strong> nom entreprise, SIRET, forme juridique, contact, expérience, motivation</li>
+              <li><strong>Données de navigation :</strong> logs de connexion, adresse IP (anonymisée), actions (audit trail)</li>
+              <li><strong>Données terrain :</strong> géolocalisation des check-ins (avec consentement), horaires de pointage</li>
             </ul>
           </Section>
 
           <Section title="3. Finalités du traitement">
             <ul className="list-disc pl-5 space-y-1">
-              <li>Gestion des campagnes de collecte face-to-face</li>
-              <li>Suivi de la qualité et de la rétention des adhésions</li>
-              <li>Facturation entre prestataires et ONG</li>
+              <li>Gestion des campagnes de collecte face-à-face pour le compte des ONG</li>
+              <li>Suivi de la qualité et de la rétention des adhésions (scoring, taux de survie)</li>
+              <li>Facturation et rétrocession entre MS Conseils et les Partenaires</li>
               <li>Pilotage de la performance des équipes terrain</li>
+              <li>Certification des Partenaires (évaluation qualité, label)</li>
+              <li>Accompagnement des PME partenaires (formation, onboarding)</li>
+              <li>Traitement des candidatures de nouveaux Partenaires</li>
               <li>Sécurité et prévention de la fraude</li>
+              <li>Statistiques anonymisées (benchmarks réseau)</li>
             </ul>
           </Section>
 
@@ -55,16 +69,35 @@ export default function PrivacyPolicyPage() {
           </Section>
 
           <Section title="6. Destinataires des données">
-            <p>Les données sont accessibles uniquement :</p>
+            <p>Les données sont accessibles selon les principes de minimisation et de nécessité :</p>
             <ul className="list-disc pl-5 space-y-1 mt-2">
-              <li>Aux équipes internes habilitées de F2F Manager</li>
-              <li>À l&apos;ONG partenaire concernée (données donateurs validées)</li>
-              <li>Aux sous-traitants techniques (hébergement, email) — voir liste ci-dessous</li>
+              <li><strong>MS Conseils (équipes internes habilitées)</strong> — orchestration, support, qualité</li>
+              <li><strong>L&apos;ONG Cliente concernée</strong> — données donateurs validées de ses campagnes uniquement</li>
+              <li><strong>Le Partenaire de collecte</strong> — uniquement les données des adhésions qu&apos;il a lui-même collectées (isolation multi-tenant)</li>
+              <li><strong>Sous-traitants techniques</strong> — hébergement, email, SMS (voir article 7)</li>
             </ul>
-            <p className="mt-2">Aucun transfert hors UE n&apos;est effectué.</p>
+            <p className="mt-3 font-semibold text-white">Isolation des données entre Partenaires</p>
+            <p className="mt-1">
+              L&apos;architecture multi-tenant de la plateforme garantit qu&apos;aucun Partenaire ne peut
+              accéder aux données d&apos;un autre Partenaire. Cette isolation est architecturale
+              (appliquée systématiquement à chaque requête) et non optionnelle.
+            </p>
+            <p className="mt-2">Aucun transfert hors UE n&apos;est effectué (sauf SMS via Twilio, encadré par CCT).</p>
           </Section>
 
           <Section title="7. Sous-traitants">
+            <p className="font-semibold text-white">7.1 Partenaires de collecte (sous-traitants ultérieurs)</p>
+            <p className="mt-1">
+              Les PME partenaires du réseau MS Conseils collectent les données sur le terrain.
+              Elles sont encadrées par une convention de partenariat incluant un DPA miroir
+              et soumises à certification qualité continue.
+            </p>
+            <p className="mt-1">
+              La liste des Partenaires actifs est consultable sur la{" "}
+              <a href="/partners" className="text-blue-400">page réseau</a>.
+            </p>
+
+            <p className="font-semibold text-white mt-4">7.2 Prestataires techniques</p>
             <div className="mt-2 rounded-lg border border-white/10 overflow-hidden">
               <table className="w-full text-xs">
                 <thead className="bg-white/5">
@@ -75,8 +108,11 @@ export default function PrivacyPolicyPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/5">
-                  <tr><td className="px-3 py-2">[Hébergeur]</td><td className="px-3 py-2">Hébergement</td><td className="px-3 py-2">France</td></tr>
-                  <tr><td className="px-3 py-2">[Email provider]</td><td className="px-3 py-2">Emails transactionnels</td><td className="px-3 py-2">UE</td></tr>
+                  <tr><td className="px-3 py-2">Vercel</td><td className="px-3 py-2">Hébergement applicatif</td><td className="px-3 py-2">UE (fra1)</td></tr>
+                  <tr><td className="px-3 py-2">Brevo (Sendinblue)</td><td className="px-3 py-2">Emails transactionnels</td><td className="px-3 py-2">France</td></tr>
+                  <tr><td className="px-3 py-2">Twilio</td><td className="px-3 py-2">SMS transactionnels</td><td className="px-3 py-2">UE + USA (CCT)</td></tr>
+                  <tr><td className="px-3 py-2">Stripe</td><td className="px-3 py-2">Webhooks paiement</td><td className="px-3 py-2">UE + USA (CCT)</td></tr>
+                  <tr><td className="px-3 py-2">Turso (LibSQL)</td><td className="px-3 py-2">Base de données</td><td className="px-3 py-2">UE (fra)</td></tr>
                 </tbody>
               </table>
             </div>

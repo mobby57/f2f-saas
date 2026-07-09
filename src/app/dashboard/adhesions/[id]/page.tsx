@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma"
 import { getSession } from "@/lib/auth"
 import { redirect } from "next/navigation"
+import { revalidatePath } from "next/cache"
 import Link from "next/link"
 
 export default async function AdhesionDetailPage({
@@ -49,6 +50,46 @@ export default async function AdhesionDetailPage({
     }
   }
 
+  // ─── Server Actions ─────────────────────────────────────────────────────────
+
+  async function validateAdhesion() {
+    "use server"
+    await prisma.adhesion.update({
+      where: { id },
+      data: { status: "VALIDATED", validatedAt: new Date() },
+    })
+    try {
+      const { emitAdhesionValidated } = await import("@/lib/automation.service")
+      await emitAdhesionValidated(id)
+    } catch { /* non-bloquant */ }
+    revalidatePath(`/dashboard/adhesions/${id}`)
+  }
+
+  async function rejectAdhesion() {
+    "use server"
+    await prisma.adhesion.update({
+      where: { id },
+      data: { status: "REJECTED" },
+    })
+    revalidatePath(`/dashboard/adhesions/${id}`)
+  }
+
+  async function cancelAdhesion() {
+    "use server"
+    await prisma.adhesion.update({
+      where: { id },
+      data: { status: "CANCELLED", cancelledAt: new Date(), cancellationReason: "Annulation manuelle" },
+    })
+    try {
+      const { emitAdhesionCancelled } = await import("@/lib/automation.service")
+      await emitAdhesionCancelled(id, "Annulation manuelle")
+    } catch { /* non-bloquant */ }
+    revalidatePath(`/dashboard/adhesions/${id}`)
+  }
+
+  const canAct = (session.role === "MANAGER" || session.role === "ADMIN") && adhesion.status === "PENDING"
+  const canCancel = (session.role === "MANAGER" || session.role === "ADMIN") && adhesion.status === "VALIDATED"
+
   return (
     <div className="space-y-6 max-w-3xl">
       {/* Header */}
@@ -73,6 +114,41 @@ export default async function AdhesionDetailPage({
         </div>
         <StatusBadge status={adhesion.status} />
       </div>
+
+      {/* Actions */}
+      {canAct && (
+        <div className="flex gap-3 p-4 rounded-xl border border-blue-200 bg-blue-50">
+          <form action={validateAdhesion}>
+            <button
+              type="submit"
+              className="px-5 py-2.5 rounded-lg bg-green-600 text-white font-medium text-sm hover:bg-green-700 transition-colors"
+            >
+              ✓ Valider l'adhésion
+            </button>
+          </form>
+          <form action={rejectAdhesion}>
+            <button
+              type="submit"
+              className="px-5 py-2.5 rounded-lg bg-red-600 text-white font-medium text-sm hover:bg-red-700 transition-colors"
+            >
+              ✗ Rejeter
+            </button>
+          </form>
+        </div>
+      )}
+      {canCancel && (
+        <div className="flex gap-3 p-4 rounded-xl border border-orange-200 bg-orange-50">
+          <form action={cancelAdhesion}>
+            <button
+              type="submit"
+              className="px-5 py-2.5 rounded-lg bg-orange-600 text-white font-medium text-sm hover:bg-orange-700 transition-colors"
+            >
+              Annuler cette adhésion
+            </button>
+          </form>
+          <span className="text-sm text-orange-700 self-center">Attrition manuelle — irréversible</span>
+        </div>
+      )}
 
       {/* Informations principales */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

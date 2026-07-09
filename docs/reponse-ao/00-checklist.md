@@ -60,8 +60,8 @@
 
 2. **Adhésion CNFF** — C'est un prérequis mentionné dans les éléments contractuels. La CNFF a une procédure d'adhésion qui peut prendre 1-2 mois. À lancer immédiatement.
 
-3. **Références clients** — MS Conseils est nouveau. Compenser par : la démonstration technique (plateforme fonctionnelle), les CV des gérants (expérience F2F), et un positionnement transparent (on est jeune mais mieux outillé).
+3. **Pas de références clients société** — MS Conseils et Impulse Sales n'ont jamais réalisé de mission ensemble. Compenser par : la démonstration technique (plateforme fonctionnelle), les CV des dirigeants (10+ ans F2F cumulés entre DirectSud, Connexion et Activate), et un positionnement transparent.
 
 4. **Réunion visio** — Greenpeace propose un échange entre le 15 juin et le 15 septembre. C'est une opportunité majeure pour montrer la plateforme en live. Prendre RDV dès l'envoi du dossier.
 
-5. **Multi-prestataires** — Greenpeace dit pouvoir retenir plusieurs prestataires par canal. Cibler les canaux les plus adaptés à un nouvel entrant (porte-à-porte, sites privés) peut être plus réaliste que viser les 10 000 PA seul.
+5. **Multi-prestataires** — Greenpeace dit pouvoir retenir plusieurs prestataires par canal. Cibler un volume réaliste pour un premier contrat (500-1500 PA) plutôt que viser un volume irréaliste pour une première mission.
