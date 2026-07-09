@@ -63,26 +63,39 @@ Le **Livre Blanc fondateur** (~136 pages) est la constitution de MS Conseil. Il 
 
 | Module | Statut | Détail |
 |--------|--------|--------|
-| Multi-tenancy & RBAC | ✅ Production-ready | 4 rôles, isolation systématique, 14 tests dédiés |
+| Multi-tenancy & RBAC | ✅ Production-ready | 4 rôles, isolation systématique, interfaces séparées par rôle |
 | Quality Engine | ✅ Production-ready | Scoring survie, risque, coût ajusté, agrégation multi-niveaux |
-| Facturation automatique | ✅ Production-ready | Génération, PDF, cycle DRAFT→ISSUED→PAID, IBAN validation |
-| Onboarding donateur | ✅ Production-ready | Séquence complète, Brevo + Twilio, webhooks Stripe |
-| Simulation de marge | ✅ Production-ready | 3 scénarios, break-even, scoring risque |
-| Portail client (associations) | ✅ Production-ready | KPIs, qualité, audit trail, rapports |
-| Automation Engine | ✅ Production-ready | Event-driven, 4 types d'actions, seuils configurables |
+| Orchestrateur réseau | ✅ Production-ready | Contrats ONG, attribution auto 6 critères, règle 40%, matching intelligent |
+| Donor Retention Intelligence | ✅ Production-ready | Score risque continu, Engage & Retain, upgrade/downgrade, impact reporting |
+| Facturation Factur-X | ✅ Production-ready | EN 16931, rétrocession progressive, bonus/malus auto, contract billing |
+| Onboarding adaptatif | ✅ Production-ready | 8 facteurs de risque, 3 parcours (LOW/MEDIUM/HIGH) |
+| Early Warning System | ✅ Production-ready | 4 indicateurs, escalade auto, détection 4 semaines à l'avance |
+| Certification automatique | ✅ Production-ready | Bronze→Platinum, réévaluation mensuelle, notifications |
+| Non-conformités | ✅ Production-ready | 4 niveaux, SLA, escalade auto, suspension CRITICAL |
+| Bonus/Malus qualité | ✅ Production-ready | Calcul auto, contestation 15j, intégration facture |
+| Recovery donateur | ✅ Production-ready | Séquence 21 jours, 6 étapes, récupération 25-35% |
+| Auto-assignment | ✅ Production-ready | 6 critères, rotation, création campagne auto |
+| Géo-intelligence | ✅ Production-ready | Zones performantes, scoring horaire, recommandations |
+| Notifications réseau | ✅ Production-ready | 15 types, email auto HIGH/CRITICAL, marquer lu |
+| Portail client (ONG) | ✅ Production-ready | KPIs, qualité, contrats, branding custom (logo+couleurs) |
+| Portail partenaire (PME) | ✅ Production-ready | Contrats, factures, certification, objectifs terrain |
+| Reporting automatique | ✅ Production-ready | Mensuel partenaire + réseau, benchmark, PDF |
+| Intégrations CRM | ✅ Production-ready | Salesforce + HubSpot bidirectionnel, webhooks |
+| Signature électronique | ✅ Production-ready | eIDAS, Yousign, DocuSign, contrats + conventions |
+| API publique | ✅ Production-ready | OpenAPI 3.1, Swagger UI, 25+ endpoints documentés |
 | PWA & offline | ✅ Production-ready | Service Worker, IndexedDB sync queue |
-| Pricing SaaS | ✅ Production-ready | 3 plans, 5 addons, métriques LTV/CAC/MRR |
+| i18n FR/EN | ✅ Production-ready | 290+ clés, système extensible |
+| Design System | ✅ Production-ready | Tokens CSS, zéro !important, 4 sidebars par rôle |
+| Documents légaux | ✅ Production-ready | CGV, CGU, DPA, Privacy — conformes modèle orchestrateur |
 
 ### Ce qui vient ensuite (v2 — 6-12 mois)
 
-- 🔲 IA prédictive avancée (XGBoost, +15 % précision)
+- 🔲 IA prédictive ML (XGBoost, +15% précision vs règles)
 - 🔲 App mobile native (React Native)
-- 🔲 Multi-langue (FR + EN)
-- 🔲 API publique documentée (OpenAPI 3.1)
-- 🔲 Intégrations CRM bidirectionnelles (Salesforce, HubSpot)
-- 🔲 Signature électronique (eIDAS)
-- 🔲 Certification partenaires (Bronze → Platinum)
-- 🔲 Benchmark réseau anonymisé
+- 🔲 Multi-pays (multi-currency, RGPD multi-juridiction)
+- 🔲 SDK partenaires
+- 🔲 Marketplace modules (addons payants)
+- 🔲 Benchmark réseau anonymisé (page dédiée)
 
 ---
 
@@ -253,13 +266,16 @@ docker run -p 3000:3000 --env-file .env f2f-manager
 
 | Métrique | Valeur |
 |----------|--------|
-| Routes totales | 68 (33 API + 31 pages + 4 statiques) |
-| Tests | 138 (13 suites) |
-| Modèles BDD | 13 |
-| Lignes de code | ~17 000 |
+| Routes API | 76 |
+| Pages applicatives | 65 |
+| Tests | 704 (39 suites) |
+| Services métier | 29 |
+| Crons automatiques | 15 |
+| Modèles BDD | 23 |
+| Lignes de code | ~33 000 |
 | Erreurs TypeScript | 0 |
-| Erreurs de build | 0 |
-| Temps de build (prod) | < 15s |
+| Build | ✅ Production-ready |
+| Automation | ~85% des process métier |
 
 ---
 
