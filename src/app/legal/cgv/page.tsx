@@ -63,9 +63,9 @@ export default function CGVPage() {
               La rémunération du Prestataire pour les ONG Clientes repose sur un prix
               par adhésion livrée et validée :
             </p>
-            <div className="mt-3 rounded-lg border border-white/10 overflow-hidden">
+            <div className="mt-3 rounded-lg border border-[#e2e8f0] overflow-hidden">
               <table className="w-full text-xs">
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-[#e2e8f0]">
                   <tr><td className="px-3 py-2 font-semibold text-[#0f172a] w-1/3">Prix par adhésion</td><td className="px-3 py-2">260 € HT (tarif standard, négociable selon volume)</td></tr>
                   <tr><td className="px-3 py-2 font-semibold text-[#0f172a]">Inclus</td><td className="px-3 py-2">Collecte terrain + plateforme + qualité + reporting + RGPD</td></tr>
                   <tr><td className="px-3 py-2 font-semibold text-[#0f172a]">Bonus qualité</td><td className="px-3 py-2">Prime versée à l&apos;ONG si taux de survie M6 &gt; 75 % (montant contractuel)</td></tr>
@@ -76,9 +76,9 @@ export default function CGVPage() {
 
             <p className="font-semibold text-[#0f172a] mt-6">3.2 Tarification Partenaires (abonnement plateforme)</p>
             <p className="mt-1">L&apos;abonnement à la plateforme est proposé selon trois plans :</p>
-            <div className="mt-3 rounded-lg border border-white/10 overflow-hidden">
+            <div className="mt-3 rounded-lg border border-[#e2e8f0] overflow-hidden">
               <table className="w-full text-xs">
-                <thead className="bg-white/5">
+                <thead className="bg-[#f1f5f9]">
                   <tr>
                     <th className="px-3 py-2 text-left">Plan</th>
                     <th className="px-3 py-2 text-left">Abonnement mensuel</th>
@@ -86,7 +86,7 @@ export default function CGVPage() {
                     <th className="px-3 py-2 text-left">Utilisateurs</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-[#e2e8f0]">
                   <tr><td className="px-3 py-2">Starter</td><td className="px-3 py-2">199 € HT</td><td className="px-3 py-2">5 €</td><td className="px-3 py-2">10 max</td></tr>
                   <tr><td className="px-3 py-2">Pro</td><td className="px-3 py-2">499 € HT</td><td className="px-3 py-2">3 €</td><td className="px-3 py-2">50 max</td></tr>
                   <tr><td className="px-3 py-2">Enterprise</td><td className="px-3 py-2">1 499 € HT</td><td className="px-3 py-2">2 €</td><td className="px-3 py-2">Illimité</td></tr>
@@ -129,16 +129,16 @@ export default function CGVPage() {
             <p className="mt-1">
               Un système de bonus et malus basé sur les taux de survie mesurés s&apos;applique :
             </p>
-            <div className="mt-2 rounded-lg border border-white/10 overflow-hidden">
+            <div className="mt-2 rounded-lg border border-[#e2e8f0] overflow-hidden">
               <table className="w-full text-xs">
-                <thead className="bg-white/5">
+                <thead className="bg-[#f1f5f9]">
                   <tr>
                     <th className="px-3 py-2 text-left">Type</th>
                     <th className="px-3 py-2 text-left">Condition</th>
                     <th className="px-3 py-2 text-left">Montant</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-[#e2e8f0]">
                   <tr><td className="px-3 py-2 text-emerald-400">Bonus M3</td><td className="px-3 py-2">Survie M3 &gt; 80 %</td><td className="px-3 py-2">+5 € / adhésion éligible</td></tr>
                   <tr><td className="px-3 py-2 text-emerald-400">Bonus M6</td><td className="px-3 py-2">Survie M6 &gt; 70 %</td><td className="px-3 py-2">+8 € / adhésion éligible</td></tr>
                   <tr><td className="px-3 py-2 text-emerald-400">Bonus M12</td><td className="px-3 py-2">Survie M12 &gt; 60 %</td><td className="px-3 py-2">+12 € / adhésion éligible</td></tr>
@@ -247,9 +247,9 @@ export default function CGVPage() {
           </Section>
 
           <Section title="10. Niveaux de service (SLA)">
-            <div className="mt-2 rounded-lg border border-white/10 overflow-hidden">
+            <div className="mt-2 rounded-lg border border-[#e2e8f0] overflow-hidden">
               <table className="w-full text-xs">
-                <thead className="bg-white/5">
+                <thead className="bg-[#f1f5f9]">
                   <tr>
                     <th className="px-3 py-2 text-left">Plan</th>
                     <th className="px-3 py-2 text-left">Disponibilité</th>
@@ -257,7 +257,7 @@ export default function CGVPage() {
                     <th className="px-3 py-2 text-left">Temps de réponse</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-[#e2e8f0]">
                   <tr><td className="px-3 py-2">Starter</td><td className="px-3 py-2">99 %</td><td className="px-3 py-2">Email (J+1)</td><td className="px-3 py-2">48h</td></tr>
                   <tr><td className="px-3 py-2">Pro</td><td className="px-3 py-2">99,5 %</td><td className="px-3 py-2">Email + Chat</td><td className="px-3 py-2">24h</td></tr>
                   <tr><td className="px-3 py-2">Enterprise</td><td className="px-3 py-2">99,9 %</td><td className="px-3 py-2">Email + Chat + Tél</td><td className="px-3 py-2">4h (critique)</td></tr>
@@ -373,16 +373,16 @@ export default function CGVPage() {
               Le Prestataire opère un système de certification des Partenaires basé sur
               des indicateurs objectifs et mesurables :
             </p>
-            <div className="mt-3 rounded-lg border border-white/10 overflow-hidden">
+            <div className="mt-3 rounded-lg border border-[#e2e8f0] overflow-hidden">
               <table className="w-full text-xs">
-                <thead className="bg-white/5">
+                <thead className="bg-[#f1f5f9]">
                   <tr>
                     <th className="px-3 py-2 text-left">Niveau</th>
                     <th className="px-3 py-2 text-left">Critères principaux</th>
                     <th className="px-3 py-2 text-left">Avantages</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-[#e2e8f0]">
                   <tr><td className="px-3 py-2">🥉 Bronze</td><td className="px-3 py-2">Survie M3 ≥ 70 %, Audit ≥ 60, Conformité ≥ 80 %</td><td className="px-3 py-2">Accès aux contrats standards</td></tr>
                   <tr><td className="px-3 py-2">🥈 Silver</td><td className="px-3 py-2">Survie M3 ≥ 78 %, M6 ≥ 65 %, Audit ≥ 70</td><td className="px-3 py-2">Priorité attribution + volume élargi</td></tr>
                   <tr><td className="px-3 py-2">🥇 Gold</td><td className="px-3 py-2">Survie M6 ≥ 75 %, M12 ≥ 60 %, Audit ≥ 80</td><td className="px-3 py-2">Contrats premium + bonus majorés</td></tr>

@@ -98,9 +98,9 @@ export default function PrivacyPolicyPage() {
             </p>
 
             <p className="font-semibold text-[#0f172a] mt-4">7.2 Prestataires techniques</p>
-            <div className="mt-2 rounded-lg border border-white/10 overflow-hidden">
+            <div className="mt-2 rounded-lg border border-[#e2e8f0] overflow-hidden">
               <table className="w-full text-xs">
-                <thead className="bg-white/5">
+                <thead className="bg-[#f1f5f9]">
                   <tr>
                     <th className="px-3 py-2 text-left">Prestataire</th>
                     <th className="px-3 py-2 text-left">Finalité</th>

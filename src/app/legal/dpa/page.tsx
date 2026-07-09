@@ -3,7 +3,7 @@ export default function DPAPage() {
     <div className="min-h-screen bg-[#f8fafc] text-[#0f172a]">
       <div className="max-w-3xl mx-auto px-6 py-16">
         <h1 className="text-3xl font-bold mb-2">Accord de traitement des données (DPA)</h1>
-        <p className="text-sm text-gray-400 mb-2">Data Processing Agreement — Article 28 du RGPD</p>
+        <p className="text-sm text-[#64748b] mb-2">Data Processing Agreement — Article 28 du RGPD</p>
         <p className="text-sm text-[#64748b] mb-8">Dernière mise à jour : juillet 2026</p>
 
         <div className="space-y-8 text-sm text-[#334155] leading-relaxed">
@@ -39,7 +39,7 @@ export default function DPAPage() {
               entreprises partenaires indépendantes (« Partenaires »), labellisées et supervisées
               par MS Conseils, qui opèrent en tant que sous-traitants ultérieurs.
             </p>
-            <div className="mt-3 rounded-lg border border-white/10 overflow-hidden">
+            <div className="mt-3 rounded-lg border border-[#e2e8f0] overflow-hidden">
               <table className="w-full text-xs">
                 <tbody className="divide-y divide-white/5">
                   <tr><td className="px-3 py-2 font-semibold text-[#0f172a] w-1/3">Finalité</td><td className="px-3 py-2">Gestion des adhésions, suivi qualité, facturation, onboarding donateur, scoring qualité des partenaires</td></tr>
@@ -55,7 +55,7 @@ export default function DPAPage() {
             <p className="mt-3">
               <strong>Schéma de responsabilité :</strong>
             </p>
-            <div className="mt-2 bg-white/5 rounded-lg p-4 font-mono text-xs">
+            <div className="mt-2 bg-[#f1f5f9] rounded-lg p-4 font-mono text-xs">
               <p>Association (Responsable de traitement)</p>
               <p className="ml-4">↕ Contrat principal + DPA</p>
               <p>MS Conseils (Sous-traitant — orchestrateur & plateforme)</p>
@@ -161,9 +161,9 @@ export default function DPAPage() {
               Le Sous-traitant met en œuvre les moyens techniques permettant au Responsable
               de répondre aux demandes d&apos;exercice de droits :
             </p>
-            <div className="mt-2 rounded-lg border border-white/10 overflow-hidden">
+            <div className="mt-2 rounded-lg border border-[#e2e8f0] overflow-hidden">
               <table className="w-full text-xs">
-                <thead className="bg-white/5">
+                <thead className="bg-[#f1f5f9]">
                   <tr>
                     <th className="px-3 py-2 text-left">Droit</th>
                     <th className="px-3 py-2 text-left">Moyen technique</th>
@@ -202,9 +202,9 @@ export default function DPAPage() {
               <li>MS Conseils peut suspendre ou révoquer l&apos;accès d&apos;un Partenaire à tout moment en cas de manquement</li>
               <li>La liste des Partenaires actifs est communiquée au Responsable de traitement sur demande et mise à jour dans la plateforme</li>
             </ul>
-            <div className="mt-3 rounded-lg border border-white/10 overflow-hidden">
+            <div className="mt-3 rounded-lg border border-[#e2e8f0] overflow-hidden">
               <table className="w-full text-xs">
-                <thead className="bg-white/5">
+                <thead className="bg-[#f1f5f9]">
                   <tr>
                     <th className="px-3 py-2 text-left">Garantie</th>
                     <th className="px-3 py-2 text-left">Moyen de contrôle</th>
@@ -226,9 +226,9 @@ export default function DPAPage() {
               Le Responsable autorise le Sous-traitant à recourir aux prestataires
               techniques suivants :
             </p>
-            <div className="mt-2 rounded-lg border border-white/10 overflow-hidden">
+            <div className="mt-2 rounded-lg border border-[#e2e8f0] overflow-hidden">
               <table className="w-full text-xs">
-                <thead className="bg-white/5">
+                <thead className="bg-[#f1f5f9]">
                   <tr>
                     <th className="px-3 py-2 text-left">Sous-traitant</th>
                     <th className="px-3 py-2 text-left">Finalité</th>
