@@ -65,6 +65,8 @@ async function main() {
   const remoteClient = createClient({ url, authToken })
 
   // Drop existing tables first (clean slate)
+  await remoteClient.execute("PRAGMA foreign_keys = OFF")
+  
   const existingTables = await remoteClient.execute(
     "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_prisma_%'"
   )
@@ -74,6 +76,8 @@ async function main() {
     console.log(`   Dropping table: ${tableName}`)
     await remoteClient.execute(`DROP TABLE IF EXISTS "${tableName}"`)
   }
+
+  await remoteClient.execute("PRAGMA foreign_keys = ON")
 
   // Create tables
   for (const sql of createStatements) {
