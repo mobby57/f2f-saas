@@ -16,6 +16,11 @@ model Organization {
   email       String?
   phone       String?
 
+  // Branding (customisation interface client)
+  logoUrl     String?  // URL du logo (ex: /uploads/greenpeace-logo.svg)
+  primaryColor String? // Couleur principale hex (ex: #00b33c)
+  accentColor  String? // Couleur secondaire hex (ex: #1a1a2e)
+
   users       User[]
   campaigns   Campaign[]
   teams       Team[]
