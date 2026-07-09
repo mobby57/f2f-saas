@@ -33,13 +33,8 @@ export default async function DashboardLayout({
     CLIENT: ClientSidebar,
   }[session.role]
 
-  // Couleur de fond selon le rôle
-  const bgColor = {
-    ADMIN: "bg-[#f8fafc]",
-    MANAGER: "bg-[#f8fafb]",
-    FIELD: "bg-[#fafafa]",
-    CLIENT: "bg-[#f9fafb]",
-  }[session.role]
+  // Couleur de fond — toujours clair et lisible
+  const bgColor = "bg-[#f8fafc]"
 
   return (
     <div className="flex h-screen overflow-hidden">
