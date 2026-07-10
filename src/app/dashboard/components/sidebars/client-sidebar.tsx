@@ -12,6 +12,7 @@ const NAV = [
   { section: "Suivi", items: [
     { href: "/dashboard/client/portal", label: "Tableau de bord", icon: "📊" },
     { href: "/dashboard/client/contracts", label: "Mes contrats", icon: "📄" },
+    { href: "/dashboard/transparency", label: "Transparence projet", icon: "🔍" },
     { href: "/dashboard/client/kpi", label: "Indicateurs qualité", icon: "✅" },
     { href: "/dashboard/client/campaigns", label: "Campagnes en cours", icon: "🎯" },
   ]},

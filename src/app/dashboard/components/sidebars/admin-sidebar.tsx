@@ -22,6 +22,8 @@ const NAV = [
     { href: "/dashboard/adhesions", label: "Adhésions", icon: "📋" },
     { href: "/dashboard/missions", label: "Missions", icon: "📍" },
     { href: "/dashboard/teams", label: "Équipes", icon: "👥" },
+    { href: "/dashboard/transparency", label: "Transparence", icon: "🔍" },
+    { href: "/dashboard/benchmark", label: "Benchmark", icon: "📊" },
   ]},
   { section: "Finance & Qualité", items: [
     { href: "/dashboard/billing", label: "Facturation", icon: "💰" },

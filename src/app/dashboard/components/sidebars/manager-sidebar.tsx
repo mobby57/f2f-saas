@@ -28,6 +28,7 @@ const NAV = [
     { href: "/dashboard/adhesions", label: "Adhésions", icon: "📋" },
     { href: "/dashboard/performance", label: "Performance", icon: "📈" },
     { href: "/dashboard/quality", label: "Qualité", icon: "✅" },
+    { href: "/dashboard/transparency", label: "Transparence", icon: "🔍" },
     { href: "/dashboard/alerts", label: "Alertes", icon: "🔔" },
     { href: "/dashboard/settings", label: "Paramètres", icon: "⚙️" },
   ]},
