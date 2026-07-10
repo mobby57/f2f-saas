@@ -1,20 +1,11 @@
-import { NextRequest, NextResponse } from "next/server"
+import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
-import { getSession } from "@/lib/auth"
+import { apiHandler } from "@/lib/api-handler"
 import { checkMissionCapacity } from "@/lib/automation.service"
 
-export async function POST(
-  _req: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const session = await getSession()
-  if (!session) {
-    return NextResponse.json({ error: "Non authentifié" }, { status: 401 })
-  }
+export const POST = apiHandler({}, async (_request, { session, params }) => {
+  const { id: missionId } = params
 
-  const { id: missionId } = await params
-
-  // Verify mission exists and is active
   const mission = await prisma.mission.findUnique({
     where: { id: missionId },
     include: {
@@ -27,7 +18,6 @@ export async function POST(
     return NextResponse.json({ error: "Mission introuvable" }, { status: 404 })
   }
 
-  // Tenant isolation
   if (session.role !== "ADMIN" && mission.campaign.organizationId !== session.organizationId) {
     return NextResponse.json({ error: "Accès refusé" }, { status: 403 })
   }
@@ -39,7 +29,6 @@ export async function POST(
     )
   }
 
-  // Enforce capacity
   if (mission._count.checkins >= mission.capacity) {
     return NextResponse.json(
       { error: `Mission complète — capacité maximale atteinte (${mission.capacity} collecteurs)` },
@@ -47,13 +36,8 @@ export async function POST(
     )
   }
 
-  // Check if user already has an active checkin on this mission
   const existingCheckin = await prisma.checkin.findFirst({
-    where: {
-      userId: session.id,
-      missionId,
-      checkOutAt: null,
-    },
+    where: { userId: session.id, missionId, checkOutAt: null },
   })
 
   if (existingCheckin) {
@@ -64,15 +48,10 @@ export async function POST(
   }
 
   const checkin = await prisma.checkin.create({
-    data: {
-      userId: session.id,
-      missionId,
-      checkInAt: new Date(),
-    },
+    data: { userId: session.id, missionId, checkInAt: new Date() },
   })
 
-  // Check capacity thresholds and emit events
   await checkMissionCapacity(missionId)
 
   return NextResponse.json(checkin, { status: 201 })
-}
+})

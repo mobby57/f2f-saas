@@ -1,19 +1,10 @@
-import { NextRequest, NextResponse } from "next/server"
+import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
-import { getSession } from "@/lib/auth"
+import { apiHandler } from "@/lib/api-handler"
 
-export async function POST(
-  _req: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const session = await getSession()
-  if (!session) {
-    return NextResponse.json({ error: "Non authentifié" }, { status: 401 })
-  }
+export const POST = apiHandler({}, async (_request, { session, params }) => {
+  const { id: missionId } = params
 
-  const { id: missionId } = await params
-
-  // Verify mission exists and tenant isolation
   const mission = await prisma.mission.findUnique({
     where: { id: missionId },
     include: { campaign: { select: { organizationId: true } } },
@@ -27,13 +18,8 @@ export async function POST(
     return NextResponse.json({ error: "Accès refusé" }, { status: 403 })
   }
 
-  // Find active checkin for this user on this mission
   const existingCheckin = await prisma.checkin.findFirst({
-    where: {
-      userId: session.id,
-      missionId,
-      checkOutAt: null,
-    },
+    where: { userId: session.id, missionId, checkOutAt: null },
     orderBy: { checkInAt: "desc" },
   })
 
@@ -50,4 +36,4 @@ export async function POST(
   })
 
   return NextResponse.json(checkin)
-}
+})

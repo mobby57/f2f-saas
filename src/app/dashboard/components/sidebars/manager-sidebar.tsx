@@ -14,6 +14,8 @@ const NAV = [
     { href: "/dashboard/partner/contracts", label: "Mes contrats", icon: "📄" },
     { href: "/dashboard/partner/invoices", label: "Factures & rétrocession", icon: "💰" },
     { href: "/dashboard/certification", label: "Ma certification", icon: "🏅" },
+    { href: "/dashboard/partner/autonomy", label: "Mon autonomie", icon: "🎯" },
+    { href: "/dashboard/benchmark", label: "Benchmark réseau", icon: "📊" },
   ]},
   { section: "Terrain", items: [
     { href: "/dashboard/team", label: "Mon équipe", icon: "👥" },
