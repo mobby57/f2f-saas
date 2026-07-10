@@ -99,7 +99,7 @@ export default async function RGPDDashboardPage() {
               return (
                 <div key={log.id} className="flex justify-between items-center py-2 border-b border-slate-100 last:border-0">
                   <div>
-                    <p className="text-sm text-slate-700">{details.anonymized || 0} donateurs anonymisés</p>
+                    <p className="text-sm text-slate-700">{String(details.anonymized || 0)} donateurs anonymisés</p>
                     <p className="text-xs text-slate-400">{new Date(log.createdAt).toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" })}</p>
                   </div>
                   <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Exécuté</span>

@@ -48,3 +48,4 @@ next-env.d.ts
 # local work files
 extract-pdf.js
 gpf-cahier.txt
+build_output.txt
