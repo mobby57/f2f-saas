@@ -1,17 +1,12 @@
-import { NextRequest, NextResponse } from "next/server"
+import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
+import { apiHandler } from "@/lib/api-handler"
 
 /**
  * POST /api/webhooks/crm — Webhook entrant CRM (Salesforce/HubSpot → F2F Manager)
- * 
- * Reçoit les événements du CRM de l'ONG :
- * - Annulation de don (donateur a résilié)
- * - Changement de coordonnées
- * - Échec de prélèvement confirmé
- * 
  * Authentification : Header X-Webhook-Secret
  */
-export async function POST(request: NextRequest) {
+export const POST = apiHandler({ public: true }, async (request) => {
   // Vérifier le secret webhook
   const secret = request.headers.get("x-webhook-secret")
   const expectedSecret = process.env.CRM_WEBHOOK_SECRET
@@ -23,7 +18,6 @@ export async function POST(request: NextRequest) {
   const body = await request.json()
   const { event, provider, data } = body
 
-  // Log l'événement entrant
   await prisma.auditLog.create({
     data: {
       action: `crm.inbound.${event}`,
@@ -36,7 +30,6 @@ export async function POST(request: NextRequest) {
 
   switch (event) {
     case "donation.cancelled": {
-      // Le donateur a annulé côté CRM → marquer l'adhésion comme annulée
       const adhesionId = data.externalId || data.adhesionId
       if (adhesionId) {
         await prisma.adhesion.update({
@@ -52,7 +45,6 @@ export async function POST(request: NextRequest) {
     }
 
     case "donation.payment_failed": {
-      // Échec de prélèvement remonté par le CRM
       const adhesionId = data.externalId || data.adhesionId
       if (adhesionId) {
         const onboarding = await prisma.donorOnboarding.findUnique({
@@ -72,10 +64,9 @@ export async function POST(request: NextRequest) {
     }
 
     case "contact.updated": {
-      // Mise à jour des coordonnées du donateur depuis le CRM
       const adhesionId = data.externalId || data.adhesionId
       if (adhesionId && data.changes) {
-        const updateData: any = {}
+        const updateData: Record<string, unknown> = {}
         if (data.changes.email) updateData.donorEmail = data.changes.email
         if (data.changes.phone) updateData.donorPhone = data.changes.phone
         if (data.changes.address) updateData.donorAddress = data.changes.address
@@ -91,7 +82,6 @@ export async function POST(request: NextRequest) {
     }
 
     case "donation.payment_success": {
-      // Confirmation du premier prélèvement réussi
       const adhesionId = data.externalId || data.adhesionId
       if (adhesionId) {
         await prisma.adhesion.update({
@@ -119,4 +109,4 @@ export async function POST(request: NextRequest) {
     default:
       return NextResponse.json({ processed: false, reason: `Unknown event: ${event}` }, { status: 400 })
   }
-}
+})

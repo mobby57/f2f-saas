@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server"
+import { NextResponse } from "next/server"
 import { compare } from "bcryptjs"
 import { prisma } from "@/lib/prisma"
 import { createToken, SessionUser } from "@/lib/auth"
@@ -6,8 +6,9 @@ import { loginSchema, validate } from "@/lib/validations"
 import { checkRateLimit, RATE_LIMITS, getClientId } from "@/lib/rateLimit"
 import { audit, auditFromRequest, AuditActions } from "@/lib/audit"
 import { logger } from "@/lib/logger"
+import { apiHandler } from "@/lib/api-handler"
 
-export async function POST(request: NextRequest) {
+export const POST = apiHandler({ public: true }, async (request) => {
   // Rate limiting — protect against brute force
   const clientId = getClientId(request)
   const rl = checkRateLimit(`auth:${clientId}`, RATE_LIMITS.auth)
@@ -20,7 +21,6 @@ export async function POST(request: NextRequest) {
 
   const body = await request.json()
 
-  // Validate input
   const validation = validate(loginSchema, body)
   if (!validation.success) {
     return NextResponse.json({ error: validation.error }, { status: 400 })
@@ -28,7 +28,6 @@ export async function POST(request: NextRequest) {
 
   const { email, password } = validation.data
 
-  // Find user in DB
   const user = await prisma.user.findUnique({
     where: { email },
     select: {
@@ -42,21 +41,18 @@ export async function POST(request: NextRequest) {
   })
 
   if (!user) {
-    // Audit failed login
     const ctx = auditFromRequest(request, null)
     await audit({ ...ctx, userEmail: email }, {
       action: AuditActions.LOGIN_FAILED,
-      resource: 'user',
-      details: { reason: 'user_not_found', email },
-      status: 'FAILURE',
+      resource: "user",
+      details: { reason: "user_not_found", email },
+      status: "FAILURE",
     })
-    logger.warn({ email, ip: ctx.ipAddress }, 'Login failed: user not found')
+    logger.warn({ email, ip: ctx.ipAddress }, "Login failed: user not found")
     return NextResponse.json({ error: "Identifiants invalides" }, { status: 401 })
   }
 
-  // Verify password
   if (!user.passwordHash) {
-    // Legacy user without password — allow dev fallback
     if (process.env.NODE_ENV === "development" && password === "admin") {
       // OK in dev only
     } else {
@@ -68,21 +64,19 @@ export async function POST(request: NextRequest) {
   } else {
     const valid = await compare(password, user.passwordHash)
     if (!valid) {
-      // Audit failed login
       const ctx = auditFromRequest(request, null)
       await audit({ ...ctx, userId: user.id, userEmail: email }, {
         action: AuditActions.LOGIN_FAILED,
-        resource: 'user',
+        resource: "user",
         resourceId: user.id,
-        details: { reason: 'invalid_password' },
-        status: 'FAILURE',
+        details: { reason: "invalid_password" },
+        status: "FAILURE",
       })
-      logger.warn({ email, userId: user.id, ip: ctx.ipAddress }, 'Login failed: invalid password')
+      logger.warn({ email, userId: user.id, ip: ctx.ipAddress }, "Login failed: invalid password")
       return NextResponse.json({ error: "Identifiants invalides" }, { status: 401 })
     }
   }
 
-  // Create session
   const sessionUser: SessionUser = {
     id: user.id,
     name: user.name,
@@ -93,14 +87,13 @@ export async function POST(request: NextRequest) {
 
   const token = await createToken(sessionUser)
 
-  // Audit successful login
   const ctx = auditFromRequest(request, sessionUser)
   await audit(ctx, {
     action: AuditActions.LOGIN_SUCCESS,
-    resource: 'user',
+    resource: "user",
     resourceId: user.id,
   })
-  logger.info({ userId: user.id, email, role: user.role }, 'Login successful')
+  logger.info({ userId: user.id, email, role: user.role }, "Login successful")
 
   const response = NextResponse.json({ user: sessionUser })
   response.cookies.set("f2f-token", token, {
@@ -112,4 +105,4 @@ export async function POST(request: NextRequest) {
   })
 
   return response
-}
+})

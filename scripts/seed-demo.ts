@@ -8,10 +8,16 @@
  * Usage : npx tsx scripts/seed-demo.ts
  */
 
+import { PrismaLibSql } from "@prisma/adapter-libsql"
 import { PrismaClient } from "@prisma/client"
 import { hash } from "bcryptjs"
 
-const prisma = new PrismaClient()
+const adapter = new PrismaLibSql({
+  url: process.env.DATABASE_URL || "file:prisma/dev.db",
+  authToken: process.env.DATABASE_AUTH_TOKEN,
+})
+
+const prisma = new PrismaClient({ adapter })
 
 async function main() {
   console.log("🎬 Seed données de démonstration (6 mois d'historique)...\n")

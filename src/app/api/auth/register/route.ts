@@ -1,9 +1,10 @@
-import { NextRequest, NextResponse } from "next/server"
+import { NextResponse } from "next/server"
 import { hash } from "bcryptjs"
 import { prisma } from "@/lib/prisma"
 import { registerSchema, validate } from "@/lib/validations"
+import { apiHandler } from "@/lib/api-handler"
 
-export async function POST(request: NextRequest) {
+export const POST = apiHandler({ public: true }, async (request) => {
   const body = await request.json()
 
   const validation = validate(registerSchema, body)
@@ -13,7 +14,6 @@ export async function POST(request: NextRequest) {
 
   const { email, password, name, role, organizationId } = validation.data
 
-  // Check if user already exists
   const existing = await prisma.user.findUnique({ where: { email } })
   if (existing) {
     return NextResponse.json(
@@ -22,7 +22,6 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  // Hash password
   const passwordHash = await hash(password, 12)
 
   const user = await prisma.user.create({
@@ -43,4 +42,4 @@ export async function POST(request: NextRequest) {
   })
 
   return NextResponse.json({ user }, { status: 201 })
-}
+})
