@@ -1,7 +1,7 @@
-import { NextRequest, NextResponse } from "next/server"
+import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
-import { getSession } from "@/lib/auth"
 import { z } from "zod"
+import { apiHandler, parsePagination, paginatedResponse } from "@/lib/api-handler"
 
 const applicationSchema = z.object({
   companyName: z.string().min(2),
@@ -18,28 +18,29 @@ const applicationSchema = z.object({
   motivation: z.string().optional(),
 })
 
-// GET /api/partners/applications — Liste des candidatures (ADMIN)
-export async function GET(request: NextRequest) {
-  const session = await getSession()
-  if (!session || session.role !== "ADMIN") {
-    return NextResponse.json({ error: "Non autorisé" }, { status: 403 })
-  }
-
+// GET — Liste des candidatures (ADMIN only)
+export const GET = apiHandler({ roles: ["ADMIN"] }, async (request) => {
   const { searchParams } = new URL(request.url)
   const status = searchParams.get("status")
+  const pagination = parsePagination(request)
 
-  const where = status ? { status: status as any } : {}
+  const where: Record<string, unknown> = status ? { status } : {}
 
-  const applications = await prisma.partnerApplication.findMany({
-    where,
-    orderBy: { createdAt: "desc" },
-  })
+  const [applications, total] = await Promise.all([
+    prisma.partnerApplication.findMany({
+      where: where as any,
+      orderBy: { createdAt: "desc" },
+      skip: pagination.skip,
+      take: pagination.take,
+    }),
+    prisma.partnerApplication.count({ where: where as any }),
+  ])
 
-  return NextResponse.json(applications)
-}
+  return paginatedResponse(applications, total, pagination)
+})
 
-// POST /api/partners/applications — Soumettre une candidature (public)
-export async function POST(request: NextRequest) {
+// POST — Soumettre une candidature (public)
+export const POST = apiHandler({ public: true }, async (request) => {
   const body = await request.json()
   const parsed = applicationSchema.safeParse(body)
 
@@ -49,7 +50,6 @@ export async function POST(request: NextRequest) {
 
   const { zones, ...data } = parsed.data
 
-  // Vérifier doublon email
   const existing = await prisma.partnerApplication.findFirst({
     where: { contactEmail: data.contactEmail, status: { not: "REJECTED" } },
   })
@@ -69,4 +69,4 @@ export async function POST(request: NextRequest) {
   })
 
   return NextResponse.json(application, { status: 201 })
-}
+})

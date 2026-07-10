@@ -1,8 +1,8 @@
-import { NextRequest, NextResponse } from "next/server"
+import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
-import { getSession } from "@/lib/auth"
 import { z } from "zod"
 import bcrypt from "bcryptjs"
+import { apiHandler } from "@/lib/api-handler"
 
 const reviewSchema = z.object({
   status: z.enum(["UNDER_REVIEW", "INTERVIEW", "APPROVED", "REJECTED"]),
@@ -10,17 +10,8 @@ const reviewSchema = z.object({
   rejectionReason: z.string().optional(),
 })
 
-// GET /api/partners/applications/[id]
-export async function GET(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const session = await getSession()
-  if (!session || session.role !== "ADMIN") {
-    return NextResponse.json({ error: "Non autorisé" }, { status: 403 })
-  }
-
-  const { id } = await params
+export const GET = apiHandler({ roles: ["ADMIN"] }, async (_request, { params }) => {
+  const { id } = params
 
   const application = await prisma.partnerApplication.findUnique({ where: { id } })
   if (!application) {
@@ -28,19 +19,10 @@ export async function GET(
   }
 
   return NextResponse.json(application)
-}
+})
 
-// PATCH /api/partners/applications/[id] — Traiter une candidature
-export async function PATCH(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const session = await getSession()
-  if (!session || session.role !== "ADMIN") {
-    return NextResponse.json({ error: "Non autorisé" }, { status: 403 })
-  }
-
-  const { id } = await params
+export const PATCH = apiHandler({ roles: ["ADMIN"] }, async (request, { session, params }) => {
+  const { id } = params
   const body = await request.json()
   const parsed = reviewSchema.safeParse(body)
 
@@ -53,7 +35,7 @@ export async function PATCH(
     return NextResponse.json({ error: "Candidature introuvable" }, { status: 404 })
   }
 
-  const updateData: any = {
+  const updateData: Record<string, unknown> = {
     status: parsed.data.status,
     reviewedBy: session.id,
     reviewNotes: parsed.data.reviewNotes,
@@ -75,7 +57,6 @@ export async function PATCH(
       },
     })
 
-    // Créer le user MANAGER pour le partenaire
     const tempPassword = Math.random().toString(36).slice(-10)
     const passwordHash = await bcrypt.hash(tempPassword, 12)
 
@@ -89,16 +70,14 @@ export async function PATCH(
       },
     })
 
-    // Créer le plan d'accompagnement avec les étapes par défaut
     const plan = await prisma.accompanimentPlan.create({
       data: {
         organizationId: org.id,
         phase: "ONBOARDING",
-        targetDate: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000), // 3 mois
+        targetDate: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000),
       },
     })
 
-    // Étapes d'accompagnement standard
     const defaultSteps = [
       { title: "Signature convention partenariat", category: "legal", order: 1 },
       { title: "Configuration compte plateforme", category: "onboarding", order: 2 },
@@ -115,25 +94,20 @@ export async function PATCH(
     ]
 
     await prisma.accompanimentStep.createMany({
-      data: defaultSteps.map((step) => ({
-        planId: plan.id,
-        ...step,
-      })),
+      data: defaultSteps.map((step) => ({ planId: plan.id, ...step })),
     })
 
     updateData.organizationId = org.id
     updateData.status = "ACTIVE"
 
-    // TODO: envoyer email de bienvenue avec credentials temporaires
-
     return NextResponse.json({
       application: await prisma.partnerApplication.update({ where: { id }, data: updateData }),
       organization: org,
-      temporaryPassword: tempPassword, // À transmettre de manière sécurisée
+      temporaryPassword: tempPassword,
       message: "Partenaire créé avec succès. Plan d'accompagnement initialisé.",
     })
   }
 
   const updated = await prisma.partnerApplication.update({ where: { id }, data: updateData })
   return NextResponse.json(updated)
-}
+})

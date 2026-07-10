@@ -1,7 +1,7 @@
-import { NextRequest, NextResponse } from "next/server"
+import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
-import { getSession } from "@/lib/auth"
 import { z } from "zod"
+import { apiHandler } from "@/lib/api-handler"
 
 const updateStepSchema = z.object({
   status: z.enum(["TODO", "IN_PROGRESS", "DONE", "SKIPPED"]),
@@ -13,17 +13,8 @@ const updatePlanSchema = z.object({
   targetDate: z.string().optional().transform((s) => (s ? new Date(s) : undefined)),
 })
 
-// GET /api/partners/accompaniment/[id] — Détail plan
-export async function GET(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const session = await getSession()
-  if (!session || session.role !== "ADMIN") {
-    return NextResponse.json({ error: "Non autorisé" }, { status: 403 })
-  }
-
-  const { id } = await params
+export const GET = apiHandler({ roles: ["ADMIN"] }, async (_request, { params }) => {
+  const { id } = params
 
   const plan = await prisma.accompanimentPlan.findUnique({
     where: { id },
@@ -38,19 +29,10 @@ export async function GET(
   }
 
   return NextResponse.json(plan)
-}
+})
 
-// PATCH /api/partners/accompaniment/[id] — Mettre à jour le plan
-export async function PATCH(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const session = await getSession()
-  if (!session || session.role !== "ADMIN") {
-    return NextResponse.json({ error: "Non autorisé" }, { status: 403 })
-  }
-
-  const { id } = await params
+export const PATCH = apiHandler({ roles: ["ADMIN"] }, async (request, { session, params }) => {
+  const { id } = params
   const body = await request.json()
 
   // Mise à jour d'une étape spécifique
@@ -60,7 +42,7 @@ export async function PATCH(
       return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 })
     }
 
-    const updateData: any = { status: parsed.data.status }
+    const updateData: Record<string, unknown> = { status: parsed.data.status }
     if (parsed.data.status === "DONE") {
       updateData.completedAt = new Date()
       updateData.validatedBy = session.id
@@ -101,4 +83,4 @@ export async function PATCH(
   })
 
   return NextResponse.json(updated)
-}
+})

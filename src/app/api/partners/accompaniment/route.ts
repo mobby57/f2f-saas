@@ -1,14 +1,8 @@
-import { NextRequest, NextResponse } from "next/server"
+import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
-import { getSession } from "@/lib/auth"
+import { apiHandler } from "@/lib/api-handler"
 
-// GET /api/partners/accompaniment — Vue globale accompagnement (ADMIN)
-export async function GET(request: NextRequest) {
-  const session = await getSession()
-  if (!session || session.role !== "ADMIN") {
-    return NextResponse.json({ error: "Non autorisé" }, { status: 403 })
-  }
-
+export const GET = apiHandler({ roles: ["ADMIN"] }, async () => {
   const plans = await prisma.accompanimentPlan.findMany({
     include: {
       organization: { select: { id: true, name: true, email: true } },
@@ -17,7 +11,6 @@ export async function GET(request: NextRequest) {
     orderBy: { createdAt: "desc" },
   })
 
-  // Calculer la progression
   const enriched = plans.map((plan) => {
     const total = plan.steps.length
     const done = plan.steps.filter((s) => s.status === "DONE").length
@@ -31,4 +24,4 @@ export async function GET(request: NextRequest) {
   })
 
   return NextResponse.json(enriched)
-}
+})
