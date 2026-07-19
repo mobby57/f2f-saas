@@ -53,8 +53,8 @@ export const POST = apiHandler({ public: true }, async (request) => {
   }
 
   if (!user.passwordHash) {
-    if (process.env.NODE_ENV === "development" && password === "admin") {
-      // OK in dev only
+    if (process.env.NODE_ENV === "development" && process.env.DEV_ADMIN_PASSWORD && password === process.env.DEV_ADMIN_PASSWORD) {
+      // OK in dev only if DEV_ADMIN_PASSWORD is set
     } else {
       return NextResponse.json(
         { error: "Compte non activé. Contactez un administrateur." },
