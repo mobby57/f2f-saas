@@ -68,15 +68,21 @@ export const updateMissionSchema = createMissionSchema.partial()
 
 export const createAdhesionSchema = z.object({
   campaignId: z.string().min(1, "Campaign requis"),
-  recruiterId: z.string().optional(), // Optionnel : injecté depuis la session si absent
+  recruiterId: z.string().optional(),
   donorFirstName: z.string().min(2, "Prénom requis"),
   donorLastName: z.string().min(2, "Nom requis"),
   donorEmail: z.string().email("Email donateur invalide"),
-  donorPhone: z.string().optional(),
+  donorPhone: z.string().min(10, "Téléphone requis (min 10 chiffres)").optional(),
   donorAddress: z.string().optional(),
+  donorStreet: z.string().min(2, "Adresse requise").optional(),
+  donorZip: z.string().min(4, "Code postal requis").optional(),
+  donorCity: z.string().min(2, "Ville requise").optional(),
+  donorCountry: z.string().length(2, "Code pays ISO 2 lettres").default("FR").optional(),
+  donorBirthDate: z.string().min(10, "Date de naissance requise").optional(),
   iban: z.string().min(15, "IBAN invalide").max(34, "IBAN trop long"),
+  bic: z.string().min(8, "BIC requis (8 ou 11 caractères)").max(11, "BIC invalide").optional(),
   monthlyAmount: z.number().positive("Montant doit être positif").min(5, "Minimum 5€"),
-  customFields: z.string().optional(), // JSON string des champs personnalisés
+  customFields: z.string().optional(),
 })
 
 // ─── INVOICES ────────────────────────────────────────────────────────────────────
