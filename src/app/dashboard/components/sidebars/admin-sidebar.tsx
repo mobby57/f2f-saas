@@ -14,6 +14,7 @@ const NAV = [
     { href: "/dashboard/orchestrator/contracts", label: "Contrats ONG", icon: "📄" },
     { href: "/dashboard/orchestrator/contracts/new", label: "Nouveau contrat", icon: "➕" },
     { href: "/dashboard/orchestrator/applications", label: "Candidatures PME", icon: "📋" },
+    { href: "/dashboard/orchestrator/portfolio", label: "Portefeuille PME", icon: "🗂️" },
     { href: "/dashboard/orchestrator/accompaniment", label: "Accompagnement", icon: "🎓" },
     { href: "/dashboard/orchestrator/partners", label: "Réseau partenaires", icon: "🤝" },
   ]},

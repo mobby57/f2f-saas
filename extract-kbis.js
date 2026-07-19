@@ -1,5 +1,5 @@
-const fs = require('fs')
-const PDFParser = require('pdf2json')
+import fs from 'fs'
+import PDFParser from 'pdf2json'
 
 const pdfPath = 'C:\\Users\\moros\\Downloads\\Extrait KBIS - MS conseils (1).pdf'
 

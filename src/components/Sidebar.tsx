@@ -14,6 +14,7 @@ const navItems = [
 const managerItems = [
   { label: "Ma journée", href: "/dashboard/my-day", icon: "☀️" },
   { label: "Performance", href: "/dashboard/performance", icon: "📈" },
+  { label: "Benchmark", href: "/dashboard/manager/benchmark", icon: "🏆" },
 ]
 
 const clientItems = [
@@ -32,6 +33,7 @@ const adminItems = [
   { label: "Candidatures", href: "/dashboard/orchestrator/applications", icon: "📬" },
   { label: "Automation", href: "/dashboard/automation", icon: "⚡" },
   { label: "Simulation", href: "/dashboard/simulation", icon: "🧮" },
+  { label: "Marketplace", href: "/dashboard/admin/marketplace", icon: "🛒" },
 ]
 
 const fieldItems = [

@@ -36,8 +36,11 @@ const TIERS: { tier: RetrocessionTier; minVolume: number; rate: number }[] = [
 /**
  * Déterminer le palier de rétrocession en fonction du volume mensuel
  */
-export function calculateRetrocessionTier(monthlyVolume: number): { tier: RetrocessionTier; rate: number } {
-  for (const t of TIERS) {
+export function calculateRetrocessionTier(
+  monthlyVolume: number,
+  tiers: { tier: RetrocessionTier; minVolume: number; rate: number }[] = TIERS
+): { tier: RetrocessionTier; rate: number } {
+  for (const t of tiers) {
     if (monthlyVolume >= t.minVolume) {
       return { tier: t.tier, rate: t.rate }
     }
@@ -48,15 +51,18 @@ export function calculateRetrocessionTier(monthlyVolume: number): { tier: Retroc
 /**
  * Calculer la rétrocession totale pour un partenaire sur un mois
  */
-export function calculateMonthlyRetrocession(monthlyVolume: number): {
+export function calculateMonthlyRetrocession(
+  monthlyVolume: number,
+  pricePerAdhesion = 260,
+  tiers?: { tier: RetrocessionTier; minVolume: number; rate: number }[]
+): {
   tier: RetrocessionTier
   rate: number
   totalRetrocession: number
   msMargin: number
   pricePerAdhesion: number
 } {
-  const { tier, rate } = calculateRetrocessionTier(monthlyVolume)
-  const pricePerAdhesion = 260 // Prix facturé à l'ONG
+  const { tier, rate } = calculateRetrocessionTier(monthlyVolume, tiers)
   const totalRetrocession = monthlyVolume * rate
   const msMargin = monthlyVolume * (pricePerAdhesion - rate)
 
@@ -67,4 +73,13 @@ export function calculateMonthlyRetrocession(monthlyVolume: number): {
     msMargin,
     pricePerAdhesion,
   }
+}
+
+/**
+ * Charger les paliers depuis les paramètres plateforme (fallback sur constantes).
+ */
+export async function getRetrocessionTiers() {
+  const { getPricingSettings } = await import("./settings.service")
+  const pricing = await getPricingSettings()
+  return pricing.tiers
 }

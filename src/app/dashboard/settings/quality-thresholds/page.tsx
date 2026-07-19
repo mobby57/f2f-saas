@@ -1,67 +1,44 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import type { QualityThresholdSettings } from "@/lib/settings.service"
 
 /**
  * Configuration des seuils qualité — ADMIN
- * 
- * Permet de modifier les seuils de certification, bonus/malus, et alertes
- * sans toucher au code.
  */
 export default function QualityThresholdsPage() {
-  const [thresholds, setThresholds] = useState({
-    // Certification
-    bronze_m3: 70,
-    bronze_audit: 60,
-    bronze_compliance: 80,
-    silver_m3: 78,
-    silver_m6: 65,
-    silver_audit: 70,
-    gold_m6: 75,
-    gold_m12: 60,
-    gold_audit: 80,
-    platinum_m12: 70,
-    platinum_audit: 90,
-    platinum_months: 12,
-
-    // Bonus
-    bonus_m3_threshold: 80,
-    bonus_m3_amount: 10,
-    bonus_m6_threshold: 70,
-    bonus_m6_amount: 15,
-    bonus_m12_threshold: 60,
-    bonus_m12_amount: 20,
-
-    // Malus
-    malus_m1_threshold: 85,
-    malus_m1_amount: 20,
-    malus_m3_threshold: 65,
-    malus_m3_amount: 30,
-    malus_m6_threshold: 55,
-    malus_m6_amount: 50,
-
-    // EWS
-    ews_volume_decline: 25,
-    ews_reject_spike: 10,
-    ews_survival_m1_min: 80,
-    ews_late_entry_max: 20,
-
-    // Attribution
-    max_volume_share: 40,
-    min_cert_for_premium: "GOLD",
-  })
-
+  const [thresholds, setThresholds] = useState<QualityThresholdSettings | null>(null)
   const [saved, setSaved] = useState(false)
+  const [error, setError] = useState("")
 
-  function updateField(key: string, value: number | string) {
-    setThresholds((prev) => ({ ...prev, [key]: value }))
+  useEffect(() => {
+    fetch("/api/settings/quality").then((r) => r.json()).then(setThresholds)
+  }, [])
+
+  function updateField(key: keyof QualityThresholdSettings, value: number | string) {
+    if (!thresholds) return
+    setThresholds((prev) => prev ? { ...prev, [key]: value } : prev)
   }
 
   async function handleSave() {
-    // TODO: sauvegarder via API /api/settings/quality
+    if (!thresholds) return
+    setError("")
+    const res = await fetch("/api/settings/quality", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(thresholds),
+    })
+    if (!res.ok) {
+      const data = await res.json()
+      setError(data.error || "Erreur de sauvegarde")
+      return
+    }
+    setThresholds(await res.json())
     setSaved(true)
     setTimeout(() => setSaved(false), 3000)
   }
+
+  if (!thresholds) return <p className="text-slate-500 text-sm">Chargement…</p>
 
   return (
     <div className="max-w-3xl space-y-8">
@@ -118,7 +95,7 @@ export default function QualityThresholdsPage() {
           <BonusRow label="Malus M3" thresholdKey="malus_m3_threshold" amountKey="malus_m3_amount" thresholds={thresholds} onChange={updateField} isMalus />
           <BonusRow label="Malus M6" thresholdKey="malus_m6_threshold" amountKey="malus_m6_amount" thresholds={thresholds} onChange={updateField} isMalus />
         </div>
-        <p className="text-xs text-slate-400 mt-2">Les malus ne sont pas cumulables — seul le plus sévère s'applique.</p>
+        <p className="text-xs text-slate-400 mt-2">Les malus ne sont pas cumulables — seul le plus sévère s&apos;applique.</p>
       </Section>
 
       {/* EWS */}
@@ -152,6 +129,7 @@ export default function QualityThresholdsPage() {
       </Section>
 
       {/* Save */}
+      {error && <p className="text-sm text-red-600">{error}</p>}
       <div className="flex items-center gap-3 pt-4">
         <button onClick={handleSave} className="px-6 py-2.5 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition">
           Enregistrer les modifications
@@ -189,15 +167,15 @@ function Field({ label, value, unit, onChange }: { label: string; value: number;
 }
 
 function ThresholdGroup({ title, fields, thresholds, onChange }: {
-  title: string; fields: { label: string; key: string; unit: string }[]
-  thresholds: any; onChange: (key: string, value: number) => void
+  title: string; fields: { label: string; key: keyof QualityThresholdSettings; unit: string }[]
+  thresholds: QualityThresholdSettings; onChange: (key: keyof QualityThresholdSettings, value: number) => void
 }) {
   return (
     <div className="p-3 bg-slate-50 rounded-lg">
       <p className="text-xs text-slate-500 font-medium mb-2">{title}</p>
       <div className="space-y-2">
         {fields.map((f) => (
-          <Field key={f.key} label={f.label} value={thresholds[f.key]} unit={f.unit} onChange={(v) => onChange(f.key, v)} />
+          <Field key={f.key} label={f.label} value={thresholds[f.key] as number} unit={f.unit} onChange={(v) => onChange(f.key, v)} />
         ))}
       </div>
     </div>
@@ -205,8 +183,8 @@ function ThresholdGroup({ title, fields, thresholds, onChange }: {
 }
 
 function BonusRow({ label, thresholdKey, amountKey, thresholds, onChange, isMalus }: {
-  label: string; thresholdKey: string; amountKey: string
-  thresholds: any; onChange: (key: string, value: number) => void; isMalus?: boolean
+  label: string; thresholdKey: keyof QualityThresholdSettings; amountKey: keyof QualityThresholdSettings
+  thresholds: QualityThresholdSettings; onChange: (key: keyof QualityThresholdSettings, value: number) => void; isMalus?: boolean
 }) {
   return (
     <div className="flex items-center gap-4 p-3 bg-slate-50 rounded-lg">
