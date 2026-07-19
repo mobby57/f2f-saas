@@ -28,6 +28,7 @@ export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url)
   const campaignId = searchParams.get("campaignId")
   const status = searchParams.get("status")
+  const preview = searchParams.get("preview") === "1"
 
   // Tenant-scoped query
   const where: Record<string, unknown> = {}
@@ -131,7 +132,7 @@ export async function GET(request: NextRequest) {
   return new NextResponse(csvWithBom, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="adhesions-export-${new Date().toISOString().split("T")[0]}.csv"`,
+      "Content-Disposition": `${preview ? "inline" : "attachment"}; filename="adhesions-export-${new Date().toISOString().split("T")[0]}.csv"`,
     },
   })
 }

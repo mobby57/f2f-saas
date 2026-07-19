@@ -65,6 +65,14 @@ export default async function AdhesionsPage({
           </p>
         </div>
         <div className="flex gap-2">
+          <a
+            href="/api/export/adhesions?preview=1"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+          >
+            👁️ Aperçu CSV
+          </a>
           <a href="/api/export/adhesions" download className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors">
             📥 CSV
           </a>

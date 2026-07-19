@@ -37,6 +37,7 @@ export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url)
   const campaignId = searchParams.get("campaignId")
   const format = searchParams.get("format") || "json"
+  const preview = searchParams.get("preview") === "1"
 
   // Calcul de la semaine
   const now = new Date()
@@ -237,7 +238,7 @@ export async function GET(request: NextRequest) {
     return new NextResponse(csv, {
       headers: {
         "Content-Type": "text/csv; charset=utf-8",
-        "Content-Disposition": `attachment; filename="rapport-hebdo-S${week}-${year}.csv"`,
+        "Content-Disposition": `${preview ? "inline" : "attachment"}; filename="rapport-hebdo-S${week}-${year}.csv"`,
       },
     })
   }
