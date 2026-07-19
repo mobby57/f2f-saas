@@ -1,8 +1,8 @@
 import { prisma } from "@/lib/prisma"
 import { getTenantContext } from "@/lib/tenant"
 import { redirect } from "next/navigation"
-import Link from "next/link"
 import { ContestButton } from "./contest-button"
+import { PreviewPdfButton } from "./preview-pdf-button"
 
 /**
  * Page "Mes factures" pour les MANAGER — voir rétrocessions et factures
@@ -103,9 +103,7 @@ export default async function PartnerInvoicesPage() {
                 <td className="px-4 py-3 text-right font-medium text-slate-800">{inv.totalAgency.toLocaleString("fr-FR")} €</td>
                 <td className="px-4 py-3 text-center"><InvBadge status={inv.status} /></td>
                 <td className="px-4 py-3 text-center">
-                  <Link href={`/api/invoices/${inv.id}/pdf`} className="text-blue-600 hover:underline text-xs">
-                    📄 PDF
-                  </Link>
+                  <PreviewPdfButton invoiceId={inv.id} invoiceNumber={inv.number} />
                 </td>
               </tr>
             ))}
