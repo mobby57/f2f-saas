@@ -90,14 +90,6 @@ jobs:
         env:
           AUTH_SECRET: ${{ env.AUTH_SECRET }}
 
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v5
-        with:
-          name: nextjs-build
-          path: .next/
-          retention-days: 3
-          if-no-files-found: error
-
   # ─── Image Docker (GHCR) ───────────────────────────────────────
   container:
     name: Publish Docker image
