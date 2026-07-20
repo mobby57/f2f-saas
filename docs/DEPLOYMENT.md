@@ -72,6 +72,13 @@ DATABASE_URL="libsql://..." npx tsx prisma/seed.ts
 
 ## Option 3 : Docker (auto-hébergement)
 
+Les images publiées par CI sont disponibles dans GitHub Container Registry :
+
+```bash
+docker pull ghcr.io/mobby57/f2f-saas:latest # main
+docker pull ghcr.io/mobby57/f2f-saas:staging # develop
+```
+
 ```bash
 docker build -t f2f-manager .
 docker run -p 3000:3000 \
