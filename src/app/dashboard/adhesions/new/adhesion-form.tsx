@@ -26,7 +26,13 @@ const CORE_MAPPINGS = [
   'donorEmail',
   'donorPhone',
   'donorAddress',
+  'donorStreet',
+  'donorZip',
+  'donorCity',
+  'donorCountry',
+  'donorBirthDate',
   'iban',
+  'bic',
   'monthlyAmount',
 ]
 

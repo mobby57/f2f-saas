@@ -8,6 +8,7 @@ export const GET = apiHandler(
     const { searchParams } = new URL(request.url)
     const campaignId = searchParams.get("campaignId")
     const onlyValidated = searchParams.get("validated") !== "false"
+    const preview = searchParams.get("preview") === "1"
 
     const where: Record<string, unknown> = {}
     if (campaignId) where.campaignId = campaignId
@@ -57,7 +58,7 @@ export const GET = apiHandler(
     return new NextResponse("\uFEFF" + csv, {
       headers: {
         "Content-Type": "text/csv; charset=utf-8",
-        "Content-Disposition": `attachment; filename="iraiser-import-${new Date().toISOString().split("T")[0]}.csv"`,
+        "Content-Disposition": `${preview ? "inline" : "attachment"}; filename="iraiser-import-${new Date().toISOString().split("T")[0]}.csv"`,
       },
     })
   }

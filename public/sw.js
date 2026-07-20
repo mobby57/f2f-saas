@@ -1,7 +1,7 @@
-const CACHE_NAME = "f2f-manager-v2"
+const CACHE_NAME = "f2f-manager-v3"
 const STATIC_ASSETS = ["/offline", "/manifest.json"]
 
-// ─── INSTALL — cache shell ──────────────────────────────────────────────────
+// ─── INSTALL ────────────────────────────────────────────────────────────────
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -10,68 +10,58 @@ self.addEventListener("install", (event) => {
   self.skipWaiting()
 })
 
-// ─── ACTIVATE — clean old caches ────────────────────────────────────────────
+// ─── ACTIVATE ───────────────────────────────────────────────────────────────
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
-      )
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
     )
   )
   self.clients.claim()
 })
 
-// ─── FETCH — network first, fallback to cache, then offline page ────────────
+// ─── FETCH — network first, cache fallback ──────────────────────────────────
 
 self.addEventListener("fetch", (event) => {
   const { request } = event
-
-  // Skip non-GET and API requests
   if (request.method !== "GET") return
   if (request.url.includes("/api/")) return
 
   event.respondWith(
     fetch(request)
       .then((response) => {
-        // Cache successful HTML responses
         if (response.ok && response.headers.get("content-type")?.includes("text/html")) {
-          const clone = response.clone()
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone))
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()))
         }
         return response
       })
-      .catch(() => {
-        // Try cache first
-        return caches.match(request).then((cached) => {
+      .catch(() =>
+        caches.match(request).then((cached) => {
           if (cached) return cached
-          // Fallback to offline page for navigation requests
-          if (request.mode === "navigate") {
-            return caches.match("/offline")
-          }
+          if (request.mode === "navigate") return caches.match("/offline")
           return new Response("Offline", { status: 503 })
         })
-      })
+      )
   )
 })
 
-// ─── BACKGROUND SYNC — sync pending adhesions when back online ──────────────
+// ─── INDEXEDDB HELPERS ──────────────────────────────────────────────────────
 
 const DB_NAME = "f2f-offline"
 const STORE_NAME = "pending-adhesions"
 
 function openDB() {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, 1)
-    request.onupgradeneeded = () => {
-      const db = request.result
+    const req = indexedDB.open(DB_NAME, 1)
+    req.onupgradeneeded = () => {
+      const db = req.result
       if (!db.objectStoreNames.contains(STORE_NAME)) {
         db.createObjectStore(STORE_NAME, { keyPath: "id" })
       }
     }
-    request.onsuccess = () => resolve(request.result)
-    request.onerror = () => reject(request.error)
+    req.onsuccess = () => resolve(req.result)
+    req.onerror = () => reject(req.error)
   })
 }
 
@@ -79,10 +69,9 @@ async function getAllPending() {
   const db = await openDB()
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE_NAME, "readonly")
-    const store = tx.objectStore(STORE_NAME)
-    const request = store.getAll()
-    request.onsuccess = () => resolve(request.result.filter((item) => !item.synced))
-    request.onerror = () => reject(request.error)
+    const req = tx.objectStore(STORE_NAME).getAll()
+    req.onsuccess = () => resolve(req.result.filter((i) => !i.synced))
+    req.onerror = () => reject(req.error)
   })
 }
 
@@ -94,29 +83,24 @@ async function markSynced(id) {
     const getReq = store.get(id)
     getReq.onsuccess = () => {
       const entry = getReq.result
-      if (entry) {
-        entry.synced = true
-        const putReq = store.put(entry)
-        putReq.onsuccess = () => resolve()
-        putReq.onerror = () => reject(putReq.error)
-      } else {
-        resolve()
-      }
+      if (entry) { entry.synced = true; store.put(entry) }
+      resolve()
     }
     getReq.onerror = () => reject(getReq.error)
   })
 }
 
-async function removeSynced(id) {
+async function removeEntry(id) {
   const db = await openDB()
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE_NAME, "readwrite")
-    const store = tx.objectStore(STORE_NAME)
-    const request = store.delete(id)
-    request.onsuccess = () => resolve()
-    request.onerror = () => reject(request.error)
+    const req = tx.objectStore(STORE_NAME).delete(id)
+    req.onsuccess = () => resolve()
+    req.onerror = () => reject(req.error)
   })
 }
+
+// ─── BACKGROUND SYNC ────────────────────────────────────────────────────────
 
 async function syncAdhesions() {
   const pending = await getAllPending()
@@ -130,41 +114,65 @@ async function syncAdhesions() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(entry.data),
       })
-
       if (response.ok) {
-        await removeSynced(entry.id)
+        await removeEntry(entry.id)
         synced++
       } else if (response.status >= 400 && response.status < 500) {
-        // Client error — mark as synced to avoid infinite retry
         await markSynced(entry.id)
         failed++
       }
-      // 5xx errors: leave as pending, will retry on next sync
     } catch {
-      // Network still unreliable — stop trying
       break
     }
   }
 
-  // Notify all clients of sync result
   const clients = await self.clients.matchAll({ type: "window" })
   for (const client of clients) {
-    client.postMessage({
-      type: "SYNC_SUCCESS",
-      synced,
-      failed,
-      remaining: pending.length - synced - failed,
-    })
+    client.postMessage({ type: "SYNC_SUCCESS", synced, failed, remaining: pending.length - synced - failed })
   }
 
-  // If some failed due to network, throw to retry later
-  if (synced + failed < pending.length) {
-    throw new Error("Sync incomplete — will retry")
-  }
+  if (synced + failed < pending.length) throw new Error("Sync incomplete — will retry")
 }
 
 self.addEventListener("sync", (event) => {
-  if (event.tag === "sync-adhesions") {
-    event.waitUntil(syncAdhesions())
-  }
+  if (event.tag === "sync-adhesions") event.waitUntil(syncAdhesions())
+})
+
+// ─── WEB PUSH (VAPID) ───────────────────────────────────────────────────────
+
+self.addEventListener("push", (event) => {
+  if (!event.data) return
+
+  let payload
+  try { payload = event.data.json() } catch { payload = { title: "F2F Manager", body: event.data.text() } }
+
+  const { title = "F2F Manager", body = "", icon = "/icon-192.svg", badge = "/icon-192.svg", url = "/dashboard", tag, data } = payload
+
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body,
+      icon,
+      badge,
+      tag: tag || "f2f-notification",
+      data: { url, ...data },
+      actions: [
+        { action: "open", title: "Ouvrir" },
+        { action: "dismiss", title: "Ignorer" },
+      ],
+    })
+  )
+})
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close()
+  if (event.action === "dismiss") return
+
+  const url = event.notification.data?.url || "/dashboard"
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clients) => {
+      const existing = clients.find((c) => c.url.includes(self.location.origin))
+      if (existing) return existing.focus().then((c) => c.navigate(url))
+      return self.clients.openWindow(url)
+    })
+  )
 })

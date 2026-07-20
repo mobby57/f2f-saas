@@ -18,6 +18,7 @@ export async function GET(request: NextRequest) {
 
   const { searchParams } = new URL(request.url)
   const email = searchParams.get("email")
+  const preview = searchParams.get("preview") === "1"
 
   if (!email) {
     return NextResponse.json({ error: "Paramètre 'email' requis" }, { status: 400 })
@@ -121,7 +122,7 @@ export async function GET(request: NextRequest) {
 
   return NextResponse.json(exportData, {
     headers: {
-      "Content-Disposition": `attachment; filename="rgpd-export-${email.split("@")[0]}.json"`,
+      "Content-Disposition": `${preview ? "inline" : "attachment"}; filename="rgpd-export-${email.split("@")[0]}.json"`,
     },
   })
 }

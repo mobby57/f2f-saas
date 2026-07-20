@@ -9,6 +9,7 @@ export const GET = apiHandler(
     const { id } = params
     const { searchParams } = new URL(request.url)
     const format = searchParams.get("format")
+    const preview = searchParams.get("preview") === "1"
 
     const invoice = await prisma.invoice.findUnique({
       where: { id },
@@ -97,7 +98,7 @@ export const GET = apiHandler(
     return new NextResponse(uint8, {
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename="${invoice.number}.pdf"`,
+        "Content-Disposition": `${preview ? "inline" : "attachment"}; filename="${invoice.number}.pdf"`,
         "Content-Length": String(result.pdf.length),
       },
     })

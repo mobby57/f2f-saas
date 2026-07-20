@@ -14,6 +14,8 @@ export const GET = apiHandler(
     }
 
     const where: Record<string, unknown> = {}
+    const { searchParams } = new URL(request.url)
+    const preview = searchParams.get("preview") === "1"
     if (session.role !== "ADMIN" && session.organizationId) {
       where.organizationId = session.organizationId
     }
@@ -52,7 +54,7 @@ export const GET = apiHandler(
     return new NextResponse("\uFEFF" + csv, {
       headers: {
         "Content-Type": "text/csv; charset=utf-8",
-        "Content-Disposition": `attachment; filename="campaigns-export-${new Date().toISOString().split("T")[0]}.csv"`,
+        "Content-Disposition": `${preview ? "inline" : "attachment"}; filename="campaigns-export-${new Date().toISOString().split("T")[0]}.csv"`,
       },
     })
   }

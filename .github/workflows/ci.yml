@@ -10,8 +10,12 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+  packages: write
+
 env:
-  NODE_VERSION: 22
+  NODE_VERSION: 24
   AUTH_SECRET: ci-test-secret-minimum-32-characters-long
   NEXT_PUBLIC_APP_URL: http://localhost:3000
 
@@ -87,11 +91,49 @@ jobs:
           AUTH_SECRET: ${{ env.AUTH_SECRET }}
 
       - name: Upload build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: nextjs-build
           path: .next/
           retention-days: 3
+          if-no-files-found: error
+
+  # ─── Image Docker (GHCR) ───────────────────────────────────────
+  container:
+    name: Publish Docker image
+    runs-on: ubuntu-latest
+    needs: build
+    if: >
+      github.event_name == 'push' &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') &&
+      needs.build.result == 'success'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract image metadata
+        id: metadata
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=sha,prefix=sha-
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
+            type=raw,value=staging,enable=${{ github.ref == 'refs/heads/develop' }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.metadata.outputs.tags }}
+          labels: ${{ steps.metadata.outputs.labels }}
 
   # ─── Security Audit ────────────────────────────────────────────
   security:
@@ -124,17 +166,15 @@ jobs:
   deploy-staging:
     name: Deploy → Staging
     runs-on: ubuntu-latest
-    needs: build
-    if: github.ref == 'refs/heads/develop' && github.event_name == 'push'
+    needs: [build, container]
+    if: >
+      github.ref == 'refs/heads/develop' &&
+      github.event_name == 'push' &&
+      needs.build.result == 'success' &&
+      needs.container.result == 'success'
     environment: staging
     steps:
       - uses: actions/checkout@v4
-
-      - name: Download build artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: nextjs-build
-          path: .next/
 
       # Décommenter selon le provider:
       # - name: Deploy to Vercel (Preview)
@@ -144,24 +184,22 @@ jobs:
       #     vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
       #     vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
 
-      - name: Staging deployment placeholder
-        run: echo "✅ Staging deployment triggered (configure Vercel/Docker in this step)"
+      - name: Staging image published
+        run: echo "✅ Image available at ghcr.io/${{ github.repository }}:staging"
 
   # ─── Deploy Production (main branch) ──────────────────────────
   deploy-production:
     name: Deploy → Production
     runs-on: ubuntu-latest
-    needs: build
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: [build, container]
+    if: >
+      github.ref == 'refs/heads/main' &&
+      github.event_name == 'push' &&
+      needs.build.result == 'success' &&
+      needs.container.result == 'success'
     environment: production
     steps:
       - uses: actions/checkout@v4
-
-      - name: Download build artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: nextjs-build
-          path: .next/
 
       # - name: Run DB migrations
       #   run: npx prisma migrate deploy
@@ -176,8 +214,8 @@ jobs:
       #     vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
       #     vercel-args: '--prod'
 
-      - name: Production deployment placeholder
-        run: echo "✅ Production deployment triggered (configure Vercel/Docker in this step)"
+      - name: Production image published
+        run: echo "✅ Image available at ghcr.io/${{ github.repository }}:latest"
 
       # - name: Notify on success
       #   if: success()

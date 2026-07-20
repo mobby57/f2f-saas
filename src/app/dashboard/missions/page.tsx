@@ -2,12 +2,12 @@ import { prisma } from "@/lib/prisma"
 import { getSession } from "@/lib/auth"
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { revalidatePath } from "next/cache"
 
 export default async function MissionsPage() {
   const session = await getSession()
   if (!session) redirect("/login")
 
-  // Get current week bounds (Monday to Sunday)
   const now = new Date()
   const dayOfWeek = now.getDay()
   const monday = new Date(now)
@@ -36,17 +36,19 @@ export default async function MissionsPage() {
         _count: { select: { checkins: true } },
       },
     }),
-    prisma.mission.groupBy({
-      by: ["status"],
-      _count: true,
-    }),
+    prisma.mission.groupBy({ by: ["status"], _count: true }),
   ])
 
-  const statusCounts = Object.fromEntries(
-    stats.map((s) => [s.status, s._count])
-  )
+  const statusCounts = Object.fromEntries(stats.map((s) => [s.status, s._count]))
 
-  // Group week missions by day
+  const canAct = session.role === "ADMIN" || session.role === "MANAGER"
+
+  async function completeMission(id: string) {
+    "use server"
+    await prisma.mission.update({ where: { id }, data: { status: "COMPLETED" } })
+    revalidatePath("/dashboard/missions")
+  }
+
   const weekDays = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"]
   const weekByDay = weekDays.map((label, i) => {
     const day = new Date(monday)
@@ -56,73 +58,88 @@ export default async function MissionsPage() {
       label,
       date: day,
       dateStr: dayStr,
-      missions: weekMissions.filter(
-        (m) => new Date(m.date).toISOString().split("T")[0] === dayStr
-      ),
+      missions: weekMissions.filter((m) => new Date(m.date).toISOString().split("T")[0] === dayStr),
     }
   })
 
+  const inProgress = missions.filter((m) => m.status === "IN_PROGRESS")
+
   return (
     <div className="space-y-6">
-      {/* Header */}
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Missions</h1>
           <p className="text-sm text-slate-500 mt-1">
-            Planning terrain et suivi des sorties
+            {inProgress.length > 0 ? (
+              <span className="text-blue-600 font-medium">{inProgress.length} en cours maintenant</span>
+            ) : (
+              "Planning terrain et suivi des sorties"
+            )}
           </p>
         </div>
-        {(session.role === "ADMIN" || session.role === "MANAGER") && (
-          <Link
-            href="/dashboard/missions/new"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
-          >
+        {canAct && (
+          <Link href="/dashboard/missions/new" className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 text-sm font-medium text-white hover:bg-blue-700 transition-colors">
             + Nouvelle mission
           </Link>
         )}
       </div>
 
+      {/* Missions en cours — action rapide */}
+      {canAct && inProgress.length > 0 && (
+        <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
+          <p className="text-sm font-semibold text-blue-800 mb-3">{inProgress.length} mission{inProgress.length > 1 ? "s" : ""} en cours</p>
+          <div className="space-y-2">
+            {inProgress.map((m) => (
+              <div key={m.id} className="flex items-center justify-between bg-white rounded-lg px-4 py-2.5 border border-blue-100">
+                <div>
+                  <p className="text-sm font-medium text-slate-800">{m.location}</p>
+                  <p className="text-xs text-slate-500">{m.team.name} · {m._count.checkins} check-ins</p>
+                </div>
+                <div className="flex gap-2">
+                  <Link href={`/dashboard/missions/${m.id}`} className="px-3 py-1 rounded-md border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50">
+                    Détail
+                  </Link>
+                  <form action={completeMission.bind(null, m.id)}>
+                    <button type="submit" className="px-3 py-1 rounded-md bg-green-600 text-white text-xs font-medium hover:bg-green-700 transition-colors">
+                      ✓ Terminer
+                    </button>
+                  </form>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <StatCard label="Cette semaine" value={weekMissions.length} />
         <StatCard label="Planifiées" value={statusCounts["PLANNED"] || 0} />
-        <StatCard label="En cours" value={statusCounts["IN_PROGRESS"] || 0} color="text-blue-400" />
-        <StatCard label="Terminées" value={statusCounts["COMPLETED"] || 0} color="text-green-400" />
+        <StatCard label="En cours" value={statusCounts["IN_PROGRESS"] || 0} color="text-blue-600" />
+        <StatCard label="Terminées" value={statusCounts["COMPLETED"] || 0} color="text-green-600" />
       </div>
 
-      {/* Weekly planning view */}
-      <div className="border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02] flex items-center justify-between">
-          <h2 className="text-sm font-medium">
+      {/* Planning semaine */}
+      <div className="border border-slate-200 rounded-xl overflow-hidden bg-white">
+        <div className="px-4 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+          <h2 className="text-sm font-semibold text-slate-700">
             Semaine du {monday.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}
           </h2>
           <span className="text-xs text-slate-400">{weekMissions.length} missions</span>
         </div>
-
-        <div className="grid grid-cols-7 divide-x divide-white/5 min-h-[200px]">
+        <div className="grid grid-cols-7 divide-x divide-slate-100 min-h-[160px]">
           {weekByDay.map((day) => {
             const isToday = day.dateStr === now.toISOString().split("T")[0]
             return (
-              <div
-                key={day.dateStr}
-                className={`p-2 ${isToday ? "bg-blue-500/5" : ""}`}
-              >
+              <div key={day.dateStr} className={`p-2 ${isToday ? "bg-blue-50" : ""}`}>
                 <div className="text-center mb-2">
-                  <p className={`text-xs font-medium ${isToday ? "text-blue-400" : "text-slate-500"}`}>
-                    {day.label}
-                  </p>
-                  <p className={`text-sm font-bold ${isToday ? "text-blue-400" : ""}`}>
-                    {day.date.getDate()}
-                  </p>
+                  <p className={`text-xs font-medium ${isToday ? "text-blue-600" : "text-slate-500"}`}>{day.label}</p>
+                  <p className={`text-sm font-bold ${isToday ? "text-blue-600" : "text-slate-700"}`}>{day.date.getDate()}</p>
                 </div>
                 <div className="space-y-1">
                   {day.missions.map((mission) => (
-                    <Link
-                      key={mission.id}
-                      href={`/dashboard/missions/${mission.id}`}
-                      className="block p-1.5 rounded-md bg-white border border-white/5 hover:border-blue-500/30 transition-colors"
-                    >
-                      <p className="text-[10px] font-medium truncate">{mission.location}</p>
+                    <Link key={mission.id} href={`/dashboard/missions/${mission.id}`} className="block p-1.5 rounded-md bg-white border border-slate-200 hover:border-blue-400 transition-colors">
+                      <p className="text-[10px] font-medium text-slate-700 truncate">{mission.location}</p>
                       <p className="text-[9px] text-slate-400 truncate">{mission.team.name}</p>
                       <MissionDot status={mission.status} />
                     </Link>
@@ -134,21 +151,23 @@ export default async function MissionsPage() {
         </div>
       </div>
 
-      {/* All missions table */}
-      <div className="border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
-          <h2 className="text-sm font-medium">Toutes les missions</h2>
+      {/* Toutes les missions */}
+      <div className="border border-slate-200 rounded-xl overflow-hidden bg-white">
+        <div className="px-4 py-3 border-b border-slate-200 bg-slate-50">
+          <h2 className="text-sm font-semibold text-slate-700">Toutes les missions</h2>
         </div>
         {missions.length === 0 ? (
           <div className="p-8 text-center">
             <p className="text-slate-500">Aucune mission planifiée</p>
-            <p className="text-sm text-slate-400 mt-1">
-              Créez votre première mission pour organiser le terrain
-            </p>
+            {canAct && (
+              <Link href="/dashboard/missions/new" className="inline-block mt-3 text-sm text-blue-600 font-medium">
+                Planifier la première →
+              </Link>
+            )}
           </div>
         ) : (
           <table className="w-full text-sm">
-            <thead className="bg-white/[0.02] border-b border-white/5">
+            <thead className="bg-slate-50 border-b border-slate-100">
               <tr>
                 <th className="text-left px-4 py-2 font-medium text-slate-500">Date</th>
                 <th className="text-left px-4 py-2 font-medium text-slate-500">Lieu</th>
@@ -156,36 +175,44 @@ export default async function MissionsPage() {
                 <th className="text-left px-4 py-2 font-medium text-slate-500">Campagne</th>
                 <th className="text-left px-4 py-2 font-medium text-slate-500">Statut</th>
                 <th className="text-right px-4 py-2 font-medium text-slate-500">Check-ins</th>
+                {canAct && <th className="px-4 py-2" />}
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="divide-y divide-slate-100">
               {missions.map((mission) => (
-                <tr key={mission.id} className="hover:bg-white/[0.02] transition-colors">
+                <tr key={mission.id} className="hover:bg-slate-50 transition-colors">
                   <td className="px-4 py-3 text-slate-600">
-                    {new Date(mission.date).toLocaleDateString("fr-FR", {
-                      weekday: "short",
-                      day: "numeric",
-                      month: "short",
-                    })}
+                    {new Date(mission.date).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" })}
                   </td>
                   <td className="px-4 py-3">
-                    <Link
-                      href={`/dashboard/missions/${mission.id}`}
-                      className="font-medium text-slate-800 hover:text-blue-400 transition-colors"
-                    >
+                    <Link href={`/dashboard/missions/${mission.id}`} className="font-medium text-slate-800 hover:text-blue-600 transition-colors">
                       {mission.location}
                     </Link>
                   </td>
                   <td className="px-4 py-3 text-slate-600">{mission.team.name}</td>
                   <td className="px-4 py-3 text-slate-600">{mission.campaign.name}</td>
-                  <td className="px-4 py-3">
-                    <StatusBadge status={mission.status} />
-                  </td>
+                  <td className="px-4 py-3"><StatusBadge status={mission.status} /></td>
                   <td className="px-4 py-3 text-right">
                     <span className={`text-sm ${mission._count.checkins >= mission.capacity ? "text-amber-600 font-medium" : "text-slate-600"}`}>
                       {mission._count.checkins}/{mission.capacity}
                     </span>
                   </td>
+                  {canAct && (
+                    <td className="px-4 py-3 text-right">
+                      {mission.status === "IN_PROGRESS" && (
+                        <form action={completeMission.bind(null, mission.id)}>
+                          <button type="submit" className="px-3 py-1 rounded-md bg-green-600 text-white text-xs font-medium hover:bg-green-700 transition-colors">
+                            ✓ Terminer
+                          </button>
+                        </form>
+                      )}
+                      {mission.status === "PLANNED" && (
+                        <Link href={`/dashboard/missions/${mission.id}`} className="text-xs text-slate-400 hover:text-blue-600">
+                          Détail →
+                        </Link>
+                      )}
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>
@@ -200,17 +227,17 @@ function StatCard({ label, value, color }: { label: string; value: number; color
   return (
     <div className="p-4 rounded-xl border border-slate-200 bg-white">
       <p className="text-xs text-slate-500">{label}</p>
-      <p className={`text-xl font-bold mt-1 ${color || ""}`}>{value}</p>
+      <p className={`text-xl font-bold mt-1 ${color || "text-slate-800"}`}>{value}</p>
     </div>
   )
 }
 
 function StatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
-    PLANNED: "bg-gray-500/10 text-slate-500 border-gray-500/20",
-    IN_PROGRESS: "bg-blue-500/10 text-blue-400 border-blue-500/20",
-    COMPLETED: "bg-green-500/10 text-green-400 border-green-500/20",
-    CANCELLED: "bg-red-500/10 text-red-400 border-red-500/20",
+    PLANNED: "bg-slate-100 text-slate-600 border-slate-200",
+    IN_PROGRESS: "bg-blue-50 text-blue-700 border-blue-200",
+    COMPLETED: "bg-green-50 text-green-700 border-green-200",
+    CANCELLED: "bg-red-50 text-red-600 border-red-200",
   }
   const labels: Record<string, string> = {
     PLANNED: "Planifiée",
@@ -227,10 +254,10 @@ function StatusBadge({ status }: { status: string }) {
 
 function MissionDot({ status }: { status: string }) {
   const colors: Record<string, string> = {
-    PLANNED: "bg-gray-400",
-    IN_PROGRESS: "bg-blue-400",
-    COMPLETED: "bg-green-400",
+    PLANNED: "bg-slate-400",
+    IN_PROGRESS: "bg-blue-500",
+    COMPLETED: "bg-green-500",
     CANCELLED: "bg-red-400",
   }
-  return <div className={`w-1.5 h-1.5 rounded-full mt-1 ${colors[status] || "bg-gray-400"}`} />
+  return <div className={`w-1.5 h-1.5 rounded-full mt-1 ${colors[status] || "bg-slate-400"}`} />
 }

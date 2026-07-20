@@ -3,20 +3,40 @@
   "short_name": "F2F",
   "description": "Plateforme de gestion Face-to-Face fundraising",
   "start_url": "/dashboard",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#f8fafc",
   "theme_color": "#2563eb",
   "orientation": "portrait-primary",
+  "categories": ["business", "productivity"],
+  "lang": "fr",
   "icons": [
+    { "src": "/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "/icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
     {
-      "src": "/icon-192.svg",
-      "sizes": "192x192",
-      "type": "image/svg+xml"
+      "name": "Nouvelle adhésion",
+      "short_name": "Adhésion",
+      "description": "Saisir une nouvelle adhésion terrain",
+      "url": "/dashboard/field/adhesions/new",
+      "icons": [{ "src": "/icon-192.svg", "sizes": "192x192" }]
     },
     {
-      "src": "/icon-512.svg",
-      "sizes": "512x512",
-      "type": "image/svg+xml"
+      "name": "Mes missions",
+      "short_name": "Missions",
+      "description": "Voir les missions du jour",
+      "url": "/dashboard/field/missions",
+      "icons": [{ "src": "/icon-192.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Tableau de bord",
+      "short_name": "Dashboard",
+      "description": "Vue d'ensemble",
+      "url": "/dashboard",
+      "icons": [{ "src": "/icon-192.svg", "sizes": "192x192" }]
     }
-  ]
+  ],
+  "screenshots": [],
+  "prefer_related_applications": false
 }

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { apiHandler } from "@/lib/api-handler"
 import { getTenantContext, tenantWhereByCampaign } from "@/lib/tenant"
+import type { Prisma } from "@prisma/client"
 
 export const GET = apiHandler(
   { roles: ["ADMIN", "MANAGER"] },
@@ -15,6 +16,7 @@ export const GET = apiHandler(
     const startDate = searchParams.get("startDate")
     const endDate = searchParams.get("endDate")
     const campaignId = searchParams.get("campaignId")
+    const preview = searchParams.get("preview") === "1"
 
     if (!startDate || !endDate) {
       return NextResponse.json(
@@ -23,14 +25,14 @@ export const GET = apiHandler(
       )
     }
 
-    const where: Record<string, unknown> = {
+    const where: Prisma.MissionWhereInput = {
       date: { gte: new Date(startDate), lte: new Date(endDate) },
       ...tenantWhereByCampaign(ctx),
     }
     if (campaignId) where.campaignId = campaignId
 
     const missions = await prisma.mission.findMany({
-      where: where as any,
+      where,
       include: {
         checkins: { select: { checkInAt: true, checkOutAt: true, userId: true } },
         campaign: {
@@ -49,7 +51,7 @@ export const GET = apiHandler(
       return new NextResponse("\uFEFF" + headers.join(";"), {
         headers: {
           "Content-Type": "text/csv; charset=utf-8",
-          "Content-Disposition": `attachment; filename="cnff-export-${new Date().toISOString().split("T")[0]}.csv"`,
+          "Content-Disposition": `${preview ? "inline" : "attachment"}; filename="cnff-export-${new Date().toISOString().split("T")[0]}.csv"`,
         },
       })
     }
@@ -83,8 +85,8 @@ export const GET = apiHandler(
       const orgName = mission.campaign.organization?.name || "N/A"
 
       return [
-        orgName, weekNum, (mission as any).region || "Non renseigné",
-        mission.location, (mission as any).missionType,
+        orgName, weekNum, mission.region || "Non renseigné",
+        mission.location, mission.missionType,
         hours.toFixed(2), uniqueRecruiters, nbAdhesions, tauxHoraire.toFixed(2),
       ]
     })
@@ -97,7 +99,7 @@ export const GET = apiHandler(
     return new NextResponse("\uFEFF" + csv, {
       headers: {
         "Content-Type": "text/csv; charset=utf-8",
-        "Content-Disposition": `attachment; filename="cnff-export-${new Date().toISOString().split("T")[0]}.csv"`,
+        "Content-Disposition": `${preview ? "inline" : "attachment"}; filename="cnff-export-${new Date().toISOString().split("T")[0]}.csv"`,
       },
     })
   }

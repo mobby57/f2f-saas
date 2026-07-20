@@ -1,7 +1,8 @@
 import { prisma } from "@/lib/prisma"
 import { getTenantContext } from "@/lib/tenant"
 import { redirect } from "next/navigation"
-import Link from "next/link"
+import { ContestButton } from "./contest-button"
+import { PreviewPdfButton } from "./preview-pdf-button"
 
 /**
  * Page "Mes factures" pour les MANAGER — voir rétrocessions et factures
@@ -63,11 +64,14 @@ export default async function PartnerInvoicesPage() {
                   <p className="text-sm text-slate-700">{formatAdjType(adj.type)} — {adj.period}</p>
                   <p className="text-xs text-slate-400">Survie : {(adj.rateUsed * 100).toFixed(0)}% (seuil : {(adj.thresholdUsed * 100).toFixed(0)}%)</p>
                 </div>
-                <div className="text-right">
+                <div className="text-right flex flex-col items-end gap-1">
                   <p className={`text-sm font-bold ${adj.totalAmount >= 0 ? "text-emerald-600" : "text-red-600"}`}>
                     {adj.totalAmount >= 0 ? "+" : ""}{adj.totalAmount} €
                   </p>
-                  <AdjStatusBadge status={adj.status} />
+                  <div className="flex items-center gap-2">
+                    <AdjStatusBadge status={adj.status} />
+                    {adj.status === "CALCULATED" && <ContestButton adjustmentId={adj.id} />}
+                  </div>
                 </div>
               </div>
             ))}
@@ -99,9 +103,7 @@ export default async function PartnerInvoicesPage() {
                 <td className="px-4 py-3 text-right font-medium text-slate-800">{inv.totalAgency.toLocaleString("fr-FR")} €</td>
                 <td className="px-4 py-3 text-center"><InvBadge status={inv.status} /></td>
                 <td className="px-4 py-3 text-center">
-                  <Link href={`/api/invoices/${inv.id}/pdf`} className="text-blue-600 hover:underline text-xs">
-                    📄 PDF
-                  </Link>
+                  <PreviewPdfButton invoiceId={inv.id} invoiceNumber={inv.number} />
                 </td>
               </tr>
             ))}

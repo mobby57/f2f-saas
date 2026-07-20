@@ -67,6 +67,14 @@ export default async function ClientPortalPage() {
         </div>
         <div className="flex items-center gap-3">
           <a
+            href="/api/export/adhesions?preview=1"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-4 py-2.5 rounded-lg border border-[#e2e8f0] text-sm font-medium text-[#334155] hover:bg-[#f8fafc] transition-colors shadow-sm bg-white"
+          >
+            👁️ Aperçu CSV
+          </a>
+          <a
             href="/api/export/adhesions"
             download
             className="px-4 py-2.5 rounded-lg border border-[#e2e8f0] text-sm font-medium text-[#334155] hover:bg-[#f8fafc] transition-colors shadow-sm bg-white"

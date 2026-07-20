@@ -4,6 +4,7 @@ generator client {
 
 datasource db {
   provider = "sqlite"
+  url      = "file:./prisma/dev.db"
 }
 
 // ─── ORGANISATIONS (MULTI-TENANCY) ─────────────────────────────────────────
@@ -21,10 +22,15 @@ model Organization {
   primaryColor String? // Couleur principale hex (ex: #00b33c)
   accentColor  String? // Couleur secondaire hex (ex: #1a1a2e)
 
+  // Multi-currency / multi-pays
+  currency    String  @default("EUR") // EUR | GBP | CHF | CAD
+  country     String  @default("FR")  // ISO 3166-1 alpha-2
+
   users       User[]
   campaigns   Campaign[]
   teams       Team[]
   invoices    Invoice[]
+  addons      Addon[]
   
   // Relations orchestrateur
   contractAssignments ContractAssignment[]
@@ -199,6 +205,13 @@ model Adhesion {
   validatedAt    DateTime?
   cancelledAt    DateTime?
   cancellationReason String?
+
+  // Champs SEPA complémentaires
+  donorStreet    String?   // Rue (ex: "12 rue de la Paix")
+  donorZip       String?   // Code postal (ex: "75001")
+  donorCity      String?   // Ville (ex: "Paris")
+  donorCountry   String?   @default("FR") // ISO 3166-1 alpha-2
+  bic            String?   // BIC/SWIFT (ex: "BNPAFRPPXXX")
 
   // Tracking attrition
   oneMonthOk     Boolean?
@@ -569,6 +582,7 @@ model AccompanimentPlan {
   // Progression
   steps            AccompanimentStep[]
   overallProgress  Float    @default(0) // 0-100%
+  comments         PlanComment[]
   
   // Mentor
   mentorId         String?  // userId du mentor MS Conseil
@@ -603,6 +617,7 @@ model AccompanimentStep {
   
   // Ressources
   resourceUrl        String?  // Lien vers doc/vidéo/guide
+  documents          StepDocument[]
   
   createdAt          DateTime @default(now())
 }
@@ -612,6 +627,64 @@ enum StepCompletionStatus {
   IN_PROGRESS
   DONE
   SKIPPED
+}
+
+// ─── DOCUMENTS PAR ÉTAPE D'ACCOMPAGNEMENT ───────────────────────────────────
+
+model StepDocument {
+  id          String   @id @default(cuid())
+  stepId      String
+  step        AccompanimentStep @relation(fields: [stepId], references: [id], onDelete: Cascade)
+
+  name        String   // Nom affiché
+  url         String   // URL ou chemin
+  type        String?  // "kbis", "contrat", "attestation", "bilan", "autre"
+  status      DocStatus @default(PENDING)
+  uploadedBy  String?  // userId
+  validatedBy String?  // userId admin
+  validatedAt DateTime?
+  notes       String?
+
+  createdAt   DateTime @default(now())
+}
+
+enum DocStatus {
+  PENDING    // Déposé, en attente de validation
+  VALIDATED  // Validé par l'admin
+  REJECTED   // Refusé
+}
+
+// ─── MESSAGERIE PLAN D'ACCOMPAGNEMENT ───────────────────────────────────────
+
+model PlanComment {
+  id        String   @id @default(cuid())
+  planId    String
+  plan      AccompanimentPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  authorId  String
+  authorName String
+  authorRole String   // "ADMIN" | "MANAGER"
+  body      String
+
+  createdAt DateTime @default(now())
+}
+
+// ─── ADDONS / MARKETPLACE ──────────────────────────────────────────────────
+
+model Addon {
+  id             String   @id @default(cuid())
+  slug           String   // ex: "geo-intelligence", "crm-sync"
+  name           String
+  description    String?
+  price          Float    @default(0)
+  active         Boolean  @default(false)
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([slug, organizationId])
 }
 
 // ─── LEGACY COMPAT (à migrer) ───────────────────────────────────────────────
@@ -795,4 +868,12 @@ model AutomationTrigger {
   
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
+}
+
+// ─── APP SETTINGS (key-value JSON) ──────────────────────────────────────────
+
+model AppSetting {
+  key       String   @id
+  value     String   // JSON
+  updatedAt DateTime @updatedAt
 }
