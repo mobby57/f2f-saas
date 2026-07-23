@@ -116,6 +116,7 @@ jobs:
           path: ${{ env.ARTIFACT_DIR }}/
           retention-days: 3
           if-no-files-found: error
+          include-hidden-files: true
 
   # ─── Image Docker (GHCR) ───────────────────────────────────────
   container:
