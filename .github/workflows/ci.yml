@@ -90,6 +90,26 @@ jobs:
         env:
           AUTH_SECRET: ${{ env.AUTH_SECRET }}
 
+      - name: Select artifact directory
+        shell: bash
+        run: |
+          if [ -d ".next" ]; then
+            echo "ARTIFACT_DIR=.next" >> "$GITHUB_ENV"
+          elif [ -d "out" ]; then
+            echo "ARTIFACT_DIR=out" >> "$GITHUB_ENV"
+          else
+            echo "No Next.js output found (.next or out)"
+            exit 1
+          fi
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v5
+        with:
+          name: nextjs-build
+          path: ${{ env.ARTIFACT_DIR }}/
+          retention-days: 3
+          if-no-files-found: error
+
   # ─── Image Docker (GHCR) ───────────────────────────────────────
   container:
     name: Publish Docker image
