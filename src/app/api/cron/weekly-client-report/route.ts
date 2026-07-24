@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { sendEmail } from "@/lib/email"
+import { cronGuard } from "@/lib/cron-guard"
 
 /**
  * GET /api/cron/weekly-client-report
@@ -13,14 +14,11 @@ import { sendEmail } from "@/lib/email"
  * - Génère un résumé textuel
  * - Envoie par email au contact CLIENT de l'organisation
  *
- * Sécurité : vérifie le header x-cron-secret.
+ * Sécurité : vérifie le CRON_SECRET via cronGuard.
  */
 export async function GET(request: Request) {
-  // Vérification du secret cron
-  const cronSecret = request.headers.get("x-cron-secret")
-  if (cronSecret !== process.env.CRON_SECRET && process.env.NODE_ENV === "production") {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-  }
+  const denied = cronGuard(request)
+  if (denied) return denied
 
   const now = new Date()
   // Semaine précédente

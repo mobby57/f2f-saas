@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { getSession } from "@/lib/auth"
+import { prisma } from "@/lib/prisma"
 import { generateProjectTransparency, generateMarketInsights, evaluatePartnerAutonomy } from "@/lib/transparency.service"
 
 /**
@@ -23,6 +24,16 @@ export async function GET(request: NextRequest) {
     case "project": {
       const contractId = searchParams.get("contractId")
       if (!contractId) return NextResponse.json({ error: "contractId requis" }, { status: 400 })
+
+      // Tenant isolation: verify the caller has access to this contract
+      if (session.role !== "ADMIN") {
+        const assignment = await prisma.contractAssignment.findFirst({
+          where: { contractId, organizationId: session.organizationId! },
+        })
+        if (!assignment) {
+          return NextResponse.json({ error: "Accès refusé à ce contrat" }, { status: 403 })
+        }
+      }
 
       // Déterminer la perspective selon le rôle
       const perspective = session.role === "CLIENT" ? "ONG"

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { scanAllDonorsRisk, triggerEngageRetain } from "@/lib/donor-retention.service"
+import { cronGuard } from "@/lib/cron-guard"
 
 /**
  * GET /api/cron/donor-retention — Scanner les donateurs à risque et déclencher Engage & Retain
@@ -12,7 +13,9 @@ import { scanAllDonorsRisk, triggerEngageRetain } from "@/lib/donor-retention.se
  * 3. Pour chaque AT_RISK → séquence standard (email impact + SMS + appel à J+7)
  * 4. Pour chaque WATCH → email impact léger
  */
-export async function GET() {
+export async function GET(request: Request) {
+  const denied = cronGuard(request)
+  if (denied) return denied
   const scan = await scanAllDonorsRisk()
 
   let actionsTriggered = 0

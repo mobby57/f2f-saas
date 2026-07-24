@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { generateMonthlyPartnerReport, generateNetworkReport } from "@/lib/reporting.service"
 import { sendNotification } from "@/lib/notifications.service"
+import { cronGuard } from "@/lib/cron-guard"
 
 /**
  * GET /api/cron/monthly-reports — Génération et envoi des rapports mensuels
@@ -13,7 +14,9 @@ import { sendNotification } from "@/lib/notifications.service"
  * 2. Rapport qualité par partenaire (pour chaque Manager)
  * 3. Notification à chaque destinataire
  */
-export async function GET() {
+export async function GET(request: Request) {
+  const denied = cronGuard(request)
+  if (denied) return denied
   const now = new Date()
   const lastMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1)
   const period = `${lastMonth.getFullYear()}-${String(lastMonth.getMonth() + 1).padStart(2, "0")}`

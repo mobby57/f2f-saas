@@ -24,9 +24,14 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Paramètre 'email' requis" }, { status: 400 })
   }
 
-  // Rechercher toutes les adhésions de ce donateur
+  // Rechercher toutes les adhésions de ce donateur — tenant-scoped
+  const where: Record<string, unknown> = { donorEmail: email }
+  if (session.role !== "ADMIN" && session.organizationId) {
+    where.campaign = { organizationId: session.organizationId }
+  }
+
   const adhesions = await prisma.adhesion.findMany({
-    where: { donorEmail: email },
+    where,
     include: {
       campaign: { select: { name: true, client: true } },
       recruiter: { select: { name: true } },

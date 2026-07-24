@@ -3,15 +3,15 @@ import { compare } from "bcryptjs"
 import { prisma } from "@/lib/prisma"
 import { createToken, SessionUser } from "@/lib/auth"
 import { loginSchema, validate } from "@/lib/validations"
-import { checkRateLimit, RATE_LIMITS, getClientId } from "@/lib/rateLimit"
+import { checkRateLimitAsync, checkRateLimit, RATE_LIMITS, getClientId } from "@/lib/rateLimit"
 import { audit, auditFromRequest, AuditActions } from "@/lib/audit"
 import { logger } from "@/lib/logger"
 import { apiHandler } from "@/lib/api-handler"
 
 export const POST = apiHandler({ public: true }, async (request) => {
-  // Rate limiting — protect against brute force
+  // Rate limiting — protect against brute force (per IP)
   const clientId = getClientId(request)
-  const rl = checkRateLimit(`auth:${clientId}`, RATE_LIMITS.auth)
+  const rl = await checkRateLimitAsync(`auth:${clientId}`, RATE_LIMITS.auth)
   if (!rl.allowed) {
     return NextResponse.json(
       { error: "Trop de tentatives. Réessayez dans 1 minute." },
@@ -28,6 +28,16 @@ export const POST = apiHandler({ public: true }, async (request) => {
 
   const { email, password } = validation.data
 
+  // Account-level rate limiting (5 failed attempts per 15 min per email)
+  const accountRl = checkRateLimit(`auth-account:${email.toLowerCase()}`, { limit: 5, windowSeconds: 900 })
+  if (!accountRl.allowed) {
+    logger.warn({ email, ip: clientId }, "Account locked out due to too many failed attempts")
+    return NextResponse.json(
+      { error: "Compte temporairement verrouillé. Réessayez dans 15 minutes." },
+      { status: 429, headers: { "Retry-After": String(Math.ceil((accountRl.resetAt - Date.now()) / 1000)) } }
+    )
+  }
+
   const user = await prisma.user.findUnique({
     where: { email },
     select: {
@@ -42,18 +52,22 @@ export const POST = apiHandler({ public: true }, async (request) => {
 
   if (!user) {
     const ctx = auditFromRequest(request, null)
-    await audit({ ...ctx, userEmail: email }, {
+    await audit(ctx, {
       action: AuditActions.LOGIN_FAILED,
       resource: "user",
-      details: { reason: "user_not_found", email },
+      details: { reason: "user_not_found" },
       status: "FAILURE",
     })
-    logger.warn({ email, ip: ctx.ipAddress }, "Login failed: user not found")
+    logger.warn({ ip: ctx.ipAddress }, "Login failed: user not found")
     return NextResponse.json({ error: "Identifiants invalides" }, { status: 401 })
   }
 
   if (!user.passwordHash) {
-    if (process.env.NODE_ENV === "development" && process.env.DEV_ADMIN_PASSWORD && password === process.env.DEV_ADMIN_PASSWORD) {
+    if (
+      process.env.NODE_ENV === "development" &&
+      process.env.DEV_ADMIN_PASSWORD &&
+      password === process.env.DEV_ADMIN_PASSWORD
+    ) {
       // OK in dev only if DEV_ADMIN_PASSWORD is set
     } else {
       return NextResponse.json(
@@ -65,14 +79,17 @@ export const POST = apiHandler({ public: true }, async (request) => {
     const valid = await compare(password, user.passwordHash)
     if (!valid) {
       const ctx = auditFromRequest(request, null)
-      await audit({ ...ctx, userId: user.id, userEmail: email }, {
-        action: AuditActions.LOGIN_FAILED,
-        resource: "user",
-        resourceId: user.id,
-        details: { reason: "invalid_password" },
-        status: "FAILURE",
-      })
-      logger.warn({ email, userId: user.id, ip: ctx.ipAddress }, "Login failed: invalid password")
+      await audit(
+        { ...ctx, userId: user.id },
+        {
+          action: AuditActions.LOGIN_FAILED,
+          resource: "user",
+          resourceId: user.id,
+          details: { reason: "invalid_password" },
+          status: "FAILURE",
+        }
+      )
+      logger.warn({ userId: user.id, ip: ctx.ipAddress }, "Login failed: invalid password")
       return NextResponse.json({ error: "Identifiants invalides" }, { status: 401 })
     }
   }
@@ -93,7 +110,7 @@ export const POST = apiHandler({ public: true }, async (request) => {
     resource: "user",
     resourceId: user.id,
   })
-  logger.info({ userId: user.id, email, role: user.role }, "Login successful")
+  logger.info({ userId: user.id, role: user.role }, "Login successful")
 
   const response = NextResponse.json({ user: sessionUser })
   response.cookies.set("f2f-token", token, {

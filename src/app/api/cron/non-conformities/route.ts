@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { autoDetectNonConformities, checkAndEscalateNCs } from "@/lib/non-conformity.service"
+import { cronGuard } from "@/lib/cron-guard"
 
 /**
  * GET /api/cron/non-conformities — Détection et escalade des non-conformités
@@ -11,7 +12,9 @@ import { autoDetectNonConformities, checkAndEscalateNCs } from "@/lib/non-confor
  * 2. Escalade les NC dont le SLA est dépassé (MINOR→MAJOR→SEVERE→CRITICAL)
  * 3. Suspend les attributions si escalade vers CRITICAL
  */
-export async function GET() {
+export async function GET(request: Request) {
+  const denied = cronGuard(request)
+  if (denied) return denied
   // 1. Détection automatique
   const detected = await autoDetectNonConformities()
 

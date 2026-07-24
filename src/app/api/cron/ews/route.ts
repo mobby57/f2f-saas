@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { runEarlyWarningSystem } from "@/lib/ews.service"
+import { cronGuard } from "@/lib/cron-guard"
 
 /**
  * GET /api/cron/ews — Early Warning System
@@ -8,7 +9,9 @@ import { runEarlyWarningSystem } from "@/lib/ews.service"
  * Analyse les tendances de chaque partenaire sur 4 semaines glissantes.
  * Génère des alertes WARNING → ESCALATION → CRITICAL avec escalade automatique.
  */
-export async function GET() {
+export async function GET(request: Request) {
+  const denied = cronGuard(request)
+  if (denied) return denied
   const reports = await runEarlyWarningSystem()
 
   const warnings = reports.filter((r) => r.alertLevel === "WARNING")

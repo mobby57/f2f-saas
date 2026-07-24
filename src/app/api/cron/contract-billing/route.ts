@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { generateAllContractsBilling } from "@/lib/billing/contract-billing.service"
 import { NetworkNotifications } from "@/lib/notifications.service"
+import { cronGuard } from "@/lib/cron-guard"
 
 /**
  * GET /api/cron/contract-billing — Facturation mensuelle de tous les contrats actifs
@@ -12,7 +13,9 @@ import { NetworkNotifications } from "@/lib/notifications.service"
  * 
  * Puis notifie chaque PME de sa rétrocession.
  */
-export async function GET() {
+export async function GET(request: Request) {
+  const denied = cronGuard(request)
+  if (denied) return denied
   // Mois précédent (on facture M-1)
   const now = new Date()
   const lastMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1)

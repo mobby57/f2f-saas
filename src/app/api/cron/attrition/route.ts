@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { runAttritionCheck } from "@/lib/quality.service"
+import { cronGuard } from "@/lib/cron-guard"
 
 /**
  * GET /api/cron/attrition
@@ -10,13 +11,8 @@ import { runAttritionCheck } from "@/lib/quality.service"
  * Sécurisé par un token CRON_SECRET en header.
  */
 export async function GET(request: Request) {
-  // Vérification sécurité cron
-  const authHeader = request.headers.get("authorization")
-  const cronSecret = process.env.CRON_SECRET
-
-  if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
-    return NextResponse.json({ error: "Non autorisé" }, { status: 401 })
-  }
+  const denied = cronGuard(request)
+  if (denied) return denied
 
   try {
     const result = await runAttritionCheck()

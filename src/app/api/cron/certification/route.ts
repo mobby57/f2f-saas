@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { NetworkNotifications } from "@/lib/notifications.service"
+import { cronGuard } from "@/lib/cron-guard"
 
 /**
  * GET /api/cron/certification — Réévaluer les certifications de tous les partenaires
@@ -13,7 +14,9 @@ import { NetworkNotifications } from "@/lib/notifications.service"
  * - GOLD    : Survie M6 ≥ 75%, M12 ≥ 60%, Audit ≥ 80
  * - PLATINUM: Survie M12 ≥ 70%, Audit ≥ 90, 12+ mois ancienneté
  */
-export async function GET() {
+export async function GET(request: Request) {
+  const denied = cronGuard(request)
+  if (denied) return denied
   const results: {
     org: string
     previousLevel: string | null
@@ -45,7 +48,7 @@ export async function GET() {
   const currentCerts = await prisma.certification.findMany({
     orderBy: { evaluatedAt: "desc" },
   })
-  const certByOrg = new Map<string, any>()
+  const certByOrg = new Map<string, typeof currentCerts[number]>()
   for (const cert of currentCerts) {
     if (!certByOrg.has(cert.organizationId)) {
       certByOrg.set(cert.organizationId, cert)
@@ -119,8 +122,8 @@ export async function GET() {
     await prisma.certification.create({
       data: {
         organizationId: org.id,
-        level: newLevel as any,
-        previousLevel: previousLevel as any,
+        level: newLevel as "BRONZE" | "SILVER" | "GOLD" | "PLATINUM",
+        previousLevel: previousLevel as "BRONZE" | "SILVER" | "GOLD" | "PLATINUM" | null,
         survivalM3,
         survivalM6,
         survivalM12,

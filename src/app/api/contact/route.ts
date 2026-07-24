@@ -1,24 +1,34 @@
 import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { z } from "zod"
+import { checkRateLimit, getClientId } from "@/lib/rateLimit"
 
 const contactSchema = z.object({
-  organizationName: z.string().min(2),
-  contactName: z.string().min(2),
+  organizationName: z.string().min(2).max(200),
+  contactName: z.string().min(2).max(100),
   email: z.string().email(),
-  phone: z.string().optional(),
-  annualDonors: z.string().optional(),
-  currentProvider: z.string().optional(),
-  message: z.string().optional(),
+  phone: z.string().max(30).optional(),
+  annualDonors: z.string().max(50).optional(),
+  currentProvider: z.string().max(200).optional(),
+  message: z.string().max(2000).optional(),
 })
 
 /**
  * POST /api/contact — Recevoir une demande de contact ONG
  * 
- * Public (pas d'auth requise).
+ * Public (pas d'auth requise). Rate-limited à 5 req/min par IP.
  * Stocke la demande dans AuditLog pour traitement par l'admin.
  */
 export async function POST(request: NextRequest) {
+  // Rate limiting — prevent spam/abuse
+  const clientId = getClientId(request)
+  const rl = checkRateLimit(`contact:${clientId}`, { limit: 5, windowSeconds: 300 })
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Trop de demandes. Réessayez dans quelques minutes." },
+      { status: 429, headers: { "Retry-After": String(Math.ceil((rl.resetAt - Date.now()) / 1000)) } }
+    )
+  }
   const body = await request.json()
   const parsed = contactSchema.safeParse(body)
 

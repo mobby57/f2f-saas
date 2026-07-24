@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { sendMissionReminder } from "@/lib/email"
+import { cronGuard } from "@/lib/cron-guard"
 
 /**
  * GET /api/cron/mission-reminders
@@ -11,12 +12,8 @@ import { sendMissionReminder } from "@/lib/email"
  * Sécurisé par CRON_SECRET
  */
 export async function GET(request: Request) {
-  const authHeader = request.headers.get("authorization")
-  const cronSecret = process.env.CRON_SECRET
-
-  if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
-    return NextResponse.json({ error: "Non autorisé" }, { status: 401 })
-  }
+  const denied = cronGuard(request)
+  if (denied) return denied
 
   // Demain
   const tomorrow = new Date()

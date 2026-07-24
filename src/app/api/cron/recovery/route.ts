@@ -1,17 +1,23 @@
-import { NextResponse } from "next/server"
+import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { startRecoverySequence, markLost } from "@/lib/recovery.service"
+import { logger } from "@/lib/logger"
+import { hasValidCronSecret } from "@/lib/webhook-auth"
 
 /**
  * GET /api/cron/recovery — Traitement des donateurs en échec de prélèvement
- * 
+ *
  * À exécuter quotidiennement.
- * 
+ *
  * Actions :
  * 1. Détecter les adhésions en échec sans séquence de récupération → démarrer
  * 2. Marquer comme LOST les séquences de récupération > 21 jours sans résultat
  */
-export async function GET() {
+export async function GET(request: NextRequest) {
+  if (!hasValidCronSecret(request)) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+  }
+
   let started = 0
   let markedLost = 0
 
@@ -35,8 +41,8 @@ export async function GET() {
       try {
         await startRecoverySequence(onb.adhesionId)
         started++
-      } catch {
-        // Skip si erreur
+      } catch (error) {
+        logger.error({ error, adhesionId: onb.adhesionId }, "Failed to start recovery sequence")
       }
     }
   }
@@ -64,8 +70,8 @@ export async function GET() {
       try {
         await markLost(onb.adhesionId)
         markedLost++
-      } catch {
-        // Skip
+      } catch (error) {
+        logger.error({ error, adhesionId: onb.adhesionId }, "Failed to mark stale recovery as lost")
       }
     }
   }

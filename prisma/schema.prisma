@@ -21,6 +21,7 @@ model Organization {
   logoUrl     String?  // URL du logo (ex: /uploads/greenpeace-logo.svg)
   primaryColor String? // Couleur principale hex (ex: #00b33c)
   accentColor  String? // Couleur secondaire hex (ex: #1a1a2e)
+  allowedFormFieldIds String? // JSON : catalogue de champs activés par MS Conseil
 
   // Multi-currency / multi-pays
   currency    String  @default("EUR") // EUR | GBP | CHF | CAD
@@ -63,6 +64,9 @@ model User {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([organizationId])
+  @@index([teamId])
 }
 
 enum Role {
@@ -87,6 +91,8 @@ model Team {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([organizationId])
 }
 
 // ─── CAMPAIGNS ──────────────────────────────────────────────────────────────
@@ -111,6 +117,9 @@ model Campaign {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([organizationId])
+  @@index([status])
 }
 
 enum CampaignStatus {
@@ -143,6 +152,11 @@ model Mission {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([campaignId])
+  @@index([teamId])
+  @@index([status])
+  @@index([date])
 }
 
 enum MissionType {
@@ -227,9 +241,34 @@ model Adhesion {
 
   // Onboarding
   onboarding     DonorOnboarding?
+  evidence       AdhesionEvidence?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([campaignId])
+  @@index([recruiterId])
+  @@index([status])
+  @@index([donorEmail])
+  @@index([createdAt])
+}
+
+// Immutable evidence captured at the time the donor signs a bulletin.
+// The association remains responsible for supplying the legally approved text.
+model AdhesionEvidence {
+  id                  String   @id @default(cuid())
+  adhesionId          String   @unique
+  adhesion            Adhesion @relation(fields: [adhesionId], references: [id], onDelete: Restrict)
+  templateId          String?
+  templateVersionHash String
+  legalTextSnapshot   String
+  consentSnapshot     String
+  signatureDataUrl    String
+  signatureHash       String
+  signedAt            DateTime @default(now())
+  donorCopySentAt     DateTime?
+  clientCopySentAt    DateTime?
+  createdAt           DateTime @default(now())
 }
 
 enum AdhesionStatus {
@@ -268,6 +307,9 @@ model Invoice {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([organizationId])
+  @@index([status])
 }
 
 enum InvoiceType {
@@ -506,6 +548,10 @@ model ContractAssignment {
   
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
+
+  @@index([contractId])
+  @@index([organizationId])
+  @@index([status])
 }
 
 enum AssignmentStatus {
@@ -590,6 +636,8 @@ model AccompanimentPlan {
   
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
+
+  @@index([organizationId])
 }
 
 enum AccompanimentPhase {
@@ -734,6 +782,8 @@ model Certification {
   
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([organizationId])
 }
 
 enum CertificationLevel {
@@ -765,6 +815,10 @@ model QualityAdjustment {
   appliedAt        DateTime?
   
   createdAt DateTime @default(now())
+
+  @@index([organizationId])
+  @@index([status])
+  @@index([period])
 }
 
 enum AdjustmentType {
@@ -813,6 +867,11 @@ model AuditLog {
   errorMessage   String?
   
   createdAt      DateTime @default(now())
+
+  @@index([userId])
+  @@index([organizationId])
+  @@index([action])
+  @@index([createdAt])
 }
 
 enum AuditStatus {

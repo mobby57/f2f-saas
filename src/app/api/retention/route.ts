@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { getSession } from "@/lib/auth"
+import { prisma } from "@/lib/prisma"
 import {
   scanAllDonorsRisk,
   calculateDonorRiskScore,
@@ -9,6 +10,21 @@ import {
   identifyUpgradeCandidates,
   generateImpactReport,
 } from "@/lib/donor-retention.service"
+
+/**
+ * Verify that an adhesion belongs to the caller's organization.
+ * Returns the adhesion if accessible, or null.
+ */
+async function verifyAdhesionAccess(adhesionId: string, session: { role: string; organizationId: string | null }) {
+  const adhesion = await prisma.adhesion.findUnique({
+    where: { id: adhesionId },
+    select: { id: true, campaign: { select: { organizationId: true } } },
+  })
+  if (!adhesion) return null
+  if (session.role === "ADMIN") return adhesion
+  if (adhesion.campaign.organizationId !== session.organizationId) return null
+  return adhesion
+}
 
 /**
  * GET /api/retention — Dashboard de rétention donateur
@@ -39,6 +55,9 @@ export async function GET(request: NextRequest) {
 
     case "risk": {
       if (!id) return NextResponse.json({ error: "id requis" }, { status: 400 })
+      // Tenant isolation: verify adhesion belongs to caller's org
+      const adhesion = await verifyAdhesionAccess(id, session)
+      if (!adhesion) return NextResponse.json({ error: "Adhésion introuvable ou accès refusé" }, { status: 403 })
       const risk = await calculateDonorRiskScore(id)
       return NextResponse.json(risk)
     }
@@ -50,6 +69,9 @@ export async function GET(request: NextRequest) {
 
     case "impact": {
       if (!id) return NextResponse.json({ error: "id requis" }, { status: 400 })
+      // Tenant isolation: verify adhesion belongs to caller's org
+      const adhesion = await verifyAdhesionAccess(id, session)
+      if (!adhesion) return NextResponse.json({ error: "Adhésion introuvable ou accès refusé" }, { status: 403 })
       const report = await generateImpactReport(id)
       return NextResponse.json(report)
     }
@@ -77,11 +99,19 @@ export async function POST(request: NextRequest) {
 
   switch (body.action) {
     case "engage": {
+      if (!body.adhesionId) return NextResponse.json({ error: "adhesionId requis" }, { status: 400 })
+      // Tenant isolation: verify adhesion belongs to caller's org
+      const adhesion = await verifyAdhesionAccess(body.adhesionId, session)
+      if (!adhesion) return NextResponse.json({ error: "Adhésion introuvable ou accès refusé" }, { status: 403 })
       const actions = await triggerEngageRetain(body.adhesionId, body.riskLevel)
       return NextResponse.json({ success: true, actions: actions.length })
     }
 
     case "downgrade": {
+      if (!body.adhesionId) return NextResponse.json({ error: "adhesionId requis" }, { status: 400 })
+      // Tenant isolation: verify adhesion belongs to caller's org
+      const adhesion = await verifyAdhesionAccess(body.adhesionId, session)
+      if (!adhesion) return NextResponse.json({ error: "Adhésion introuvable ou accès refusé" }, { status: 403 })
       await applyDowngrade(body.adhesionId, body.newAmount)
       return NextResponse.json({ success: true, message: "Downgrade appliqué" })
     }

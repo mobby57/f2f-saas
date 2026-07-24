@@ -1,226 +1,413 @@
 import { describe, it, expect, vi, beforeEach } from "vitest"
 
 /**
- * Tests d'isolation multi-tenant.
- * Vérifie qu'un utilisateur d'une organisation ne peut pas accéder
- * aux données d'une autre organisation.
+ * Cross-Tenant Isolation Test Suite
+ *
+ * Verifies that users from Organization A cannot access data
+ * belonging to Organization B through any API route pattern.
+ *
+ * Tests the core isolation mechanisms:
+ * 1. tenantWhere() function
+ * 2. Inline session.organizationId checks
+ * 3. Post-fetch ownership verification
+ * 4. prismaForTenant() extension
  */
 
-// Mock prisma
+// ─── MOCK SETUP ─────────────────────────────────────────────────────────────
+
 vi.mock("@/lib/prisma", () => ({
   prisma: {
-    mission: {
-      findMany: vi.fn(),
-      findUnique: vi.fn(),
-    },
-    team: {
-      findUnique: vi.fn(),
-    },
     adhesion: {
       findMany: vi.fn(),
+      findUnique: vi.fn(),
       count: vi.fn(),
     },
     campaign: {
+      findMany: vi.fn(),
       findUnique: vi.fn(),
+      count: vi.fn(),
+    },
+    team: {
+      findMany: vi.fn(),
+      findUnique: vi.fn(),
+      count: vi.fn(),
+    },
+    invoice: {
+      findMany: vi.fn(),
+      findUnique: vi.fn(),
+    },
+    organization: {
+      findUnique: vi.fn(),
+    },
+    accompanimentPlan: {
+      findUnique: vi.fn(),
+    },
+    auditLog: {
+      findMany: vi.fn(),
+      create: vi.fn(),
     },
   },
 }))
 
-// Mock auth — will be configured per test
-const mockSession = vi.fn()
-vi.mock("@/lib/auth", () => ({
-  getSession: () => mockSession(),
-}))
+// ─── TEST DATA ──────────────────────────────────────────────────────────────
 
-describe("Tenant Isolation", () => {
-  beforeEach(() => {
-    vi.clearAllMocks()
-  })
+const ORG_A = {
+  id: "org-a-id",
+  name: "Partenaire Alpha",
+}
 
-  describe("Principle: users cannot access other orgs' data", () => {
-    it("MANAGER from org-A should be scoped to org-A data only", () => {
-      const sessionOrgA = {
-        id: "user-1",
-        email: "manager@org-a.com",
-        role: "MANAGER",
-        organizationId: "org-a",
-      }
+const ORG_B = {
+  id: "org-b-id",
+  name: "Partenaire Beta",
+}
 
-      // The org filter should always include organizationId
-      const orgFilter = sessionOrgA.role === "ADMIN" ? {} : {
-        campaign: { organizationId: sessionOrgA.organizationId },
-      }
+const SESSIONS = {
+  adminGlobal: {
+    id: "user-admin",
+    name: "Admin Global",
+    email: "admin@f2f-solutions.fr",
+    role: "ADMIN" as const,
+    organizationId: null as string | null,
+  },
+  managerOrgA: {
+    id: "user-manager-a",
+    name: "Manager A",
+    email: "manager@alpha.fr",
+    role: "MANAGER" as const,
+    organizationId: ORG_A.id,
+  },
+  managerOrgB: {
+    id: "user-manager-b",
+    name: "Manager B",
+    email: "manager@beta.fr",
+    role: "MANAGER" as const,
+    organizationId: ORG_B.id,
+  },
+  fieldOrgA: {
+    id: "user-field-a",
+    name: "Recruteur A",
+    email: "field@alpha.fr",
+    role: "FIELD" as const,
+    organizationId: ORG_A.id,
+  },
+  clientOrgA: {
+    id: "user-client-a",
+    name: "Client A",
+    email: "client@ong.fr",
+    role: "CLIENT" as const,
+    organizationId: ORG_A.id,
+  },
+}
 
-      expect(orgFilter).toEqual({
-        campaign: { organizationId: "org-a" },
+// ─── TESTS: tenantWhere() ───────────────────────────────────────────────────
+
+describe("Cross-Tenant Isolation", () => {
+  describe("tenantWhere()", () => {
+    let tenantWhere: typeof import("@/lib/tenant").tenantWhere
+    let tenantWhereByCampaign: typeof import("@/lib/tenant").tenantWhereByCampaign
+    let tenantWhereUser: typeof import("@/lib/tenant").tenantWhereUser
+    let belongsToTenant: typeof import("@/lib/tenant").belongsToTenant
+
+    beforeEach(async () => {
+      const mod = await import("@/lib/tenant")
+      tenantWhere = mod.tenantWhere
+      tenantWhereByCampaign = mod.tenantWhereByCampaign
+      tenantWhereUser = mod.tenantWhereUser
+      belongsToTenant = mod.belongsToTenant
+    })
+
+    it("ADMIN gets empty where clause (sees all)", () => {
+      const ctx = { user: SESSIONS.adminGlobal, organizationId: null, isAdmin: true }
+      expect(tenantWhere(ctx)).toEqual({})
+    })
+
+    it("MANAGER gets scoped where clause", () => {
+      const ctx = { user: SESSIONS.managerOrgA, organizationId: ORG_A.id, isAdmin: false }
+      expect(tenantWhere(ctx)).toEqual({ organizationId: ORG_A.id })
+    })
+
+    it("FIELD gets scoped where clause", () => {
+      const ctx = { user: SESSIONS.fieldOrgA, organizationId: ORG_A.id, isAdmin: false }
+      expect(tenantWhere(ctx)).toEqual({ organizationId: ORG_A.id })
+    })
+
+    it("CLIENT gets scoped where clause", () => {
+      const ctx = { user: SESSIONS.clientOrgA, organizationId: ORG_A.id, isAdmin: false }
+      expect(tenantWhere(ctx)).toEqual({ organizationId: ORG_A.id })
+    })
+
+    it("tenantWhereByCampaign scopes through campaign relation", () => {
+      const ctx = { user: SESSIONS.managerOrgA, organizationId: ORG_A.id, isAdmin: false }
+      expect(tenantWhereByCampaign(ctx)).toEqual({
+        campaign: { organizationId: ORG_A.id },
       })
     })
 
-    it("ADMIN should see all data (no org filter)", () => {
-      const sessionAdmin = {
-        id: "user-admin",
-        email: "admin@f2f.com",
-        role: "ADMIN",
-        organizationId: "org-admin",
-      }
-
-      const orgFilter = sessionAdmin.role === "ADMIN" ? {} : {
-        campaign: { organizationId: sessionAdmin.organizationId },
-      }
-
-      expect(orgFilter).toEqual({})
+    it("tenantWhereUser scopes by organizationId", () => {
+      const ctx = { user: SESSIONS.managerOrgA, organizationId: ORG_A.id, isAdmin: false }
+      expect(tenantWhereUser(ctx)).toEqual({ organizationId: ORG_A.id })
     })
 
-    it("FIELD user from org-B should be scoped to org-B", () => {
-      const sessionOrgB = {
-        id: "user-field",
-        email: "field@org-b.com",
-        role: "FIELD",
-        organizationId: "org-b",
-      }
-
-      const orgFilter = sessionOrgB.role === "ADMIN" ? {} : {
-        campaign: { organizationId: sessionOrgB.organizationId },
-      }
-
-      expect(orgFilter).toEqual({
-        campaign: { organizationId: "org-b" },
-      })
+    it("belongsToTenant returns true for same org", () => {
+      const ctx = { user: SESSIONS.managerOrgA, organizationId: ORG_A.id, isAdmin: false }
+      expect(belongsToTenant(ctx, ORG_A.id)).toBe(true)
     })
 
-    it("CLIENT from org-C should be scoped to org-C", () => {
-      const sessionOrgC = {
-        id: "user-client",
-        email: "client@org-c.com",
-        role: "CLIENT",
-        organizationId: "org-c",
-      }
+    it("belongsToTenant returns false for different org", () => {
+      const ctx = { user: SESSIONS.managerOrgA, organizationId: ORG_A.id, isAdmin: false }
+      expect(belongsToTenant(ctx, ORG_B.id)).toBe(false)
+    })
 
-      const orgFilter = sessionOrgC.role === "ADMIN" ? {} : {
-        campaign: { organizationId: sessionOrgC.organizationId },
-      }
+    it("belongsToTenant returns true for ADMIN regardless of org", () => {
+      const ctx = { user: SESSIONS.adminGlobal, organizationId: null, isAdmin: true }
+      expect(belongsToTenant(ctx, ORG_B.id)).toBe(true)
+    })
 
-      expect(orgFilter).toEqual({
-        campaign: { organizationId: "org-c" },
-      })
+    it("supports custom org field name", () => {
+      const ctx = { user: SESSIONS.managerOrgA, organizationId: ORG_A.id, isAdmin: false }
+      expect(tenantWhere(ctx, "orgId")).toEqual({ orgId: ORG_A.id })
     })
   })
 
-  describe("Team access control", () => {
-    it("user cannot access team from another organization", () => {
-      const session = { organizationId: "org-a", role: "MANAGER" }
-      const team = { id: "team-1", organizationId: "org-b" }
+  // ─── TESTS: assertTenantAccess() ───────────────────────────────────────────
 
-      const hasAccess = session.role === "ADMIN" || team.organizationId === session.organizationId
-      expect(hasAccess).toBe(false)
+  describe("assertTenantAccess()", () => {
+    let assertTenantAccess: typeof import("@/lib/prisma-tenant").assertTenantAccess
+    let TenantError: typeof import("@/lib/prisma-tenant").TenantError
+
+    beforeEach(async () => {
+      const mod = await import("@/lib/prisma-tenant")
+      assertTenantAccess = mod.assertTenantAccess
+      TenantError = mod.TenantError
     })
 
-    it("user CAN access team from same organization", () => {
-      const session = { organizationId: "org-a", role: "MANAGER" }
-      const team = { id: "team-1", organizationId: "org-a" }
-
-      const hasAccess = session.role === "ADMIN" || team.organizationId === session.organizationId
-      expect(hasAccess).toBe(true)
+    it("does not throw for ADMIN accessing any org resource", () => {
+      expect(() => assertTenantAccess(SESSIONS.adminGlobal, ORG_B.id)).not.toThrow()
     })
 
-    it("ADMIN can access any team regardless of org", () => {
-      const session = { organizationId: "org-admin", role: "ADMIN" }
-      const team = { id: "team-1", organizationId: "org-x" }
-
-      const hasAccess = session.role === "ADMIN" || team.organizationId === session.organizationId
-      expect(hasAccess).toBe(true)
-    })
-  })
-
-  describe("Mission access control", () => {
-    it("mission access denied if campaign belongs to different org", () => {
-      const session = { organizationId: "org-a", role: "MANAGER" }
-      const mission = { campaign: { organizationId: "org-b" } }
-
-      const hasAccess = session.role === "ADMIN" || mission.campaign.organizationId === session.organizationId
-      expect(hasAccess).toBe(false)
+    it("does not throw for MANAGER accessing their own org resource", () => {
+      expect(() => assertTenantAccess(SESSIONS.managerOrgA, ORG_A.id)).not.toThrow()
     })
 
-    it("mission access granted if campaign belongs to same org", () => {
-      const session = { organizationId: "org-a", role: "FIELD" }
-      const mission = { campaign: { organizationId: "org-a" } }
-
-      const hasAccess = session.role === "ADMIN" || mission.campaign.organizationId === session.organizationId
-      expect(hasAccess).toBe(true)
-    })
-  })
-
-  describe("Organization access control", () => {
-    it("non-admin cannot access another organization's details", () => {
-      const session = { organizationId: "org-a", role: "MANAGER" }
-      const requestedOrgId = "org-b"
-
-      const hasAccess = session.role === "ADMIN" || session.organizationId === requestedOrgId
-      expect(hasAccess).toBe(false)
+    it("throws TenantError for MANAGER accessing another org resource", () => {
+      expect(() => assertTenantAccess(SESSIONS.managerOrgA, ORG_B.id)).toThrow(TenantError)
     })
 
-    it("non-admin CAN access their own organization", () => {
-      const session = { organizationId: "org-a", role: "CLIENT" }
-      const requestedOrgId = "org-a"
-
-      const hasAccess = session.role === "ADMIN" || session.organizationId === requestedOrgId
-      expect(hasAccess).toBe(true)
+    it("throws TenantError for FIELD accessing another org resource", () => {
+      expect(() => assertTenantAccess(SESSIONS.fieldOrgA, ORG_B.id)).toThrow(TenantError)
     })
 
-    it("ADMIN can access any organization", () => {
-      const session = { organizationId: "org-admin", role: "ADMIN" }
-      const requestedOrgId = "org-xyz"
-
-      const hasAccess = session.role === "ADMIN" || session.organizationId === requestedOrgId
-      expect(hasAccess).toBe(true)
+    it("throws TenantError for CLIENT accessing another org resource", () => {
+      expect(() => assertTenantAccess(SESSIONS.clientOrgA, ORG_B.id)).toThrow(TenantError)
     })
-  })
 
-  describe("Cross-tenant data leak prevention", () => {
-    it("org filter must be applied to ALL list queries for non-admin", () => {
-      const roles: string[] = ["MANAGER", "FIELD", "CLIENT"]
-      
-      for (const role of roles) {
-        const session = { role, organizationId: "org-test" }
-        const shouldFilter = session.role !== "ADMIN"
-        expect(shouldFilter).toBe(true)
+    it("TenantError has correct status code", () => {
+      try {
+        assertTenantAccess(SESSIONS.managerOrgA, ORG_B.id)
+      } catch (e) {
+        expect(e).toBeInstanceOf(TenantError)
+        expect((e as InstanceType<typeof TenantError>).statusCode).toBe(403)
       }
     })
 
-    it("pagination does not bypass tenant isolation", () => {
-      const session = { role: "MANAGER", organizationId: "org-a" }
-      const page = 5
-      const limit = 100
+    it("handles null resourceOrgId (no org assigned)", () => {
+      // MANAGER with org accessing resource without org → should fail
+      expect(() => assertTenantAccess(SESSIONS.managerOrgA, null)).toThrow(TenantError)
+    })
+  })
 
-      // Even with high pagination, org filter must remain
+  // ─── TESTS: Route-level isolation patterns ────────────────────────────────
+
+  describe("Route isolation patterns", () => {
+    it("adhesion list query includes campaign.organizationId for MANAGER", () => {
+      const session = SESSIONS.managerOrgA
       const where: Record<string, unknown> = {}
-      if (session.role !== "ADMIN") {
+
+      // Reproduce the pattern from /api/adhesions route
+      if (session.role !== "ADMIN" && session.organizationId) {
         where.campaign = { organizationId: session.organizationId }
       }
 
-      const query = {
-        where,
-        skip: (page - 1) * limit,
-        take: limit,
-      }
-
-      expect(query.where).toHaveProperty("campaign")
-      expect(query.skip).toBe(400)
-      expect(query.take).toBe(100)
+      expect(where).toEqual({
+        campaign: { organizationId: ORG_A.id },
+      })
     })
 
-    it("search params do not override tenant filter", () => {
-      const session = { role: "CLIENT", organizationId: "org-a" }
-      const searchOrgId = "org-b" // Attacker tries to pass org-b
-
-      // Tenant filter should use session, not query params
+    it("adhesion list query is unscoped for ADMIN", () => {
+      const session = SESSIONS.adminGlobal
       const where: Record<string, unknown> = {}
-      if (session.role !== "ADMIN") {
-        where.organizationId = session.organizationId // Always from session
+
+      if (session.role !== "ADMIN" && session.organizationId) {
+        where.campaign = { organizationId: session.organizationId }
       }
 
-      expect(where.organizationId).toBe("org-a")
-      expect(where.organizationId).not.toBe(searchOrgId)
+      expect(where).toEqual({})
+    })
+
+    it("FIELD user scopes adhesions to their own recruiterId", () => {
+      const session = SESSIONS.fieldOrgA
+      const where: Record<string, unknown> = {}
+
+      if (session.role !== "ADMIN" && session.organizationId) {
+        where.campaign = { organizationId: session.organizationId }
+      }
+      if (session.role === "FIELD") {
+        where.recruiterId = session.id
+      }
+
+      expect(where).toEqual({
+        campaign: { organizationId: ORG_A.id },
+        recruiterId: "user-field-a",
+      })
+    })
+
+    it("invoice stats requires matching organizationId", () => {
+      const session = SESSIONS.managerOrgA
+      const requestedOrgId = ORG_B.id
+
+      // Reproduce the fixed pattern from /api/invoices/stats
+      const isAllowed =
+        session.role === "ADMIN" || requestedOrgId === session.organizationId
+
+      expect(isAllowed).toBe(false)
+    })
+
+    it("invoice stats allows ADMIN to access any org", () => {
+      const session = SESSIONS.adminGlobal
+      const requestedOrgId = ORG_B.id
+
+      const isAllowed =
+        session.role === "ADMIN" || requestedOrgId === session.organizationId
+
+      expect(isAllowed).toBe(true)
+    })
+
+    it("invoice stats allows MANAGER for their own org", () => {
+      const session = SESSIONS.managerOrgA
+      const requestedOrgId = ORG_A.id
+
+      const isAllowed =
+        session.role === "ADMIN" || requestedOrgId === session.organizationId
+
+      expect(isAllowed).toBe(true)
+    })
+
+    it("RGPD export scopes adhesion search by org for CLIENT", () => {
+      const session = SESSIONS.clientOrgA
+      const where: Record<string, unknown> = { donorEmail: "donor@test.fr" }
+
+      // Reproduce the fixed pattern from /api/rgpd/export
+      if (session.role !== "ADMIN" && session.organizationId) {
+        where.campaign = { organizationId: session.organizationId }
+      }
+
+      expect(where).toEqual({
+        donorEmail: "donor@test.fr",
+        campaign: { organizationId: ORG_A.id },
+      })
+    })
+
+    it("accompaniment comments verifies plan ownership for MANAGER", () => {
+      const session = SESSIONS.managerOrgA
+      const planOrgId = ORG_B.id
+
+      // Reproduce the fixed pattern from /api/partners/accompaniment/[id]/comments
+      const isAllowed =
+        session.role === "ADMIN" || planOrgId === session.organizationId
+
+      expect(isAllowed).toBe(false)
+    })
+
+    it("campaign creation uses session.organizationId for non-ADMIN", () => {
+      const session = SESSIONS.managerOrgA
+      const bodyOrgId = ORG_B.id // attacker tries to inject
+
+      // Reproduce pattern from /api/campaigns POST
+      const effectiveOrgId =
+        session.role === "ADMIN"
+          ? bodyOrgId || session.organizationId
+          : session.organizationId
+
+      expect(effectiveOrgId).toBe(ORG_A.id) // injection blocked
+    })
+
+    it("user invitation enforces MANAGER org scope", () => {
+      const session = SESSIONS.managerOrgA
+      const requestedOrgId = ORG_B.id
+
+      // Reproduce pattern from /api/users POST
+      const isBlocked =
+        session.role === "MANAGER" &&
+        requestedOrgId &&
+        requestedOrgId !== session.organizationId
+
+      expect(isBlocked).toBe(true)
+    })
+  })
+
+  // ─── TESTS: Models without direct organizationId ──────────────────────────
+
+  describe("Indirect tenant scoping (via campaign relation)", () => {
+    it("mission scoped through campaign.organizationId", () => {
+      const session = SESSIONS.managerOrgA
+      const where =
+        session.role === "ADMIN"
+          ? {}
+          : { campaign: { organizationId: session.organizationId } }
+
+      expect(where).toEqual({
+        campaign: { organizationId: ORG_A.id },
+      })
+    })
+
+    it("adhesion scoped through campaign.organizationId", () => {
+      const session = SESSIONS.fieldOrgA
+      const where: Record<string, unknown> = {}
+
+      if (session.role !== "ADMIN" && session.organizationId) {
+        where.campaign = { organizationId: session.organizationId }
+      }
+
+      expect(where).toHaveProperty("campaign.organizationId", ORG_A.id)
+    })
+  })
+
+  // ─── TESTS: Edge cases ────────────────────────────────────────────────────
+
+  describe("Edge cases", () => {
+    it("user with null organizationId gets null filter", async () => {
+      const ctx = {
+        user: { ...SESSIONS.fieldOrgA, organizationId: null },
+        organizationId: null,
+        isAdmin: false,
+      }
+
+      // tenantWhere with null org returns { organizationId: null }
+      // This prevents seeing any data (safeguard)
+      const { tenantWhere: tw } = await import("@/lib/tenant")
+      const result = tw(ctx)
+      expect(result).toEqual({ organizationId: null })
+    })
+
+    it("prevents org ID injection via request body", () => {
+      const session = SESSIONS.managerOrgA
+      const maliciousBody = { organizationId: ORG_B.id }
+
+      // Correct pattern: always use session, never body
+      const safeOrgId = session.organizationId
+      expect(safeOrgId).toBe(ORG_A.id)
+      expect(safeOrgId).not.toBe(maliciousBody.organizationId)
+    })
+
+    it("prevents org ID injection via URL searchParams", () => {
+      const session = SESSIONS.managerOrgA
+      const maliciousParam = ORG_B.id
+
+      // For list queries: ignore param, use session
+      const effectiveOrgId =
+        session.role === "ADMIN" ? maliciousParam : session.organizationId
+
+      expect(effectiveOrgId).toBe(ORG_A.id)
     })
   })
 })

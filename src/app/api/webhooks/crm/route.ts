@@ -1,6 +1,36 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
+import { z } from "zod"
 import { apiHandler } from "@/lib/api-handler"
+import { hasValidWebhookSecret } from "@/lib/webhook-auth"
+import { logger } from "@/lib/logger"
+
+// ─── Webhook body schema ────────────────────────────────────────────────────
+
+const changesSchema = z.object({
+  email: z.string().email().max(254).optional(),
+  phone: z.string().max(30).optional(),
+  address: z.string().max(500).optional(),
+}).strict().optional()
+
+const webhookDataSchema = z.object({
+  externalId: z.string().max(100).optional(),
+  adhesionId: z.string().max(100).optional(),
+  reason: z.string().max(500).optional(),
+  failureReason: z.string().max(100).optional(),
+  changes: changesSchema,
+}).passthrough()
+
+const webhookBodySchema = z.object({
+  event: z.enum([
+    "donation.cancelled",
+    "donation.payment_failed",
+    "donation.payment_success",
+    "contact.updated",
+  ]),
+  provider: z.string().max(50),
+  data: webhookDataSchema,
+})
 
 /**
  * POST /api/webhooks/crm — Webhook entrant CRM (Salesforce/HubSpot → F2F Manager)
@@ -8,21 +38,28 @@ import { apiHandler } from "@/lib/api-handler"
  */
 export const POST = apiHandler({ public: true }, async (request) => {
   // Vérifier le secret webhook
-  const secret = request.headers.get("x-webhook-secret")
-  const expectedSecret = process.env.CRM_WEBHOOK_SECRET
-
-  if (!expectedSecret || secret !== expectedSecret) {
+  if (
+    !hasValidWebhookSecret(request.headers.get("x-webhook-secret"), process.env.CRM_WEBHOOK_SECRET)
+  ) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   }
 
-  const body = await request.json()
-  const { event, provider, data } = body
+  const rawBody = await request.json()
+
+  // Validate webhook payload
+  const parsed = webhookBodySchema.safeParse(rawBody)
+  if (!parsed.success) {
+    logger.warn({ errors: parsed.error.flatten(), raw: JSON.stringify(rawBody).slice(0, 200) }, "CRM webhook: invalid payload")
+    return NextResponse.json({ error: "Invalid payload" }, { status: 400 })
+  }
+
+  const { event, provider, data } = parsed.data
 
   await prisma.auditLog.create({
     data: {
       action: `crm.inbound.${event}`,
       resource: "adhesion",
-      resourceId: data?.externalId || data?.adhesionId || null,
+      resourceId: data.externalId || data.adhesionId || null,
       details: JSON.stringify({ provider, event, data }),
       status: "SUCCESS",
     },
@@ -107,6 +144,9 @@ export const POST = apiHandler({ public: true }, async (request) => {
     }
 
     default:
-      return NextResponse.json({ processed: false, reason: `Unknown event: ${event}` }, { status: 400 })
+      return NextResponse.json(
+        { processed: false, reason: "Unknown event" },
+        { status: 400 }
+      )
   }
 })

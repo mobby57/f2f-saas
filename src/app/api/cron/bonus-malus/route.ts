@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { processAllBonusMalus, approveAdjustments } from "@/lib/bonus-malus.service"
+import { cronGuard } from "@/lib/cron-guard"
 
 /**
  * GET /api/cron/bonus-malus — Calcul mensuel des bonus et malus qualité
@@ -12,7 +13,9 @@ import { processAllBonusMalus, approveAdjustments } from "@/lib/bonus-malus.serv
  * 3. Notifie chaque partenaire
  * 4. Approuve automatiquement les ajustements du mois M-2 (>15 jours sans contestation)
  */
-export async function GET() {
+export async function GET(request: Request) {
+  const denied = cronGuard(request)
+  if (denied) return denied
   // Mois précédent (on évalue M-1)
   const now = new Date()
   const lastMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1)

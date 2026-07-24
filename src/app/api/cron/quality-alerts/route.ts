@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { NetworkNotifications } from "@/lib/notifications.service"
+import { cronGuard } from "@/lib/cron-guard"
 
 /**
  * GET /api/cron/quality-alerts — Vérifier la qualité de tous les partenaires et alerter
@@ -14,13 +15,8 @@ import { NetworkNotifications } from "@/lib/notifications.service"
  * - Survie M1 < 70% → alerte "critical"
  */
 export async function GET(request: Request) {
-  // Vérification sécurité cron
-  const authHeader = request.headers.get("authorization")
-  const cronSecret = process.env.CRON_SECRET
-
-  if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
-    return NextResponse.json({ error: "Non autorisé" }, { status: 401 })
-  }
+  const denied = cronGuard(request)
+  if (denied) return denied
 
   const alerts: { org: string; metric: string; value: number; severity: string }[] = []
 

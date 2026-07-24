@@ -1,13 +1,16 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { NetworkNotifications } from "@/lib/notifications.service"
+import { cronGuard } from "@/lib/cron-guard"
 
 /**
  * GET /api/cron/accompaniment-reminders — Rappeler aux PME les étapes d'accompagnement en attente
  * 
  * À exécuter hebdomadairement (lundi matin).
  */
-export async function GET() {
+export async function GET(request: Request) {
+  const denied = cronGuard(request)
+  if (denied) return denied
   const reminders: { org: string; step: string; phase: string }[] = []
 
   // Plans non terminés

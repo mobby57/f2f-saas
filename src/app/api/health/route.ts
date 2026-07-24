@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
+import { logger } from "@/lib/logger"
 
 /**
  * GET /api/health — Health check endpoint
@@ -8,7 +9,7 @@ import { prisma } from "@/lib/prisma"
 export async function GET() {
   const start = Date.now()
 
-  const checks: Record<string, { status: "ok" | "error"; latency?: number; error?: string }> = {}
+  const checks: Record<string, { status: "ok" | "error"; latency?: number }> = {}
 
   // Database check
   try {
@@ -16,7 +17,8 @@ export async function GET() {
     await prisma.user.count()
     checks.database = { status: "ok", latency: Date.now() - dbStart }
   } catch (e) {
-    checks.database = { status: "error", error: e instanceof Error ? e.message : "Unknown" }
+    logger.error({ error: e instanceof Error ? e.message : "Unknown" }, "Health check: DB connection failed")
+    checks.database = { status: "error" }
   }
 
   // Memory check
@@ -33,9 +35,8 @@ export async function GET() {
     {
       status: allOk ? "healthy" : "degraded",
       timestamp: new Date().toISOString(),
-      uptime: process.uptime(),
+      uptime: Math.round(process.uptime() / 60), // minutes, not seconds
       latency: Date.now() - start,
-      version: process.env.npm_package_version || "0.3.0",
       checks,
     },
     { status: allOk ? 200 : 503 }
