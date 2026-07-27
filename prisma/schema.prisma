@@ -936,3 +936,129 @@ model AppSetting {
   value     String   // JSON
   updatedAt DateTime @updatedAt
 }
+
+// ─── TEMPLATES DE CONTRATS (MODULABLE) ──────────────────────────────────────
+
+model ContractTemplate {
+  id          String   @id @default(cuid())
+  name        String   // Ex: "Convention de collecte F2F — Standard"
+  slug        String   @unique // "convention-collecte-standard"
+  description String?
+  type        ContractDocType @default(CONVENTION_ONG)
+  version     Int      @default(1)
+  isActive    Boolean  @default(true)
+  
+  // Clauses du template (ordonnées)
+  clauses     ContractTemplateClause[]
+  
+  // Documents générés à partir de ce template
+  documents   ContractDocument[]
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum ContractDocType {
+  CONVENTION_ONG         // Convention MS Conseil ↔ ONG
+  PARTENARIAT_PME        // Convention MS Conseil ↔ PME partenaire
+  AVENANT                // Avenant à un contrat existant
+  DPA                    // Data Processing Agreement
+  MANDAT_EXCLUSIVITE     // Mandat d'exclusivité zonale
+}
+
+model ContractTemplateClause {
+  id          String   @id @default(cuid())
+  templateId  String
+  template    ContractTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  
+  // Identification
+  code        String   // Ex: "ART-01", "PREAM-01", "ANNEX-TARIF"
+  title       String   // Ex: "Objet de la convention"
+  category    ClauseCategory
+  order       Int      @default(0)
+  
+  // Contenu
+  body        String   // Texte de la clause (supports {{variables}})
+  
+  // Configurabilité
+  isRequired  Boolean  @default(true)  // Obligatoire ou optionnelle
+  isEditable  Boolean  @default(false) // L'admin peut modifier le texte
+  variables   String?  // JSON: [{ key, label, type, default }]
+  
+  // Conditions d'inclusion
+  condition   String?  // JSON: { field, operator, value } — clause incluse si condition remplie
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([templateId])
+  @@unique([templateId, code])
+}
+
+enum ClauseCategory {
+  PREAMBULE
+  OBJET
+  DUREE
+  OBLIGATIONS_PRESTATAIRE
+  OBLIGATIONS_CLIENT
+  QUALITE
+  FINANCIER
+  RETROCESSION
+  CONFIDENTIALITE
+  DONNEES_PERSONNELLES
+  RESPONSABILITE
+  RESILIATION
+  LITIGE
+  DIVERS
+  ANNEXE
+}
+
+model ContractDocument {
+  id          String   @id @default(cuid())
+  contractId  String   // Lien vers le Contract existant
+  templateId  String?
+  template    ContractTemplate? @relation(fields: [templateId], references: [id])
+  
+  // Versioning
+  version     Int      @default(1)
+  status      DocGenStatus @default(DRAFT)
+  title       String   // "Convention de collecte F2F — Greenpeace France"
+  
+  // Contenu figé (snapshot des clauses au moment de la génération)
+  clausesSnapshot String // JSON: clauses résolues avec variables remplacées
+  variablesUsed   String // JSON: { key: value } des variables utilisées
+  
+  // PDF
+  pdfUrl      String?
+  pdfGeneratedAt DateTime?
+  
+  // Signature
+  signatureRequestId String? // ID de la demande chez le provider de signature
+  signedAt    DateTime?
+  signedByClient String?  // Nom du signataire ONG
+  signedByMs     String?  // Nom du signataire MS Conseil
+  
+  // Workflow
+  validatedBy String?  // userId qui a validé
+  validatedAt DateTime?
+  sentAt      DateTime? // Date d'envoi en signature
+  
+  // Notes / révisions
+  notes       String?
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([contractId])
+  @@index([status])
+}
+
+enum DocGenStatus {
+  DRAFT           // Brouillon en cours d'édition
+  PENDING_REVIEW  // En attente de validation juridique
+  VALIDATED       // Validé, prêt pour signature
+  SENT            // Envoyé en signature
+  SIGNED          // Signé par toutes les parties
+  REJECTED        // Refusé / à réviser
+  ARCHIVED        // Archivé (avenant le remplace)
+}

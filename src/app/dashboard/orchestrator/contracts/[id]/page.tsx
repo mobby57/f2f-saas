@@ -38,8 +38,8 @@ export default async function ContractDetailPage({
   try { zones = contract.zones ? JSON.parse(contract.zones) : [] } catch { zones = [] }
 
   // Matching si volume restant
-  let candidates: any[] = []
-  let allocation: any[] = []
+  let candidates: Awaited<ReturnType<typeof findBestPartners>> = []
+  let allocation: Awaited<ReturnType<typeof proposeAllocation>> = []
   if (volumeNeeded > 0) {
     candidates = await findBestPartners({
       contractId: id,
@@ -63,12 +63,20 @@ export default async function ContractDetailPage({
             <p className="text-sm text-slate-400 mt-1">{contract.description}</p>
           )}
         </div>
-        <Link
-          href="/dashboard/orchestrator/contracts"
-          className="text-sm text-slate-500 hover:text-slate-700"
-        >
-          ← Retour
-        </Link>
+        <div className="flex gap-3 items-center">
+          <Link
+            href={`/dashboard/orchestrator/contracts/${id}/document`}
+            className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition"
+          >
+            📄 Générer le contrat
+          </Link>
+          <Link
+            href="/dashboard/orchestrator/contracts"
+            className="text-sm text-slate-500 hover:text-slate-700"
+          >
+            ← Retour
+          </Link>
+        </div>
       </div>
 
       {/* KPIs */}
