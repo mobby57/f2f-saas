@@ -115,6 +115,7 @@ export function apiHandler(config: RouteConfig, handler: HandlerFn) {
   return async (request: NextRequest, context?: RouteContext) => {
     const startTime = Date.now()
     const { pathname } = new URL(request.url)
+    const requestId = crypto.randomUUID().slice(0, 8)
 
     try {
       // ── Auth ──────────────────────────────────────────────────────
@@ -127,6 +128,10 @@ export function apiHandler(config: RouteConfig, handler: HandlerFn) {
         }
 
         if (config.roles && config.roles.length > 0 && !config.roles.includes(session.role)) {
+          logger.warn(
+            { pathname, method: request.method, userId: session.id, tenantId: session.organizationId, role: session.role, requestId },
+            "RBAC denied"
+          )
           return errorResponse(403, "Accès refusé")
         }
       }
@@ -143,7 +148,10 @@ export function apiHandler(config: RouteConfig, handler: HandlerFn) {
       // ── Log success ───────────────────────────────────────────────
       const duration = Date.now() - startTime
       if (duration > 1000) {
-        logger.warn({ pathname, method: request.method, duration }, "Slow API response")
+        logger.warn(
+          { pathname, method: request.method, duration, requestId, tenantId: session?.organizationId, userId: session?.id },
+          "Slow API response"
+        )
       }
 
       return response
@@ -153,7 +161,10 @@ export function apiHandler(config: RouteConfig, handler: HandlerFn) {
       // ── Prisma known errors ───────────────────────────────────────
       if (isPrismaError(error)) {
         const { status, message } = handlePrismaError(error)
-        logger.warn({ pathname, method: request.method, duration, prismaCode: error.code }, message)
+        logger.warn(
+          { pathname, method: request.method, duration, prismaCode: error.code, requestId, tenantId: session?.organizationId },
+          message
+        )
         return errorResponse(status, message)
       }
 
@@ -164,7 +175,7 @@ export function apiHandler(config: RouteConfig, handler: HandlerFn) {
 
       // ── Unexpected errors ─────────────────────────────────────────
       logger.error(
-        { pathname, method: request.method, duration, error: error instanceof Error ? error.message : String(error) },
+        { pathname, method: request.method, duration, error: error instanceof Error ? error.message : String(error), requestId, tenantId: session?.organizationId, userId: session?.id },
         "Unhandled API error"
       )
 
