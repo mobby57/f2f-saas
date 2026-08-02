@@ -8,6 +8,7 @@ interface EmailOptions {
   subject: string
   html: string
   text?: string
+  attachments?: Array<{ filename: string; content: string }>
 }
 
 interface EmailTransport {
@@ -51,6 +52,7 @@ class HTTPTransport implements EmailTransport {
         subject: options.subject,
         html: options.html,
         text: options.text,
+        attachments: options.attachments,
       }),
     })
 

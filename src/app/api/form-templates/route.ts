@@ -1,11 +1,13 @@
 import { NextRequest, NextResponse } from "next/server"
 import { getSession } from "@/lib/auth"
+import { prisma } from "@/lib/prisma"
 import {
   getFormTemplate,
   listFormTemplates,
   createFormTemplate,
 } from "@/lib/form-templates"
 import { FormTemplateConfig } from "@/lib/form-templates/types"
+import { parseAllowedFormFieldIds, validateTemplateFields } from "@/lib/form-data-catalog"
 import { audit, auditFromRequest, AuditActions } from "@/lib/audit"
 import { logger } from "@/lib/logger"
 
@@ -80,6 +82,18 @@ export async function POST(request: NextRequest) {
       { error: "Le formulaire doit contenir au minimum les champs email et IBAN" },
       { status: 400 }
     )
+  }
+
+  const organization = await prisma.organization.findUnique({
+    where: { id: session.organizationId },
+    select: { allowedFormFieldIds: true },
+  })
+  const fieldPolicyError = validateTemplateFields(
+    config,
+    parseAllowedFormFieldIds(organization?.allowedFormFieldIds)
+  )
+  if (fieldPolicyError) {
+    return NextResponse.json({ error: fieldPolicyError }, { status: 403 })
   }
 
   try {

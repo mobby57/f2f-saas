@@ -1,15 +1,28 @@
 import { NextRequest, NextResponse } from "next/server"
 import { jwtVerify } from "jose"
 
-const SECRET = new TextEncoder().encode(
-  process.env.AUTH_SECRET || "change-me-in-production-use-openssl-rand-base64-32"
-)
+const authSecret = process.env.AUTH_SECRET
+
+if (!authSecret) {
+  throw new Error("AUTH_SECRET must be configured")
+}
+
+const SECRET = new TextEncoder().encode(authSecret)
 
 const PUBLIC_PATHS = [
   "/login",
+  "/forgot-password",
+  "/reset-password",
   "/api/auth/login",
   "/api/auth/register",
+  "/api/auth/forgot-password",
+  "/api/auth/reset-password",
   "/api/health",
+  "/api/docs",
+  "/api/docs/openapi",
+  "/api/contact",
+  "/partners",
+  "/partners/apply",
   "/",
   "/_next",
   "/favicon.ico",
@@ -19,6 +32,8 @@ const PUBLIC_PATHS = [
   "/offline",
   "/sitemap.xml",
   "/robots.txt",
+  "/api-docs",
+  "/uploads",
 ]
 
 // Paths protected by their own auth mechanism (CRON_SECRET, Stripe signature, etc.)
@@ -73,13 +88,20 @@ function getClientIp(request: NextRequest): string {
   )
 }
 
-function checkRateLimit(key: string, config: RateLimitConfig): { allowed: boolean; remaining: number; resetAt: number } {
+function checkRateLimit(
+  key: string,
+  config: RateLimitConfig
+): { allowed: boolean; remaining: number; resetAt: number } {
   const now = Date.now()
   const entry = rateLimitStore.get(key)
 
   if (!entry || entry.resetAt < now) {
     rateLimitStore.set(key, { count: 1, resetAt: now + config.windowSeconds * 1000 })
-    return { allowed: true, remaining: config.limit - 1, resetAt: now + config.windowSeconds * 1000 }
+    return {
+      allowed: true,
+      remaining: config.limit - 1,
+      resetAt: now + config.windowSeconds * 1000,
+    }
   }
 
   entry.count++
@@ -115,7 +137,10 @@ export async function proxy(request: NextRequest) {
   if (pathname.startsWith("/api/")) {
     const clientIp = getClientIp(request)
     const config = getRateLimitConfig(pathname)
-    const result = checkRateLimit(`${clientIp}:${pathname.split("/").slice(0, 4).join("/")}`, config)
+    const result = checkRateLimit(
+      `${clientIp}:${pathname.split("/").slice(0, 4).join("/")}`,
+      config
+    )
 
     if (!result.allowed) {
       const retryAfter = Math.ceil((result.resetAt - Date.now()) / 1000)
@@ -149,6 +174,22 @@ export async function proxy(request: NextRequest) {
   try {
     const { payload } = await jwtVerify(token, SECRET)
 
+    // ─── ROLE-BASED ROUTE PROTECTION ─────────────────────────────────────
+    const role = payload.role as string
+
+    if (pathname.startsWith("/dashboard/admin") && role !== "ADMIN") {
+      return NextResponse.redirect(new URL("/dashboard", request.url))
+    }
+    if (pathname.startsWith("/dashboard/orchestrator") && role !== "ADMIN") {
+      return NextResponse.redirect(new URL("/dashboard", request.url))
+    }
+    if (pathname.startsWith("/dashboard/client") && !["ADMIN", "CLIENT"].includes(role)) {
+      return NextResponse.redirect(new URL("/dashboard", request.url))
+    }
+    if (pathname.startsWith("/dashboard/partner") && !["ADMIN", "MANAGER"].includes(role)) {
+      return NextResponse.redirect(new URL("/dashboard", request.url))
+    }
+
     // Add user info to request headers for downstream use
     const response = NextResponse.next()
     response.headers.set("x-user-id", (payload.id as string) || "")
@@ -161,7 +202,10 @@ export async function proxy(request: NextRequest) {
     if (pathname.startsWith("/api/")) {
       return NextResponse.json({ error: "Session expirée" }, { status: 401 })
     }
-    return NextResponse.redirect(new URL("/login", request.url))
+    const loginUrl = new URL("/login", request.url)
+    loginUrl.searchParams.set("redirect", pathname)
+    loginUrl.searchParams.set("expired", "1")
+    return NextResponse.redirect(loginUrl)
   }
 }
 
@@ -185,8 +229,8 @@ function addSecurityHeaders(response: NextResponse): NextResponse {
     "Content-Security-Policy",
     [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",  // Next.js requires inline + eval in dev
-      "style-src 'self' 'unsafe-inline'",                  // Tailwind injects styles
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval'", // Next.js requires inline + eval in dev
+      "style-src 'self' 'unsafe-inline'", // Tailwind injects styles
       "img-src 'self' data: https:",
       "font-src 'self' data:",
       "connect-src 'self' https:",
@@ -224,8 +268,5 @@ function addCorsHeaders(response: NextResponse, request: NextRequest): NextRespo
 // ─── MATCHER — now covers ALL app routes ────────────────────────────────────
 
 export const config = {
-  matcher: [
-    "/dashboard/:path*",
-    "/api/:path*",
-  ],
+  matcher: ["/dashboard/:path*", "/api/:path*"],
 }

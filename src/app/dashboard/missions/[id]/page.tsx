@@ -232,13 +232,13 @@ export default async function MissionDetailPage({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Check-ins timeline */}
         <div className="border border-slate-200 rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
+          <div className="px-4 py-3 border-b border-slate-200 bg-white">
             <h2 className="text-sm font-medium">Présences</h2>
           </div>
           {mission.checkins.length === 0 ? (
             <p className="p-4 text-sm text-slate-400">Aucun check-in enregistré</p>
           ) : (
-            <div className="divide-y divide-white/5">
+            <div className="divide-y divide-slate-100">
               {mission.checkins.map((checkin) => (
                 <div key={checkin.id} className="px-4 py-3 flex items-center justify-between">
                   <div className="flex items-center gap-3">
@@ -269,12 +269,12 @@ export default async function MissionDetailPage({
 
         {/* Team members expected */}
         <div className="border border-slate-200 rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
+          <div className="px-4 py-3 border-b border-slate-200 bg-white">
             <h2 className="text-sm font-medium">
               Équipe attendue ({mission.team.members.length})
             </h2>
           </div>
-          <div className="divide-y divide-white/5">
+          <div className="divide-y divide-slate-100">
             {mission.team.members.map((member) => {
               const memberCheckin = mission.checkins.find(
                 (c) => c.user.name === member.name

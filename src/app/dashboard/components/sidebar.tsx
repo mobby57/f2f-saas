@@ -77,9 +77,9 @@ export function Sidebar({ user }: SidebarProps) {
   }
 
   return (
-    <aside className="hidden lg:flex lg:flex-col w-64 border-r border-white/10 bg-[#0d1117]">
+    <aside className="hidden lg:flex lg:flex-col w-64 border-r border-slate-200 bg-slate-900">
       {/* Logo */}
-      <div className="p-5 border-b border-white/10">
+      <div className="p-5 border-b border-slate-200">
         <h1 className="text-lg font-bold tracking-tight">F2F<span className="text-blue-400">OS</span></h1>
         <p className="text-xs text-gray-500 mt-0.5">Field Fundraising Platform</p>
       </div>
@@ -97,7 +97,7 @@ export function Sidebar({ user }: SidebarProps) {
               className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${
                 isActive
                   ? "bg-blue-500/15 text-blue-400 font-medium"
-                  : "text-gray-400 hover:text-white hover:bg-white/[0.05]"
+                  : "text-gray-400 hover:text-white hover:bg-slate-50"
               }`}
               aria-current={isActive ? "page" : undefined}
             >
@@ -109,7 +109,7 @@ export function Sidebar({ user }: SidebarProps) {
       </nav>
 
       {/* User info */}
-      <div className="p-4 border-t border-white/10">
+      <div className="p-4 border-t border-slate-200">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center text-sm font-medium text-blue-400">
             {user.name.charAt(0)}

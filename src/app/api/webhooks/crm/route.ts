@@ -4,6 +4,7 @@ import { z } from "zod"
 import { apiHandler } from "@/lib/api-handler"
 import { hasValidWebhookSecret } from "@/lib/webhook-auth"
 import { logger } from "@/lib/logger"
+import { DebitResult } from "@prisma/client"
 
 // ─── Webhook body schema ────────────────────────────────────────────────────
 
@@ -88,10 +89,15 @@ export const POST = apiHandler({ public: true }, async (request) => {
           where: { adhesionId },
         })
         if (onboarding) {
+          const validReasons = Object.values(DebitResult)
+          const reason: DebitResult = validReasons.includes(data.failureReason as DebitResult)
+            ? (data.failureReason as DebitResult)
+            : DebitResult.TECHNICAL_ERROR
+
           await prisma.donorOnboarding.update({
             where: { id: onboarding.id },
             data: {
-              firstDebitResult: data.failureReason || "TECHNICAL_ERROR",
+              firstDebitResult: reason,
               status: "FIRST_DEBIT_FAILED",
             },
           })

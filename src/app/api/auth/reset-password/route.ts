@@ -8,9 +8,11 @@ import { audit } from "@/lib/audit"
 import { logger } from "@/lib/logger"
 import { checkRateLimit, getClientId } from "@/lib/rateLimit"
 
-const RESET_SECRET = new TextEncoder().encode(
-  (process.env.AUTH_SECRET || "test-auth-secret-that-is-at-least-32-characters") + "-reset"
-)
+const authSecret = process.env.AUTH_SECRET
+if (!authSecret) {
+  throw new Error("AUTH_SECRET environment variable is required")
+}
+const RESET_SECRET = new TextEncoder().encode(authSecret + "-reset")
 
 const schema = z.object({
   token: z.string().min(10, "Token requis"),

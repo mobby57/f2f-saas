@@ -3,6 +3,7 @@ import { getTenantContext } from "@/lib/tenant"
 import { redirect } from "next/navigation"
 import { revalidatePath } from "next/cache"
 import Link from "next/link"
+import { SubmitButton } from "@/components/ui/SubmitButton"
 
 export default async function ApplicationsPage() {
   const ctx = await getTenantContext()
@@ -113,20 +114,20 @@ function ApplicationCard({ application: app }: { application: any }) {
       {isPending && (
         <div className="flex gap-2 mt-3 pt-3 border-t border-slate-100">
           <form action={approveApplication}>
-            <button
-              type="submit"
-              className="px-4 py-2 rounded-lg bg-green-600 text-white text-sm font-medium hover:bg-green-700 transition-colors"
+            <SubmitButton
+              pendingText="Acceptation..."
+              className="px-4 py-2 rounded-lg bg-green-600 text-white text-sm font-medium hover:bg-green-700 transition-colors disabled:opacity-50"
             >
               ✓ Accepter
-            </button>
+            </SubmitButton>
           </form>
           <form action={rejectApplication}>
-            <button
-              type="submit"
-              className="px-4 py-2 rounded-lg bg-red-600 text-white text-sm font-medium hover:bg-red-700 transition-colors"
+            <SubmitButton
+              pendingText="Refus..."
+              className="px-4 py-2 rounded-lg bg-red-600 text-white text-sm font-medium hover:bg-red-700 transition-colors disabled:opacity-50"
             >
               ✗ Refuser
-            </button>
+            </SubmitButton>
           </form>
         </div>
       )}

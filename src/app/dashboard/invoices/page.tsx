@@ -57,7 +57,7 @@ export default async function InvoicesPage() {
 
       {/* Liste factures */}
       <div className="border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
+        <div className="px-4 py-3 border-b border-slate-200 bg-white">
           <h2 className="text-sm font-medium">Factures récentes</h2>
         </div>
         {invoices.length === 0 ? (
@@ -68,7 +68,7 @@ export default async function InvoicesPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-white/5">
+                <tr className="border-b border-slate-100">
                   <th className="px-4 py-2 text-left text-slate-400 font-medium">N°</th>
                   <th className="px-4 py-2 text-left text-slate-400 font-medium">Organisation</th>
                   <th className="px-4 py-2 text-center text-slate-400 font-medium">Période</th>
@@ -78,9 +78,9 @@ export default async function InvoicesPage() {
                   <th className="px-4 py-2 text-center text-slate-400 font-medium">Statut</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-slate-100">
                 {invoices.map((inv) => (
-                  <tr key={inv.id} className="hover:bg-white/[0.02]">
+                  <tr key={inv.id} className="hover:bg-white">
                     <td className="px-4 py-3 font-mono text-xs">{inv.number}</td>
                     <td className="px-4 py-3">{inv.organization.name}</td>
                     <td className="px-4 py-3 text-center text-xs text-slate-500">

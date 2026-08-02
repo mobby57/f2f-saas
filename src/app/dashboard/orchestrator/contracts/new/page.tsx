@@ -30,6 +30,7 @@ export default function NewContractPage() {
       msMargin: Number(form.get("msMargin")) || 30,
       startDate: form.get("startDate"),
       endDate: form.get("endDate") || undefined,
+      renewalDate: form.get("renewalDate") || undefined,
     }
 
     const res = await fetch("/api/contracts", {
@@ -52,43 +53,50 @@ export default function NewContractPage() {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-800">Nouveau contrat ONG</h1>
-        <p className="text-slate-500 text-sm mt-1">Créer un contrat avec une association</p>
+        <h1 className="text-2xl font-bold text-slate-800">Nouveau dossier contractuel</h1>
+        <p className="text-slate-500 text-sm mt-1">Préparez le dossier avant revue, génération et signature du contrat.</p>
       </div>
 
       <form onSubmit={handleSubmit} className="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-6">
+        <div className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
+          <strong>Brouillon interne.</strong> La création ne constitue pas un engagement : le dossier doit être revu avant toute génération contractuelle.
+        </div>
         {error && (
           <div className="bg-red-50 text-red-700 px-4 py-2 rounded-lg text-sm">{error}</div>
         )}
 
         {/* ONG */}
         <fieldset className="space-y-4">
-          <legend className="text-sm font-semibold text-slate-700 uppercase tracking-wide">Association (ONG)</legend>
+          <legend className="text-sm font-semibold text-slate-700 uppercase tracking-wide">1. Partie cocontractante (ONG)</legend>
           <div className="grid grid-cols-2 gap-4">
             <Field label="Nom *" name="clientName" required />
-            <Field label="SIRET" name="clientSiret" />
-            <Field label="Contact" name="clientContact" />
-            <Field label="Email" name="clientEmail" type="email" />
-            <Field label="Téléphone" name="clientPhone" type="tel" />
+            <Field label="SIRET *" name="clientSiret" placeholder="123 456 789 00001" required />
+            <Field label="Contact habilité *" name="clientContact" required />
+            <Field label="Email opérationnel *" name="clientEmail" type="email" required />
+            <Field label="Téléphone direct *" name="clientPhone" type="tel" required />
           </div>
         </fieldset>
 
         {/* Contrat */}
         <fieldset className="space-y-4">
-          <legend className="text-sm font-semibold text-slate-700 uppercase tracking-wide">Contrat</legend>
+          <legend className="text-sm font-semibold text-slate-700 uppercase tracking-wide">2. Périmètre de la mission</legend>
           <div className="grid grid-cols-2 gap-4">
             <Field label="Référence *" name="reference" placeholder="CTR-2026-001" required />
-            <Field label="Zones" name="zones" placeholder="IDF, Lyon, Marseille" />
+            <Field label="Zones d'intervention *" name="zones" placeholder="IDF, Lyon, Marseille" required />
             <Field label="Volume cible (adhésions) *" name="volumeTarget" type="number" required />
             <Field label="Objectif mensuel" name="monthlyTarget" type="number" />
             <Field label="Date début *" name="startDate" type="date" required />
             <Field label="Date fin" name="endDate" type="date" />
+            <Field label="Date de renouvellement" name="renewalDate" type="date" />
           </div>
           <div className="col-span-2">
-            <label className="block text-sm text-slate-600 mb-1">Description</label>
+            <label className="block text-sm text-slate-600 mb-1">Objet et modalités de la mission *</label>
             <textarea
               name="description"
               rows={3}
+              minLength={20}
+              required
+              placeholder="Objectifs, type de collecte, contraintes, livrables et modalités de pilotage."
               className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
@@ -96,7 +104,7 @@ export default function NewContractPage() {
 
         {/* Financier */}
         <fieldset className="space-y-4">
-          <legend className="text-sm font-semibold text-slate-700 uppercase tracking-wide">Tarification</legend>
+          <legend className="text-sm font-semibold text-slate-700 uppercase tracking-wide">3. Conditions financières</legend>
           <div className="grid grid-cols-3 gap-4">
             <Field label="Prix/adhésion (€)" name="pricePerAdhesion" type="number" defaultValue="260" />
             <Field label="Rétrocession PME (€)" name="retrocession" type="number" defaultValue="230" />
@@ -110,7 +118,7 @@ export default function NewContractPage() {
             disabled={loading}
             className="px-6 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50 transition"
           >
-            {loading ? "Création..." : "Créer le contrat"}
+            {loading ? "Création..." : "Créer le brouillon contractuel"}
           </button>
           <button
             type="button"

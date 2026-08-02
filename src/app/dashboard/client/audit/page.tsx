@@ -61,7 +61,7 @@ export default async function ClientAuditPage() {
 
       {/* Base légale */}
       <div className="border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
+        <div className="px-4 py-3 border-b border-slate-200 bg-white">
           <h2 className="text-sm font-medium">Base légale du traitement</h2>
         </div>
         <div className="p-4 space-y-3">
@@ -76,13 +76,13 @@ export default async function ClientAuditPage() {
 
       {/* Export */}
       <div className="flex flex-col sm:flex-row gap-3">
-        <button className="flex-1 px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-white/[0.06] transition-colors text-sm font-medium text-center">
+        <button className="flex-1 px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-colors text-sm font-medium text-center">
           📄 Exporter registre de traitements
         </button>
-        <button className="flex-1 px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-white/[0.06] transition-colors text-sm font-medium text-center">
+        <button className="flex-1 px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-colors text-sm font-medium text-center">
           🔒 Exporter données pseudonymisées
         </button>
-        <button className="flex-1 px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-white/[0.06] transition-colors text-sm font-medium text-center">
+        <button className="flex-1 px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-colors text-sm font-medium text-center">
           🗑️ Demande de suppression
         </button>
       </div>
@@ -92,7 +92,7 @@ export default async function ClientAuditPage() {
 
 function AuditItem({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between py-2 border-b border-white/5 last:border-0">
+    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between py-2 border-b border-slate-100 last:border-0">
       <span className="text-sm text-slate-500">{label}</span>
       <span className="text-sm font-medium mt-0.5 sm:mt-0">{value}</span>
     </div>

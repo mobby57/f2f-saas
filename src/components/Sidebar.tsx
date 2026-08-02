@@ -32,7 +32,6 @@ const adminItems = [
   { label: "Partenaires", href: "/dashboard/orchestrator/partners", icon: "🏢" },
   { label: "Candidatures", href: "/dashboard/orchestrator/applications", icon: "📬" },
   { label: "Automation", href: "/dashboard/automation", icon: "⚡" },
-  { label: "Simulation", href: "/dashboard/simulation", icon: "🧮" },
   { label: "Marketplace", href: "/dashboard/admin/marketplace", icon: "🛒" },
 ]
 
@@ -52,13 +51,13 @@ export function Sidebar({ user }: { user?: SessionUser | null }) {
   else if (role === "MANAGER") items = [...managerItems, ...navItems]
 
   return (
-    <aside className="w-64 shrink-0 h-screen flex flex-col bg-[#1e293b]">
+    <aside className="w-64 shrink-0 h-screen flex flex-col bg-slate-800">
       {/* Logo */}
       <div className="p-6 pb-4">
         <h1 className="text-xl font-bold text-white tracking-tight">
-          F2F <span className="text-[#60a5fa]">Manager</span>
+          F2F <span className="text-blue-400">Manager</span>
         </h1>
-        <p className="text-xs text-[#94a3b8] mt-1">Pilotage terrain</p>
+        <p className="text-xs text-slate-400 mt-1">Pilotage terrain</p>
       </div>
 
       {/* Navigation */}
@@ -67,7 +66,7 @@ export function Sidebar({ user }: { user?: SessionUser | null }) {
           <Link
             key={item.href}
             href={item.href}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#cbd5e1] hover:text-white hover:bg-white/[0.08] transition-colors"
+            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
           >
             <span className="text-base">{item.icon}</span>
             {item.label}
@@ -79,12 +78,12 @@ export function Sidebar({ user }: { user?: SessionUser | null }) {
       <div className="p-4 border-t border-white/[0.08]">
         {user && (
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-[#2563eb] flex items-center justify-center text-sm font-bold text-white">
+            <div className="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center text-sm font-bold text-white">
               {user.name?.charAt(0).toUpperCase()}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-[#e2e8f0] truncate">{user.name}</p>
-              <p className="text-xs text-[#94a3b8]">{user.role}</p>
+              <p className="text-sm font-medium text-slate-200 truncate">{user.name}</p>
+              <p className="text-xs text-slate-400">{user.role}</p>
             </div>
           </div>
         )}

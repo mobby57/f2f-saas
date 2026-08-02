@@ -1,3 +1,5 @@
 export { Button } from "./Button"
 export { Input } from "./Input"
+export { Select } from "./Select"
+export { SubmitButton } from "./SubmitButton"
 export { Badge, StatusBadge } from "./Badge"

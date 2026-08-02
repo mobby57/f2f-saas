@@ -118,13 +118,13 @@ export default async function TeamPage() {
       {/* Tableau recruteurs */}
       {allTeams.map((team) => (
         <div key={team.id} className="border border-slate-200 rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
+          <div className="px-4 py-3 border-b border-slate-200 bg-white">
             <h2 className="text-sm font-medium">{team.name}</h2>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-white/5">
+                <tr className="border-b border-slate-100">
                   <th className="px-4 py-2 text-left text-slate-400 font-medium">Recruteur</th>
                   <th className="px-4 py-2 text-center text-slate-400 font-medium">Validées</th>
                   <th className="px-4 py-2 text-center text-slate-400 font-medium">Total</th>
@@ -132,12 +132,12 @@ export default async function TeamPage() {
                   <th className="px-4 py-2 text-right text-slate-400 font-medium">Revenu</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-slate-100">
                 {team.members.map((member) => {
                   const stats = recruiterStats.get(member.id) ?? { validated: 0, total: 0 }
                   const conversion = stats.total > 0 ? Math.round((stats.validated / stats.total) * 100) : 0
                   return (
-                    <tr key={member.id} className="hover:bg-white/[0.02]">
+                    <tr key={member.id} className="hover:bg-white">
                       <td className="px-4 py-3">
                         <p className="font-medium">{member.name}</p>
                       </td>

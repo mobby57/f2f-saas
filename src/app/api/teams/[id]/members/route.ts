@@ -52,6 +52,12 @@ export const POST = apiHandler(
     if (!user) {
       return NextResponse.json({ error: "Utilisateur introuvable" }, { status: 404 })
     }
+    if (user.organizationId !== team.organizationId) {
+      return NextResponse.json(
+        { error: "L'utilisateur doit appartenir à l'organisation de l'équipe" },
+        { status: 400 }
+      )
+    }
 
     const updated = await prisma.user.update({
       where: { id: userId },

@@ -57,7 +57,7 @@ export default async function TeamsPage() {
             <Link
               key={team.id}
               href={`/dashboard/teams/${team.id}`}
-              className="p-5 rounded-xl border border-slate-200 bg-white/[0.02] hover:bg-white/[0.04] transition-colors group"
+              className="p-5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-colors group"
             >
               <div className="flex items-center justify-between mb-3">
                 <h3 className="font-semibold group-hover:text-blue-400 transition-colors">

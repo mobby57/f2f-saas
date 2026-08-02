@@ -54,7 +54,7 @@ export default async function MyMissionsPage() {
               <Link
                 key={mission.id}
                 href={`/dashboard/missions/${mission.id}`}
-                className="block p-4 rounded-xl border border-slate-200 bg-white/[0.02] hover:bg-white/[0.04] transition-colors"
+                className="block p-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-colors"
               >
                 <div className="flex items-center justify-between">
                   <div>
@@ -87,18 +87,18 @@ export default async function MyMissionsPage() {
         ) : (
           <div className="border border-slate-200 rounded-xl overflow-hidden">
             <table className="w-full text-sm">
-              <thead className="bg-white/[0.02] border-b border-white/5">
+              <thead className="bg-white border-b border-slate-100">
                 <tr>
                   <th className="text-left px-4 py-2 font-medium text-slate-500">Date</th>
                   <th className="text-left px-4 py-2 font-medium text-slate-500">Lieu</th>
                   <th className="text-left px-4 py-2 font-medium text-slate-500">Présence</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-slate-100">
                 {past.slice(0, 15).map((mission) => {
                   const myCheckin = mission.checkins[0]
                   return (
-                    <tr key={mission.id} className="hover:bg-white/[0.02]">
+                    <tr key={mission.id} className="hover:bg-white">
                       <td className="px-4 py-3 text-slate-600">
                         {new Date(mission.date).toLocaleDateString("fr-FR", {
                           day: "numeric",

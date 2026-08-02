@@ -43,7 +43,7 @@ export function MobileNav({ user }: MobileNavProps) {
 
   return (
     <nav
-      className="lg:hidden fixed bottom-0 left-0 right-0 z-50 border-t border-white/10 bg-[#0d1117]/95 backdrop-blur-sm"
+      className="lg:hidden fixed bottom-0 left-0 right-0 z-50 border-t border-slate-200 bg-slate-900/95 backdrop-blur-sm"
       aria-label="Navigation mobile"
     >
       <div className="flex items-center justify-around py-2">

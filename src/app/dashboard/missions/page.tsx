@@ -3,6 +3,7 @@ import { getSession } from "@/lib/auth"
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import { revalidatePath } from "next/cache"
+import { SubmitButton } from "@/components/ui/SubmitButton"
 
 export default async function MissionsPage() {
   const session = await getSession()
@@ -100,9 +101,9 @@ export default async function MissionsPage() {
                     Détail
                   </Link>
                   <form action={completeMission.bind(null, m.id)}>
-                    <button type="submit" className="px-3 py-1 rounded-md bg-green-600 text-white text-xs font-medium hover:bg-green-700 transition-colors">
+                    <SubmitButton pendingText="..." className="px-3 py-1 rounded-md bg-green-600 text-white text-xs font-medium hover:bg-green-700 transition-colors disabled:opacity-50">
                       ✓ Terminer
-                    </button>
+                    </SubmitButton>
                   </form>
                 </div>
               </div>
@@ -201,9 +202,9 @@ export default async function MissionsPage() {
                     <td className="px-4 py-3 text-right">
                       {mission.status === "IN_PROGRESS" && (
                         <form action={completeMission.bind(null, mission.id)}>
-                          <button type="submit" className="px-3 py-1 rounded-md bg-green-600 text-white text-xs font-medium hover:bg-green-700 transition-colors">
+                          <SubmitButton pendingText="..." className="px-3 py-1 rounded-md bg-green-600 text-white text-xs font-medium hover:bg-green-700 transition-colors disabled:opacity-50">
                             ✓ Terminer
-                          </button>
+                          </SubmitButton>
                         </form>
                       )}
                       {mission.status === "PLANNED" && (

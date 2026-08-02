@@ -72,14 +72,14 @@ export default async function CampaignDetailPage({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Recent adhesions */}
         <div className="border border-slate-200 rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02] flex items-center justify-between">
+          <div className="px-4 py-3 border-b border-slate-200 bg-white flex items-center justify-between">
             <h2 className="text-sm font-medium">Dernières adhésions</h2>
             <span className="text-xs text-slate-400">{campaign._count.adhesions} total</span>
           </div>
           {campaign.adhesions.length === 0 ? (
             <p className="p-4 text-sm text-slate-400">Aucune adhésion</p>
           ) : (
-            <div className="divide-y divide-white/5">
+            <div className="divide-y divide-slate-100">
               {campaign.adhesions.map((adhesion) => (
                 <div key={adhesion.id} className="px-4 py-3 flex items-center justify-between">
                   <div>
@@ -99,14 +99,14 @@ export default async function CampaignDetailPage({
 
         {/* Recent missions */}
         <div className="border border-slate-200 rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02] flex items-center justify-between">
+          <div className="px-4 py-3 border-b border-slate-200 bg-white flex items-center justify-between">
             <h2 className="text-sm font-medium">Dernières missions</h2>
             <span className="text-xs text-slate-400">{campaign._count.missions} total</span>
           </div>
           {campaign.missions.length === 0 ? (
             <p className="p-4 text-sm text-slate-400">Aucune mission planifiée</p>
           ) : (
-            <div className="divide-y divide-white/5">
+            <div className="divide-y divide-slate-100">
               {campaign.missions.map((mission) => (
                 <div key={mission.id} className="px-4 py-3 flex items-center justify-between">
                   <div>
@@ -124,7 +124,7 @@ export default async function CampaignDetailPage({
       </div>
 
       {/* Dates */}
-      <div className="p-4 rounded-xl border border-slate-200 bg-white/[0.02] text-sm text-slate-500">
+      <div className="p-4 rounded-xl border border-slate-200 bg-white text-sm text-slate-500">
         <p>
           Début : {new Date(campaign.startDate).toLocaleDateString("fr-FR")}
           {campaign.endDate && ` · Fin : ${new Date(campaign.endDate).toLocaleDateString("fr-FR")}`}

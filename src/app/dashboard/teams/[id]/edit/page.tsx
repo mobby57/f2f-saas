@@ -78,7 +78,7 @@ export default async function EditTeamPage({
       </div>
 
       <form action={updateTeam} className="space-y-6">
-        <div className="space-y-4 p-6 rounded-xl border border-slate-200 bg-white/[0.02]">
+        <div className="space-y-4 p-6 rounded-xl border border-slate-200 bg-white">
           <div className="space-y-2">
             <label htmlFor="name" className="block text-sm text-slate-500">
               Nom de l&apos;équipe

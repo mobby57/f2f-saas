@@ -40,7 +40,12 @@ export async function getFormTemplate(campaignId?: string, organizationId?: stri
     return DEFAULT_FORM_TEMPLATE
   }
 
-  return JSON.parse(template.fieldsConfig) as FormTemplateConfig
+  return {
+    ...(JSON.parse(template.fieldsConfig) as FormTemplateConfig),
+    templateId: template.id,
+    templateUpdatedAt: template.updatedAt.toISOString(),
+    legalText: template.legalText ?? undefined,
+  }
 }
 
 // ─── Lister les templates d'une organisation ────────────────────────────────

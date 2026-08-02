@@ -1,5 +1,5 @@
-import { prisma } from './prisma'
-import { logger } from './logger'
+import { prisma } from "./prisma"
+import { logger } from "./logger"
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -14,11 +14,11 @@ export interface AuditContext {
 }
 
 export interface AuditEntry {
-  action: string       // "adhesion.create", "user.login", "invoice.issue"
-  resource: string     // "adhesion", "user", "invoice"
+  action: string // "adhesion.create", "user.login", "invoice.issue"
+  resource: string // "adhesion", "user", "invoice"
   resourceId?: string
   details?: Record<string, unknown>
-  status?: 'SUCCESS' | 'FAILURE' | 'DENIED'
+  status?: "SUCCESS" | "FAILURE" | "DENIED"
   errorMessage?: string
 }
 
@@ -43,18 +43,34 @@ export async function audit(ctx: AuditContext, entry: AuditEntry): Promise<void>
         resource: entry.resource,
         resourceId: entry.resourceId ?? null,
         details: entry.details ? JSON.stringify(entry.details) : null,
-        status: entry.status ?? 'SUCCESS',
+        status: entry.status ?? "SUCCESS",
         errorMessage: entry.errorMessage ?? null,
       },
     })
 
     logger.debug(
-      { action: entry.action, resource: entry.resource, resourceId: entry.resourceId, userId: ctx.userId },
+      {
+        action: entry.action,
+        resource: entry.resource,
+        resourceId: entry.resourceId,
+        userId: ctx.userId,
+      },
       `Audit: ${entry.action}`
     )
   } catch (error) {
     // Audit should NEVER break the main flow
-    logger.error({ error, entry, ctx }, 'Failed to write audit log')
+    logger.error(
+      {
+        error,
+        action: entry.action,
+        resource: entry.resource,
+        resourceId: entry.resourceId,
+        status: entry.status,
+        userId: ctx.userId,
+        organizationId: ctx.organizationId,
+      },
+      "Failed to write audit log"
+    )
   }
 }
 
@@ -63,18 +79,18 @@ export async function audit(ctx: AuditContext, entry: AuditEntry): Promise<void>
  */
 export function auditFromRequest(
   request: Request,
-  session: { id: string; email: string; role: string; organizationId?: string | null } | null,
+  session: { id: string; email: string; role: string; organizationId?: string | null } | null
 ): AuditContext {
   return {
     userId: session?.id,
-    userEmail: session?.email,
     userRole: session?.role,
     organizationId: session?.organizationId ?? undefined,
-    ipAddress: request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
-      || request.headers.get('x-real-ip')
-      || undefined,
-    userAgent: request.headers.get('user-agent') || undefined,
-    requestId: request.headers.get('x-request-id') || crypto.randomUUID(),
+    ipAddress:
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      request.headers.get("x-real-ip") ||
+      undefined,
+    userAgent: request.headers.get("user-agent") || undefined,
+    requestId: request.headers.get("x-request-id") || crypto.randomUUID(),
   }
 }
 
@@ -82,47 +98,47 @@ export function auditFromRequest(
 
 export const AuditActions = {
   // Auth
-  LOGIN_SUCCESS: 'auth.login.success',
-  LOGIN_FAILED: 'auth.login.failed',
-  LOGOUT: 'auth.logout',
-  REGISTER: 'auth.register',
+  LOGIN_SUCCESS: "auth.login.success",
+  LOGIN_FAILED: "auth.login.failed",
+  LOGOUT: "auth.logout",
+  REGISTER: "auth.register",
 
   // Adhesions
-  ADHESION_CREATE: 'adhesion.create',
-  ADHESION_VALIDATE: 'adhesion.validate',
-  ADHESION_REJECT: 'adhesion.reject',
-  ADHESION_CANCEL: 'adhesion.cancel',
+  ADHESION_CREATE: "adhesion.create",
+  ADHESION_VALIDATE: "adhesion.validate",
+  ADHESION_REJECT: "adhesion.reject",
+  ADHESION_CANCEL: "adhesion.cancel",
 
   // Campaigns
-  CAMPAIGN_CREATE: 'campaign.create',
-  CAMPAIGN_UPDATE: 'campaign.update',
+  CAMPAIGN_CREATE: "campaign.create",
+  CAMPAIGN_UPDATE: "campaign.update",
 
   // Invoices
-  INVOICE_GENERATE: 'invoice.generate',
-  INVOICE_ISSUE: 'invoice.issue',
-  INVOICE_PAID: 'invoice.paid',
+  INVOICE_GENERATE: "invoice.generate",
+  INVOICE_ISSUE: "invoice.issue",
+  INVOICE_PAID: "invoice.paid",
 
   // Users
-  USER_CREATE: 'user.create',
-  USER_UPDATE: 'user.update',
-  USER_DELETE: 'user.delete',
+  USER_CREATE: "user.create",
+  USER_UPDATE: "user.update",
+  USER_DELETE: "user.delete",
 
   // Form templates
-  TEMPLATE_CREATE: 'template.create',
-  TEMPLATE_UPDATE: 'template.update',
-  TEMPLATE_DELETE: 'template.delete',
+  TEMPLATE_CREATE: "template.create",
+  TEMPLATE_UPDATE: "template.update",
+  TEMPLATE_DELETE: "template.delete",
 
   // Organizations
-  ORG_CREATE: 'organization.create',
-  ORG_UPDATE: 'organization.update',
+  ORG_CREATE: "organization.create",
+  ORG_UPDATE: "organization.update",
 
   // Exports
-  EXPORT_CSV: 'export.csv',
-  EXPORT_PDF: 'export.pdf',
+  EXPORT_CSV: "export.csv",
+  EXPORT_PDF: "export.pdf",
 
   // System
-  CRON_RUN: 'system.cron',
-  WEBHOOK_RECEIVED: 'system.webhook',
+  CRON_RUN: "system.cron",
+  WEBHOOK_RECEIVED: "system.webhook",
 } as const
 
 // ─── Query helpers ──────────────────────────────────────────────────────────
@@ -150,7 +166,7 @@ export async function getAuditLogs(options: {
   const [logs, total] = await Promise.all([
     prisma.auditLog.findMany({
       where,
-      orderBy: { createdAt: 'desc' },
+      orderBy: { createdAt: "desc" },
       take: options.limit ?? 50,
       skip: options.offset ?? 0,
     }),
@@ -166,6 +182,6 @@ export async function getAuditLogs(options: {
 export async function getResourceAuditTrail(resource: string, resourceId: string) {
   return prisma.auditLog.findMany({
     where: { resource, resourceId },
-    orderBy: { createdAt: 'asc' },
+    orderBy: { createdAt: "asc" },
   })
 }

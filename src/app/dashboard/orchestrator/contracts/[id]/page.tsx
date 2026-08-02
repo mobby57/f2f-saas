@@ -3,6 +3,7 @@ import { getTenantContext } from "@/lib/tenant"
 import { redirect } from "next/navigation"
 import { findBestPartners, proposeAllocation } from "@/lib/matching.service"
 import Link from "next/link"
+import { AutoAssignButton } from "./auto-assign-button"
 
 export default async function ContractDetailPage({
   params,
@@ -169,6 +170,14 @@ export default async function ContractDetailPage({
               <p className="text-xs text-blue-600 mt-2">
                 Total : {allocation.reduce((s, a) => s + a.volumeProposed, 0)} / {volumeNeeded} à attribuer
               </p>
+
+              <div className="mt-4 pt-3 border-t border-blue-200">
+                <AutoAssignButton
+                  contractId={id}
+                  volumeNeeded={volumeNeeded}
+                  candidateCount={candidates.length}
+                />
+              </div>
             </div>
           )}
 

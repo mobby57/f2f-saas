@@ -55,6 +55,10 @@ Le **Livre Blanc fondateur** (~136 pages) est la constitution de MS Conseil. Il 
 
 → [`docs/livre-blanc/`](docs/livre-blanc/00-plan.md)
 
+## Engineering Playbook
+
+Les standards de conception, securite, operations, qualite et les regles destinees aux agents IA sont regroupes dans [`engineering/`](engineering/00_PRODUCT.md).
+
 ---
 
 ## État du produit

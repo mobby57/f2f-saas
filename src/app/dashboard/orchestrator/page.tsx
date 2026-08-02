@@ -13,6 +13,7 @@ export default async function OrchestratorPage() {
     partners,
     applications,
     plans,
+    allContracts,
   ] = await Promise.all([
     prisma.contract.count(),
     prisma.contract.findMany({
@@ -31,6 +32,9 @@ export default async function OrchestratorPage() {
         organization: { select: { name: true } },
         steps: true,
       },
+    }),
+    prisma.contract.findMany({
+      select: { status: true },
     }),
   ])
 
@@ -70,6 +74,30 @@ export default async function OrchestratorPage() {
         <KpiCard title="Réalisé" value={`${totalRealise}`} subtitle={`${totalVolumeCible > 0 ? Math.round((totalRealise / totalVolumeCible) * 100) : 0}%`} color="emerald" />
         <KpiCard title="Marge MS" value={`${caTotal.toLocaleString("fr-FR")} €`} color="amber" />
         <KpiCard title="Candidatures" value={`${applications}`} subtitle="en attente" color="purple" />
+      </div>
+
+      {/* Pipeline contrats */}
+      <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
+        <h2 className="font-semibold text-slate-700 mb-4">Pipeline contrats</h2>
+        <div className="flex gap-2 overflow-x-auto">
+          {(["DRAFT", "PROPOSED", "SIGNED", "IN_PROGRESS", "COMPLETED"] as const).map((stage) => {
+            const count = allContracts.filter((c) => c.status === stage).length
+            const stageLabels: Record<string, string> = {
+              DRAFT: "Brouillon", PROPOSED: "Proposé", SIGNED: "Signé", IN_PROGRESS: "En cours", COMPLETED: "Terminé",
+            }
+            const stageColors: Record<string, string> = {
+              DRAFT: "bg-slate-100 border-slate-300", PROPOSED: "bg-blue-50 border-blue-300",
+              SIGNED: "bg-emerald-50 border-emerald-300", IN_PROGRESS: "bg-indigo-50 border-indigo-300",
+              COMPLETED: "bg-green-50 border-green-300",
+            }
+            return (
+              <div key={stage} className={`flex-1 min-w-[120px] p-3 rounded-lg border-2 text-center ${stageColors[stage]}`}>
+                <p className="text-2xl font-bold text-slate-800">{count}</p>
+                <p className="text-xs text-slate-500 mt-1">{stageLabels[stage]}</p>
+              </div>
+            )
+          })}
+        </div>
       </div>
 
       {/* Contrats actifs */}

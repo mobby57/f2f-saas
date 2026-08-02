@@ -68,10 +68,10 @@ export default async function ClientKpiPage() {
 
       {/* Campagnes actives */}
       <div className="border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
+        <div className="px-4 py-3 border-b border-slate-200 bg-white">
           <h2 className="text-sm font-medium">Vos campagnes</h2>
         </div>
-        <div className="divide-y divide-white/5">
+        <div className="divide-y divide-slate-100">
           {campaigns.map((campaign) => {
             const campValidated = campaign.adhesions.filter((a) => a.status === "VALIDATED").length
             const campCancelled = campaign.adhesions.filter((a) => a.status === "CANCELLED").length

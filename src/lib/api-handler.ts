@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { getSession } from "@/lib/auth"
 import { logger } from "@/lib/logger"
+import { apm } from "@/lib/apm"
 
 // ─── TYPES ──────────────────────────────────────────────────────────────────
 
@@ -116,10 +117,10 @@ export function apiHandler(config: RouteConfig, handler: HandlerFn) {
     const startTime = Date.now()
     const { pathname } = new URL(request.url)
     const requestId = crypto.randomUUID().slice(0, 8)
+    let session: Session | null = null
 
     try {
       // ── Auth ──────────────────────────────────────────────────────
-      let session: Session | null = null
 
       if (!config.public) {
         session = await getSession() as Session | null
@@ -147,6 +148,10 @@ export function apiHandler(config: RouteConfig, handler: HandlerFn) {
 
       // ── Log success ───────────────────────────────────────────────
       const duration = Date.now() - startTime
+
+      // ── APM tracking ──────────────────────────────────────────────
+      apm.recordLatency(pathname, request.method, duration, response.status)
+
       if (duration > 1000) {
         logger.warn(
           { pathname, method: request.method, duration, requestId, tenantId: session?.organizationId, userId: session?.id },
@@ -157,6 +162,10 @@ export function apiHandler(config: RouteConfig, handler: HandlerFn) {
       return response
     } catch (error) {
       const duration = Date.now() - startTime
+
+      // ── APM error tracking ────────────────────────────────────────
+      apm.recordLatency(pathname, request.method, duration, 500)
+      apm.recordError(pathname, error instanceof Error ? error.constructor.name : 'Unknown')
 
       // ── Prisma known errors ───────────────────────────────────────
       if (isPrismaError(error)) {

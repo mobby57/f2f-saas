@@ -95,7 +95,7 @@ export default async function EditMissionPage({
 
       <form action={updateMission} className="space-y-6">
         {/* Date & Location */}
-        <div className="space-y-4 p-6 rounded-xl border border-slate-200 bg-white/[0.02]">
+        <div className="space-y-4 p-6 rounded-xl border border-slate-200 bg-white">
           <h2 className="text-sm font-medium text-slate-600">Quand & Où</h2>
 
           <div className="space-y-2">
@@ -124,7 +124,7 @@ export default async function EditMissionPage({
         </div>
 
         {/* Affectation */}
-        <div className="space-y-4 p-6 rounded-xl border border-slate-200 bg-white/[0.02]">
+        <div className="space-y-4 p-6 rounded-xl border border-slate-200 bg-white">
           <h2 className="text-sm font-medium text-slate-600">Affectation</h2>
 
           <div className="space-y-2">
@@ -159,7 +159,7 @@ export default async function EditMissionPage({
         </div>
 
         {/* Capacity */}
-        <div className="space-y-4 p-6 rounded-xl border border-slate-200 bg-white/[0.02]">
+        <div className="space-y-4 p-6 rounded-xl border border-slate-200 bg-white">
           <h2 className="text-sm font-medium text-slate-600">Capacité</h2>
 
           <div className="space-y-2">

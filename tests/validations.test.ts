@@ -50,23 +50,13 @@ describe("Validation Schemas", () => {
       expect(result.success).toBe(false)
     })
 
-    it("accepts optional role", () => {
+    it("rejects client-supplied role or organization assignment", () => {
       const result = validate(registerSchema, {
         email: "new@test.com",
         password: "securepass",
         name: "Test",
         role: "ADMIN",
-      })
-      expect(result.success).toBe(true)
-      if (result.success) expect(result.data.role).toBe("ADMIN")
-    })
-
-    it("rejects invalid role", () => {
-      const result = validate(registerSchema, {
-        email: "new@test.com",
-        password: "securepass",
-        name: "Test",
-        role: "SUPERADMIN",
+        organizationId: "other-tenant",
       })
       expect(result.success).toBe(false)
     })
@@ -127,6 +117,7 @@ describe("Validation Schemas", () => {
         donorEmail: "jean@example.com",
         iban: "FR7630001007941234567890185",
         monthlyAmount: 15,
+        signature: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
       })
       expect(result.success).toBe(true)
     })
@@ -140,6 +131,7 @@ describe("Validation Schemas", () => {
         donorEmail: "jean@example.com",
         iban: "FR7630001007941234567890185",
         monthlyAmount: 3,
+        signature: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
       })
       expect(result.success).toBe(false)
     })
@@ -153,6 +145,7 @@ describe("Validation Schemas", () => {
         donorEmail: "not-an-email",
         iban: "FR7630001007941234567890185",
         monthlyAmount: 15,
+        signature: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
       })
       expect(result.success).toBe(false)
     })
@@ -166,6 +159,33 @@ describe("Validation Schemas", () => {
         donorEmail: "jean@example.com",
         iban: "FR76",
         monthlyAmount: 15,
+        signature: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      })
+      expect(result.success).toBe(false)
+    })
+
+    it("accepts a PNG signature captured by the signature pad", () => {
+      const result = validate(createAdhesionSchema, {
+        campaignId: "abc123",
+        donorFirstName: "Jean",
+        donorLastName: "Dupont",
+        donorEmail: "jean@example.com",
+        iban: "FR7630001007941234567890185",
+        monthlyAmount: 15,
+        signature: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      })
+      expect(result.success).toBe(true)
+    })
+
+    it("rejects a signature with an unsupported format", () => {
+      const result = validate(createAdhesionSchema, {
+        campaignId: "abc123",
+        donorFirstName: "Jean",
+        donorLastName: "Dupont",
+        donorEmail: "jean@example.com",
+        iban: "FR7630001007941234567890185",
+        monthlyAmount: 15,
+        signature: "data:image/svg+xml;base64,PHN2Zz4=",
       })
       expect(result.success).toBe(false)
     })

@@ -5,7 +5,7 @@ import Link from "next/link"
 
 /**
  * Page Paramètres — accessible selon le rôle
- * 
+ *
  * ADMIN : tout configurer (plateforme, tarifs, seuils, automation)
  * MANAGER : configurer son organisation (équipe, notifications, objectifs)
  * CLIENT : configurer son portail (branding, formulaires, alertes, exports)
@@ -50,19 +50,19 @@ export default async function SettingsPage() {
               description="Crons, notifications, séquences, escalades"
             />
             <SettingsCard
-              href="/dashboard/settings/network"
+              href="/dashboard/orchestrator"
               icon="🌐"
               title="Réseau"
               description="Règle 40%, rotation, attribution, critères matching"
             />
             <SettingsCard
-              href="/dashboard/settings/integrations"
+              href="/dashboard/settings/exports"
               icon="🔌"
               title="Intégrations"
               description="CRM, signature, email, SMS, webhooks"
             />
             <SettingsCard
-              href="/dashboard/settings/users"
+              href="/dashboard/teams"
               icon="👤"
               title="Utilisateurs"
               description="Gérer les comptes, rôles, permissions"
@@ -74,7 +74,7 @@ export default async function SettingsPage() {
         {role === "MANAGER" && (
           <>
             <SettingsCard
-              href="/dashboard/settings/team"
+              href="/dashboard/teams"
               icon="👥"
               title="Mon équipe"
               description="Inviter des collecteurs, définir les rôles"
@@ -92,7 +92,7 @@ export default async function SettingsPage() {
               description="Alertes qualité, rappels missions, seuils"
             />
             <SettingsCard
-              href="/dashboard/settings/onboarding-config"
+              href="/dashboard/onboarding"
               icon="🚀"
               title="Parcours donateur"
               description="Configurer les séquences email/SMS post-adhésion"
@@ -116,7 +116,7 @@ export default async function SettingsPage() {
               description="Champs de collecte personnalisés par campagne"
             />
             <SettingsCard
-              href="/dashboard/settings/alerts"
+              href="/dashboard/alerts"
               icon="🔔"
               title="Alertes"
               description="Seuils d'alerte qualité, fréquence des rapports"
@@ -134,7 +134,17 @@ export default async function SettingsPage() {
   )
 }
 
-function SettingsCard({ href, icon, title, description }: { href: string; icon: string; title: string; description: string }) {
+function SettingsCard({
+  href,
+  icon,
+  title,
+  description,
+}: {
+  href: string
+  icon: string
+  title: string
+  description: string
+}) {
   return (
     <Link
       href={href}

@@ -73,12 +73,12 @@ export default async function PerformancePage() {
         <Kpi label="Marge" value={`${(performance.reduce((s, p) => s + p.validated, 0) * 30).toLocaleString("fr-FR")} €`} />
       </div>
 
-      <div className="border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
-          <h2 className="text-sm font-medium">🏆 Classement</h2>
+      <div className="border border-slate-200 rounded-xl overflow-hidden bg-white">
+        <div className="px-4 py-3 border-b border-slate-200 bg-slate-50">
+          <h2 className="text-sm font-medium text-slate-700">🏆 Classement</h2>
         </div>
         <table className="w-full text-sm">
-          <thead className="bg-white/[0.02] border-b border-white/5">
+          <thead className="bg-slate-50 border-b border-slate-200">
             <tr>
               <th className="text-left px-4 py-2 font-medium text-slate-500">#</th>
               <th className="text-left px-4 py-2 font-medium text-slate-500">Collecteur</th>
@@ -90,27 +90,27 @@ export default async function PerformancePage() {
               <th className="text-right px-4 py-2 font-medium text-slate-500">Revenue</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5">
+          <tbody className="divide-y divide-slate-100">
             {performance.map((r, i) => (
-              <tr key={r.id} className="hover:bg-white/[0.02]">
+              <tr key={r.id} className="hover:bg-slate-50 transition-colors">
                 <td className="px-4 py-3">
-                  <span className={`font-bold ${i === 0 ? "text-yellow-400" : i === 1 ? "text-slate-600" : i === 2 ? "text-orange-400" : "text-slate-400"}`}>{i + 1}</span>
+                  <span className={`font-bold ${i === 0 ? "text-yellow-500" : i === 1 ? "text-slate-500" : i === 2 ? "text-orange-500" : "text-slate-400"}`}>{i + 1}</span>
                 </td>
-                <td className="px-4 py-3 font-medium">{r.name}</td>
+                <td className="px-4 py-3 font-medium text-slate-800">{r.name}</td>
                 <td className="px-4 py-3 text-slate-500">{r.team}</td>
-                <td className="px-4 py-3 text-right">{r.monthAdhesions}</td>
-                <td className="px-4 py-3 text-right">{r.validated}/{r.total}</td>
+                <td className="px-4 py-3 text-right text-slate-700">{r.monthAdhesions}</td>
+                <td className="px-4 py-3 text-right text-slate-700">{r.validated}/{r.total}</td>
                 <td className="px-4 py-3 text-right">
-                  <span className={r.conversionRate > 0.8 ? "text-green-400" : r.conversionRate > 0.5 ? "text-yellow-400" : "text-red-400"}>
+                  <span className={r.conversionRate > 0.8 ? "text-green-600" : r.conversionRate > 0.5 ? "text-amber-600" : "text-red-600"}>
                     {(r.conversionRate * 100).toFixed(0)}%
                   </span>
                 </td>
                 <td className="px-4 py-3 text-right">
-                  <span className={r.avgQuality > 0.7 ? "text-green-400" : r.avgQuality > 0.4 ? "text-yellow-400" : "text-red-400"}>
+                  <span className={r.avgQuality > 0.7 ? "text-green-600" : r.avgQuality > 0.4 ? "text-amber-600" : "text-red-600"}>
                     {(r.avgQuality * 100).toFixed(0)}%
                   </span>
                 </td>
-                <td className="px-4 py-3 text-right font-medium">{r.revenue.toLocaleString("fr-FR")} €</td>
+                <td className="px-4 py-3 text-right font-medium text-slate-800">{r.revenue.toLocaleString("fr-FR")} €</td>
               </tr>
             ))}
           </tbody>

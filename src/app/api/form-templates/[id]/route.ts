@@ -7,6 +7,7 @@ import {
 } from "@/lib/form-templates"
 import { prisma } from "@/lib/prisma"
 import { FormTemplateConfig } from "@/lib/form-templates/types"
+import { parseAllowedFormFieldIds, validateTemplateFields } from "@/lib/form-data-catalog"
 import { audit, auditFromRequest, AuditActions } from "@/lib/audit"
 import { logger } from "@/lib/logger"
 
@@ -81,6 +82,20 @@ export async function PATCH(
         { error: "Le formulaire doit contenir au minimum les champs email et IBAN" },
         { status: 400 }
       )
+    }
+
+    const organization = existing.organizationId
+      ? await prisma.organization.findUnique({
+          where: { id: existing.organizationId },
+          select: { allowedFormFieldIds: true },
+        })
+      : null
+    const fieldPolicyError = validateTemplateFields(
+      config,
+      parseAllowedFormFieldIds(organization?.allowedFormFieldIds)
+    )
+    if (fieldPolicyError) {
+      return NextResponse.json({ error: fieldPolicyError }, { status: 403 })
     }
   }
 

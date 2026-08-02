@@ -1,53 +1,80 @@
 import { prisma } from "@/lib/prisma"
+import { AdhesionStatus, Prisma } from "@prisma/client"
 import { getSession } from "@/lib/auth"
 import Link from "next/link"
 import { redirect } from "next/navigation"
-import { revalidatePath } from "next/cache"
 
 export default async function AdhesionsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string }>
+  searchParams: Promise<{ status?: string; q?: string; campaignId?: string; recruiterId?: string; page?: string }>
 }) {
   const session = await getSession()
   if (!session) redirect("/login")
 
-  const { status: filterStatus } = await searchParams
+  const { status: filterStatus, q, campaignId, recruiterId, page: pageParam } = await searchParams
+  const page = Math.max(1, parseInt(pageParam || "1", 10))
+  const pageSize = 25
 
-  const where: Record<string, unknown> = {}
-  if (filterStatus) where.status = filterStatus
+  const filters: Prisma.AdhesionWhereInput[] = []
+  if (filterStatus && Object.values(AdhesionStatus).includes(filterStatus as AdhesionStatus)) {
+    filters.push({ status: filterStatus as AdhesionStatus })
+  }
+  if (session.role !== "ADMIN") {
+    if (!session.organizationId) redirect("/dashboard")
+    filters.push({ campaign: { organizationId: session.organizationId } })
+  }
+  if (session.role === "FIELD") {
+    filters.push({ recruiterId: session.id })
+  } else if (recruiterId) {
+    filters.push({ recruiterId })
+  }
+  if (campaignId) {
+    filters.push({ campaignId })
+  }
+  if (q?.trim()) {
+    filters.push({
+      OR: [
+        { donorFirstName: { contains: q.trim() } },
+        { donorLastName: { contains: q.trim() } },
+        { donorEmail: { contains: q.trim() } },
+      ],
+    })
+  }
+  const where: Prisma.AdhesionWhereInput = filters.length > 0 ? { AND: filters } : {}
 
-  const adhesions = await prisma.adhesion.findMany({
-    where,
-    orderBy: { createdAt: "desc" },
-    take: 50,
-    include: {
-      campaign: { select: { name: true } },
-      recruiter: { select: { name: true } },
-    },
-  })
+  const [adhesions, totalCount] = await Promise.all([
+    prisma.adhesion.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      take: pageSize,
+      skip: (page - 1) * pageSize,
+      include: {
+        campaign: { select: { name: true } },
+        recruiter: { select: { name: true } },
+      },
+    }),
+    prisma.adhesion.count({ where }),
+  ])
 
-  const allCounts = await prisma.adhesion.groupBy({ by: ["status"], _count: true })
+  const allCounts = await prisma.adhesion.groupBy({ where, by: ["status"], _count: true })
   const counts = Object.fromEntries(allCounts.map((c) => [c.status, c._count]))
   const total = Object.values(counts).reduce((s, v) => s + v, 0)
 
+  const [campaigns, recruiters] = await Promise.all([
+    prisma.campaign.findMany({
+      where: session.role === "ADMIN" ? {} : { organizationId: session.organizationId },
+      select: { id: true, name: true },
+      orderBy: { name: "asc" },
+    }),
+    prisma.user.findMany({
+      where: session.role === "ADMIN" ? { role: "FIELD" } : { organizationId: session.organizationId, role: "FIELD" },
+      select: { id: true, name: true },
+      orderBy: { name: "asc" },
+    }),
+  ])
+
   const canAct = session.role === "MANAGER" || session.role === "ADMIN"
-
-  async function validateAdhesion(id: string) {
-    "use server"
-    await prisma.adhesion.update({ where: { id }, data: { status: "VALIDATED", validatedAt: new Date() } })
-    try {
-      const { emitAdhesionValidated } = await import("@/lib/automation.service")
-      await emitAdhesionValidated(id)
-    } catch {}
-    revalidatePath("/dashboard/adhesions")
-  }
-
-  async function rejectAdhesion(id: string) {
-    "use server"
-    await prisma.adhesion.update({ where: { id }, data: { status: "REJECTED" } })
-    revalidatePath("/dashboard/adhesions")
-  }
 
   const pendingCount = counts["PENDING"] || 0
 
@@ -64,7 +91,7 @@ export default async function AdhesionsPage({
             )}
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <a
             href="/api/export/adhesions?preview=1"
             target="_blank"
@@ -99,13 +126,38 @@ export default async function AdhesionsPage({
         ))}
       </div>
 
+      <form className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
+        <input type="hidden" name="status" value={filterStatus || ""} />
+        <input
+          name="q"
+          defaultValue={q}
+          placeholder="Rechercher un donateur ou un email"
+          className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+        />
+        <select name="campaignId" defaultValue={campaignId} className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm">
+          <option value="">Toutes les campagnes</option>
+          {campaigns.map((campaign) => <option key={campaign.id} value={campaign.id}>{campaign.name}</option>)}
+        </select>
+        {session.role !== "FIELD" && (
+          <select name="recruiterId" defaultValue={recruiterId} className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm">
+            <option value="">Tous les collecteurs</option>
+            {recruiters.map((recruiter) => <option key={recruiter.id} value={recruiter.id}>{recruiter.name}</option>)}
+          </select>
+        )}
+        <button type="submit" className="rounded-lg bg-slate-800 px-4 py-2 text-sm font-medium text-white">Filtrer</button>
+      </form>
+
       {adhesions.length === 0 ? (
         <div className="text-center py-12 border border-dashed border-slate-200 rounded-xl">
           <p className="text-slate-500">Aucune adhésion{filterStatus ? " dans ce statut" : ""}</p>
         </div>
       ) : (
-        <div className="border border-slate-200 rounded-xl overflow-hidden bg-white">
-          <table className="w-full text-sm">
+        <div className="rounded-xl border border-slate-200 bg-white">
+          <div className="border-b border-slate-200 px-4 py-3 text-sm text-slate-600">
+            {totalCount} résultat(s){totalCount > pageSize ? ` — page ${page}/${Math.ceil(totalCount / pageSize)}` : ""} — ouvrez un dossier pour consulter les preuves et traiter la décision.
+          </div>
+          <div className="overflow-x-auto">
+          <table className="min-w-[850px] w-full text-sm">
             <thead className="bg-slate-50 border-b border-slate-200">
               <tr>
                 <th className="text-left px-4 py-3 font-medium text-slate-500">Donateur</th>
@@ -131,28 +183,26 @@ export default async function AdhesionsPage({
                   <td className="px-4 py-3 text-right font-medium text-slate-700">{adhesion.monthlyAmount} €/mois</td>
                   <td className="px-4 py-3"><StatusBadge status={adhesion.status} /></td>
                   <td className="px-4 py-3 text-slate-400 text-xs">{new Date(adhesion.createdAt).toLocaleDateString("fr-FR")}</td>
-                  {canAct && (
-                    <td className="px-4 py-3">
-                      {adhesion.status === "PENDING" && (
-                        <div className="flex gap-1.5 justify-end">
-                          <form action={validateAdhesion.bind(null, adhesion.id)}>
-                            <button type="submit" className="px-3 py-1 rounded-md bg-green-600 text-white text-xs font-medium hover:bg-green-700 transition-colors">
-                              ✓ Valider
-                            </button>
-                          </form>
-                          <form action={rejectAdhesion.bind(null, adhesion.id)}>
-                            <button type="submit" className="px-3 py-1 rounded-md bg-red-100 text-red-700 text-xs font-medium hover:bg-red-200 transition-colors">
-                              ✗ Rejeter
-                            </button>
-                          </form>
-                        </div>
-                      )}
-                    </td>
-                  )}
+                  {canAct && <td className="px-4 py-3 text-right"><Link href={`/dashboard/adhesions/${adhesion.id}`} className="text-xs font-medium text-blue-600 hover:text-blue-800">Ouvrir le dossier →</Link></td>}
                 </tr>
               ))}
             </tbody>
           </table>
+          </div>
+
+          {/* Pagination */}
+          {totalCount > pageSize && (
+            <Pagination
+              currentPage={page}
+              totalPages={Math.ceil(totalCount / pageSize)}
+              baseUrl={`/dashboard/adhesions?${new URLSearchParams({
+                ...(filterStatus ? { status: filterStatus } : {}),
+                ...(q ? { q } : {}),
+                ...(campaignId ? { campaignId } : {}),
+                ...(recruiterId ? { recruiterId } : {}),
+              }).toString()}`}
+            />
+          )}
         </div>
       )}
     </div>
@@ -176,5 +226,70 @@ function StatusBadge({ status }: { status: string }) {
     <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs border ${styles[status] || styles.PENDING}`}>
       {labels[status] || status}
     </span>
+  )
+}
+
+function Pagination({ currentPage, totalPages, baseUrl }: { currentPage: number; totalPages: number; baseUrl: string }) {
+  const separator = baseUrl.includes("?") && baseUrl.split("?")[1] ? "&" : "?"
+  const buildUrl = (p: number) => {
+    const base = baseUrl.endsWith("&") || baseUrl.endsWith("?") ? baseUrl : baseUrl + separator
+    return `${base}page=${p}`
+  }
+
+  // Show max 7 page buttons
+  const pages: (number | "...")[] = []
+  if (totalPages <= 7) {
+    for (let i = 1; i <= totalPages; i++) pages.push(i)
+  } else {
+    pages.push(1)
+    if (currentPage > 3) pages.push("...")
+    for (let i = Math.max(2, currentPage - 1); i <= Math.min(totalPages - 1, currentPage + 1); i++) {
+      pages.push(i)
+    }
+    if (currentPage < totalPages - 2) pages.push("...")
+    pages.push(totalPages)
+  }
+
+  return (
+    <div className="flex items-center justify-between px-4 py-3 border-t border-slate-200">
+      <p className="text-xs text-slate-500">
+        Page {currentPage} sur {totalPages}
+      </p>
+      <div className="flex items-center gap-1">
+        {currentPage > 1 && (
+          <Link
+            href={buildUrl(currentPage - 1)}
+            className="px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 border border-slate-200 hover:bg-slate-50 transition-colors"
+          >
+            ← Préc.
+          </Link>
+        )}
+        {pages.map((p, i) =>
+          p === "..." ? (
+            <span key={`dots-${i}`} className="px-2 text-slate-400">…</span>
+          ) : (
+            <Link
+              key={p}
+              href={buildUrl(p)}
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+                p === currentPage
+                  ? "bg-blue-600 text-white"
+                  : "text-slate-600 border border-slate-200 hover:bg-slate-50"
+              }`}
+            >
+              {p}
+            </Link>
+          )
+        )}
+        {currentPage < totalPages && (
+          <Link
+            href={buildUrl(currentPage + 1)}
+            className="px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 border border-slate-200 hover:bg-slate-50 transition-colors"
+          >
+            Suiv. →
+          </Link>
+        )}
+      </div>
+    </div>
   )
 }

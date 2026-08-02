@@ -26,41 +26,63 @@ export const GET = apiHandler({}, async (request) => {
   return paginatedResponse(teams, total, pagination)
 })
 
-export const POST = apiHandler(
-  { roles: ["ADMIN", "MANAGER"] },
-  async (request) => {
-    const body = await request.json()
-    const validation = validate(createTeamSchema, body)
+export const POST = apiHandler({ roles: ["ADMIN", "MANAGER"] }, async (request, { session }) => {
+  const body = await request.json()
+  const validation = validate(createTeamSchema, body)
 
-    if (!validation.success) {
-      return NextResponse.json({ error: validation.error }, { status: 400 })
-    }
+  if (!validation.success) {
+    return NextResponse.json({ error: validation.error }, { status: 400 })
+  }
 
-    const { name, organizationId, capacity, memberIds } = validation.data
+  const { name, organizationId, capacity, memberIds } = validation.data
 
-    // Validate member count against capacity
-    if (memberIds && memberIds.length > capacity) {
+  if (
+    session.role !== "ADMIN" &&
+    (!session.organizationId || organizationId !== session.organizationId)
+  ) {
+    return NextResponse.json({ error: "Accès refusé" }, { status: 403 })
+  }
+
+  // Validate member count against capacity
+  if (memberIds && memberIds.length > capacity) {
+    return NextResponse.json(
+      { error: `Nombre de membres (${memberIds.length}) dépasse la capacité (${capacity})` },
+      { status: 400 }
+    )
+  }
+
+  if (memberIds && memberIds.length > 0) {
+    const members = await prisma.user.findMany({
+      where: { id: { in: memberIds } },
+      select: { id: true, organizationId: true },
+    })
+
+    if (
+      members.length !== memberIds.length ||
+      members.some((member) => member.organizationId !== organizationId)
+    ) {
       return NextResponse.json(
-        { error: `Nombre de membres (${memberIds.length}) dépasse la capacité (${capacity})` },
+        { error: "Les membres doivent appartenir à l'organisation de l'équipe" },
         { status: 400 }
       )
     }
+  }
 
-    const team = await prisma.team.create({
-      data: {
-        name,
-        organizationId,
-        capacity,
-        members: memberIds && memberIds.length > 0
+  const team = await prisma.team.create({
+    data: {
+      name,
+      organizationId,
+      capacity,
+      members:
+        memberIds && memberIds.length > 0
           ? { connect: memberIds.map((id: string) => ({ id })) }
           : undefined,
-      },
-      include: {
-        members: { select: { id: true, name: true, email: true, role: true } },
-        _count: { select: { missions: true, members: true } },
-      },
-    })
+    },
+    include: {
+      members: { select: { id: true, name: true, email: true, role: true } },
+      _count: { select: { missions: true, members: true } },
+    },
+  })
 
-    return NextResponse.json(team, { status: 201 })
-  }
-)
+  return NextResponse.json(team, { status: 201 })
+})

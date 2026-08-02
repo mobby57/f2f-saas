@@ -12,7 +12,7 @@ const NAV = [
   { href: "/dashboard/my-day", label: "Ma journée", icon: "☀️" },
   { href: "/dashboard/my-missions", label: "Mes missions", icon: "📍" },
   { href: "/dashboard/adhesions/new", label: "Nouvelle adhésion", icon: "➕" },
-  { href: "/dashboard/performance", label: "Ma performance", icon: "📈" },
+  { href: "/dashboard/adhesions", label: "Mes adhésions", icon: "📋" },
 ]
 
 export function FieldSidebar({ user, branding }: Props) {

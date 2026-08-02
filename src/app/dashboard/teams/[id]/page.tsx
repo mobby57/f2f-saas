@@ -142,7 +142,7 @@ export default async function TeamDetailPage({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Members */}
         <div className="border border-slate-200 rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02] flex items-center justify-between">
+          <div className="px-4 py-3 border-b border-slate-200 bg-white flex items-center justify-between">
             <h2 className="text-sm font-medium">Membres de l&apos;équipe</h2>
             <span className="text-xs text-slate-400">{team.members.length}/{team.capacity}</span>
           </div>
@@ -181,7 +181,7 @@ export default async function TeamDetailPage({
           {team.members.length === 0 ? (
             <p className="p-4 text-sm text-slate-400">Aucun membre affecté</p>
           ) : (
-            <div className="divide-y divide-white/5">
+            <div className="divide-y divide-slate-100">
               {team.members.map((member) => (
                 <div key={member.id} className="px-4 py-3 flex items-center gap-3">
                   <div className="w-8 h-8 rounded-full bg-blue-600/50 flex items-center justify-center text-xs font-bold">
@@ -215,13 +215,13 @@ export default async function TeamDetailPage({
 
         {/* Missions */}
         <div className="border border-slate-200 rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
+          <div className="px-4 py-3 border-b border-slate-200 bg-white">
             <h2 className="text-sm font-medium">Dernières missions</h2>
           </div>
           {team.missions.length === 0 ? (
             <p className="p-4 text-sm text-slate-400">Aucune mission planifiée</p>
           ) : (
-            <div className="divide-y divide-white/5">
+            <div className="divide-y divide-slate-100">
               {team.missions.map((mission) => (
                 <div key={mission.id} className="px-4 py-3">
                   <div className="flex items-center justify-between">

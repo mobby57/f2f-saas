@@ -120,6 +120,7 @@ describe("API Route Contracts", () => {
       donorEmail: "marie@test.com",
       iban: "FR7630006000011234567890189",
       monthlyAmount: 15,
+      signature: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
     }
 
     it("accepts valid adhesion (field user, no recruiterId)", () => {

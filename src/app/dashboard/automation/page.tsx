@@ -102,10 +102,10 @@ export default async function AutomationPage() {
 
       {/* Active Triggers */}
       <div className="border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
+        <div className="px-4 py-3 border-b border-slate-200 bg-white">
           <h2 className="text-sm font-medium">Triggers automatiques</h2>
         </div>
-        <div className="divide-y divide-white/5">
+        <div className="divide-y divide-slate-100">
           {triggers.map((trigger, i) => (
             <div key={i} className="px-4 py-4 flex items-center justify-between">
               <div className="flex items-center gap-4">
@@ -142,21 +142,21 @@ export default async function AutomationPage() {
 
       {/* Email Templates */}
       <div className="border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02] flex items-center justify-between">
+        <div className="px-4 py-3 border-b border-slate-200 bg-white flex items-center justify-between">
           <h2 className="text-sm font-medium">Templates email</h2>
           <span className="text-xs text-slate-400">{templates.filter((t) => t.status === "active").length} actifs</span>
         </div>
         <table className="w-full text-sm">
-          <thead className="bg-white/[0.02] border-b border-white/5">
+          <thead className="bg-white border-b border-slate-100">
             <tr>
               <th className="text-left px-4 py-2 font-medium text-slate-500">Template</th>
               <th className="text-left px-4 py-2 font-medium text-slate-500">Trigger</th>
               <th className="text-left px-4 py-2 font-medium text-slate-500">Statut</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5">
+          <tbody className="divide-y divide-slate-100">
             {templates.map((template) => (
-              <tr key={template.id} className="hover:bg-white/[0.02]">
+              <tr key={template.id} className="hover:bg-white">
                 <td className="px-4 py-3">
                   <p className="font-medium">{template.name}</p>
                   <p className="text-xs text-slate-400 font-mono">{template.id}</p>
@@ -180,7 +180,7 @@ export default async function AutomationPage() {
       </div>
 
       {/* Workflow visualization */}
-      <div className="p-6 rounded-xl border border-slate-200 bg-white/[0.02]">
+      <div className="p-6 rounded-xl border border-slate-200 bg-white">
         <h2 className="text-sm font-medium text-slate-600 mb-4">Workflow automatique</h2>
         <div className="flex items-center gap-2 flex-wrap text-xs">
           <Step label="Event" sublabel="(adhesion/mission)" />

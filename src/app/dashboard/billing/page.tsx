@@ -1,8 +1,8 @@
 import { prisma } from "@/lib/prisma"
 import { getSession } from "@/lib/auth"
 import { redirect } from "next/navigation"
-import Link from "next/link"
 import { generateInvoice, issueInvoice } from "@/lib/billing.service"
+import { SubmitButton } from "@/components/ui/SubmitButton"
 
 export default async function BillingPage() {
   const session = await getSession()
@@ -60,7 +60,7 @@ export default async function BillingPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Facturation</h1>
           <p className="text-sm text-slate-500 mt-1">
@@ -70,28 +70,41 @@ export default async function BillingPage() {
       </div>
 
       {/* Revenue KPIs */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
         <KpiCard label="CA Total" value={`${totalRevenue.toLocaleString("fr-FR")} €`} />
         <KpiCard label="Marge Agence" value={`${totalMargin.toLocaleString("fr-FR")} €`} />
-        <KpiCard label="Facturé" value={`${invoicedRevenue.toLocaleString("fr-FR")} €`} color="text-green-400" />
-        <KpiCard label="Non facturé" value={`${uninvoiced.toLocaleString("fr-FR")} €`} color={uninvoiced > 0 ? "text-yellow-400" : ""} />
+        <KpiCard
+          label="Facturé"
+          value={`${invoicedRevenue.toLocaleString("fr-FR")} €`}
+          color="text-green-600"
+        />
+        <KpiCard
+          label="Non facturé"
+          value={`${uninvoiced.toLocaleString("fr-FR")} €`}
+          color={uninvoiced > 0 ? "text-amber-600" : undefined}
+        />
       </div>
 
       {/* Generate invoice form */}
       {(session.role === "ADMIN" || session.role === "MANAGER") && (
-        <div className="p-6 rounded-xl border border-slate-200 bg-white/[0.02]">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
           <h2 className="text-sm font-medium text-slate-600 mb-4">Générer une facture</h2>
-          <form action={handleGenerateInvoice} className="flex flex-wrap items-end gap-4">
+          <form
+            action={handleGenerateInvoice}
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-end"
+          >
             <div className="space-y-1">
               <label className="text-xs text-slate-500">Organisation</label>
               <select
                 name="organizationId"
                 required
-                className="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
               >
                 <option value="">Sélectionner...</option>
                 {organizations.map((org) => (
-                  <option key={org.id} value={org.id}>{org.name}</option>
+                  <option key={org.id} value={org.id}>
+                    {org.name}
+                  </option>
                 ))}
               </select>
             </div>
@@ -101,7 +114,7 @@ export default async function BillingPage() {
                 name="periodStart"
                 type="date"
                 required
-                className="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
               />
             </div>
             <div className="space-y-1">
@@ -110,22 +123,19 @@ export default async function BillingPage() {
                 name="periodEnd"
                 type="date"
                 required
-                className="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
               />
             </div>
-            <button
-              type="submit"
-              className="px-4 py-2 rounded-lg bg-blue-600 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
-            >
+            <SubmitButton pendingText="Génération...">
               Générer
-            </button>
+            </SubmitButton>
           </form>
         </div>
       )}
 
       {/* Invoices table */}
-      <div className="border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02]">
+      <div className="rounded-xl border border-slate-200 bg-white">
+        <div className="px-4 py-3 border-b border-slate-200 bg-white">
           <h2 className="text-sm font-medium">Factures ({invoices.length})</h2>
         </div>
         {invoices.length === 0 ? (
@@ -136,55 +146,57 @@ export default async function BillingPage() {
             </p>
           </div>
         ) : (
-          <table className="w-full text-sm">
-            <thead className="bg-white/[0.02] border-b border-white/5">
-              <tr>
-                <th className="text-left px-4 py-2 font-medium text-slate-500">N° Facture</th>
-                <th className="text-left px-4 py-2 font-medium text-slate-500">Organisation</th>
-                <th className="text-left px-4 py-2 font-medium text-slate-500">Période</th>
-                <th className="text-right px-4 py-2 font-medium text-slate-500">Adhésions</th>
-                <th className="text-right px-4 py-2 font-medium text-slate-500">Total</th>
-                <th className="text-right px-4 py-2 font-medium text-slate-500">Marge</th>
-                <th className="text-left px-4 py-2 font-medium text-slate-500">Statut</th>
-                <th className="text-left px-4 py-2 font-medium text-slate-500">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/5">
-              {invoices.map((inv) => (
-                <tr key={inv.id} className="hover:bg-white/[0.02] transition-colors">
-                  <td className="px-4 py-3 font-mono text-xs">{inv.number}</td>
-                  <td className="px-4 py-3">{inv.organization.name}</td>
-                  <td className="px-4 py-3 text-slate-500 text-xs">
-                    {new Date(inv.periodStart).toLocaleDateString("fr-FR")} →{" "}
-                    {new Date(inv.periodEnd).toLocaleDateString("fr-FR")}
-                  </td>
-                  <td className="px-4 py-3 text-right">{inv.adhesionCount}</td>
-                  <td className="px-4 py-3 text-right font-medium">
-                    {inv.totalGross.toLocaleString("fr-FR")} €
-                  </td>
-                  <td className="px-4 py-3 text-right text-green-400">
-                    {inv.totalAgency.toLocaleString("fr-FR")} €
-                  </td>
-                  <td className="px-4 py-3">
-                    <InvoiceBadge status={inv.status} />
-                  </td>
-                  <td className="px-4 py-3">
-                    {inv.status === "DRAFT" && (
-                      <form action={handleIssueInvoice} className="inline">
-                        <input type="hidden" name="invoiceId" value={inv.id} />
-                        <button
-                          type="submit"
-                          className="text-xs text-blue-400 hover:text-blue-300 transition-colors"
-                        >
-                          Émettre →
-                        </button>
-                      </form>
-                    )}
-                  </td>
+          <div className="overflow-x-auto">
+            <table className="min-w-[820px] w-full text-sm">
+              <thead className="bg-slate-50 border-b border-slate-200">
+                <tr>
+                  <th className="text-left px-4 py-2 font-medium text-slate-500">N° Facture</th>
+                  <th className="text-left px-4 py-2 font-medium text-slate-500">Organisation</th>
+                  <th className="text-left px-4 py-2 font-medium text-slate-500">Période</th>
+                  <th className="text-right px-4 py-2 font-medium text-slate-500">Adhésions</th>
+                  <th className="text-right px-4 py-2 font-medium text-slate-500">Total</th>
+                  <th className="text-right px-4 py-2 font-medium text-slate-500">Marge</th>
+                  <th className="text-left px-4 py-2 font-medium text-slate-500">Statut</th>
+                  <th className="text-left px-4 py-2 font-medium text-slate-500">Actions</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {invoices.map((inv) => (
+                  <tr key={inv.id} className="hover:bg-slate-50 transition-colors">
+                    <td className="px-4 py-3 font-mono text-xs">{inv.number}</td>
+                    <td className="px-4 py-3">{inv.organization.name}</td>
+                    <td className="px-4 py-3 text-slate-500 text-xs">
+                      {new Date(inv.periodStart).toLocaleDateString("fr-FR")} →{" "}
+                      {new Date(inv.periodEnd).toLocaleDateString("fr-FR")}
+                    </td>
+                    <td className="px-4 py-3 text-right">{inv.adhesionCount}</td>
+                    <td className="px-4 py-3 text-right font-medium">
+                      {inv.totalGross.toLocaleString("fr-FR")} €
+                    </td>
+                    <td className="px-4 py-3 text-right text-green-600">
+                      {inv.totalAgency.toLocaleString("fr-FR")} €
+                    </td>
+                    <td className="px-4 py-3">
+                      <InvoiceBadge status={inv.status} />
+                    </td>
+                    <td className="px-4 py-3">
+                      {inv.status === "DRAFT" && (
+                        <form action={handleIssueInvoice} className="inline">
+                          <input type="hidden" name="invoiceId" value={inv.id} />
+                          <SubmitButton
+                            pendingText="Émission..."
+                            className="text-xs text-blue-600 hover:text-blue-700 font-medium transition-colors disabled:opacity-50"
+                          >
+                            Émettre →
+                          </SubmitButton>
+                        </form>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>
@@ -195,17 +207,17 @@ function KpiCard({ label, value, color }: { label: string; value: string; color?
   return (
     <div className="p-4 rounded-xl border border-slate-200 bg-white">
       <p className="text-xs text-slate-500">{label}</p>
-      <p className={`text-xl font-bold mt-1 ${color || ""}`}>{value}</p>
+      <p className={`text-xl font-bold mt-1 ${color || "text-slate-800"}`}>{value}</p>
     </div>
   )
 }
 
 function InvoiceBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
-    DRAFT: "bg-gray-500/10 text-slate-500 border-gray-500/20",
-    ISSUED: "bg-blue-500/10 text-blue-400 border-blue-500/20",
-    PAID: "bg-green-500/10 text-green-400 border-green-500/20",
-    CANCELLED: "bg-red-500/10 text-red-400 border-red-500/20",
+    DRAFT: "bg-slate-100 text-slate-600 border-slate-200",
+    ISSUED: "bg-blue-50 text-blue-700 border-blue-200",
+    PAID: "bg-green-50 text-green-700 border-green-200",
+    CANCELLED: "bg-red-50 text-red-600 border-red-200",
   }
   const labels: Record<string, string> = {
     DRAFT: "Brouillon",
@@ -214,7 +226,9 @@ function InvoiceBadge({ status }: { status: string }) {
     CANCELLED: "Annulée",
   }
   return (
-    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs border ${styles[status] || styles.DRAFT}`}>
+    <span
+      className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs border ${styles[status] || styles.DRAFT}`}
+    >
       {labels[status] || status}
     </span>
   )

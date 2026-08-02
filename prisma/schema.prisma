@@ -735,30 +735,6 @@ model Addon {
   @@unique([slug, organizationId])
 }
 
-// ─── LEGACY COMPAT (à migrer) ───────────────────────────────────────────────
-
-model Donation {
-  id         String   @id @default(cuid())
-  campaignId String
-  amount     Float
-  status     DonationStatus @default(PENDING)
-  signedAt   DateTime?
-  oneMonthAt   DateTime?
-  threeMonthAt DateTime?
-  sixMonthAt   DateTime?
-  twelveMonthAt DateTime?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-}
-
-enum DonationStatus {
-  PENDING
-  VALIDATED
-  REJECTED
-  CANCELLED
-}
-
 // ─── CERTIFICATION PARTENAIRES ──────────────────────────────────────────────
 
 model Certification {

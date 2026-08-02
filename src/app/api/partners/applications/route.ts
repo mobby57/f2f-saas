@@ -1,22 +1,28 @@
 import { NextResponse } from "next/server"
+import { ApplicationStatus, Prisma } from "@prisma/client"
 import { prisma } from "@/lib/prisma"
 import { z } from "zod"
 import { apiHandler, parsePagination, paginatedResponse } from "@/lib/api-handler"
 
 const applicationSchema = z.object({
-  companyName: z.string().min(2),
-  siret: z.string().optional(),
-  legalForm: z.string().optional(),
-  address: z.string().optional(),
+  companyName: z.string().trim().min(2).max(120),
+  siret: z.string().transform((value) => value.replace(/\s/g, "")).pipe(
+    z.string().regex(/^\d{14}$/, "SIRET invalide")
+  ),
+  legalForm: z.enum(["SAS", "SASU", "SARL", "EURL", "SA", "EI", "Association", "Autre"]),
+  address: z.string().trim().min(5).max(250),
   website: z.string().url().optional(),
-  contactName: z.string().min(2),
+  contactName: z.string().trim().min(2).max(120),
   contactEmail: z.string().email(),
-  contactPhone: z.string().optional(),
-  experience: z.string().optional(),
-  teamSize: z.number().int().positive().optional(),
-  zones: z.array(z.string()).optional(),
-  motivation: z.string().optional(),
-})
+  contactPhone: z.string().trim().min(8).max(30),
+  experience: z.string().trim().min(40).max(2000),
+  teamSize: z.number().int().min(1).max(1000),
+  zones: z.array(z.string().trim().min(2).max(80)).min(1).max(20),
+  motivation: z.string().trim().min(40).max(2000),
+  kbisUrl: z.string().url().optional(),
+  insuranceUrl: z.string().url().optional(),
+  referencesUrl: z.string().url().optional(),
+}).strict()
 
 // GET — Liste des candidatures (ADMIN only)
 export const GET = apiHandler({ roles: ["ADMIN"] }, async (request) => {
@@ -24,16 +30,19 @@ export const GET = apiHandler({ roles: ["ADMIN"] }, async (request) => {
   const status = searchParams.get("status")
   const pagination = parsePagination(request)
 
-  const where: Record<string, unknown> = status ? { status } : {}
+  const where: Prisma.PartnerApplicationWhereInput =
+    status && Object.values(ApplicationStatus).includes(status as ApplicationStatus)
+      ? { status: status as ApplicationStatus }
+      : {}
 
   const [applications, total] = await Promise.all([
     prisma.partnerApplication.findMany({
-      where: where as any,
+      where,
       orderBy: { createdAt: "desc" },
       skip: pagination.skip,
       take: pagination.take,
     }),
-    prisma.partnerApplication.count({ where: where as any }),
+    prisma.partnerApplication.count({ where }),
   ])
 
   return paginatedResponse(applications, total, pagination)

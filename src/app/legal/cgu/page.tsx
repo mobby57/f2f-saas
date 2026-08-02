@@ -1,11 +1,11 @@
 export default function CGUPage() {
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-[#0f172a]">
+    <div className="min-h-screen bg-slate-50 text-slate-900">
       <div className="max-w-3xl mx-auto px-6 py-16">
         <h1 className="text-3xl font-bold mb-2">Conditions Générales d&apos;Utilisation</h1>
-        <p className="text-sm text-[#64748b] mb-8">Dernière mise à jour : juillet 2026</p>
+        <p className="text-sm text-slate-500 mb-8">Dernière mise à jour : juillet 2026</p>
 
-        <div className="space-y-8 text-sm text-[#334155] leading-relaxed">
+        <div className="space-y-8 text-sm text-slate-700 leading-relaxed">
           <Section title="1. Objet">
             <p>
               Les présentes Conditions Générales d&apos;Utilisation (CGU) régissent
@@ -35,7 +35,7 @@ export default function CGUPage() {
           </Section>
 
           <Section title="3. Accès à la plateforme">
-            <p className="font-semibold text-[#0f172a]">3.1 Création de compte</p>
+            <p className="font-semibold text-slate-900">3.1 Création de compte</p>
             <p className="mt-1">
               L&apos;accès à la Plateforme est réservé aux Utilisateurs disposant d&apos;un compte.
               Les comptes sont créés :
@@ -46,10 +46,10 @@ export default function CGUPage() {
               <li>Automatiquement lors de l&apos;approbation d&apos;une candidature Partenaire</li>
             </ul>
 
-            <p className="font-semibold text-[#0f172a] mt-4">3.2 Rôles et permissions</p>
-            <div className="mt-2 rounded-lg border border-[#e2e8f0] overflow-hidden">
+            <p className="font-semibold text-slate-900 mt-4">3.2 Rôles et permissions</p>
+            <div className="mt-2 rounded-lg border border-slate-200 overflow-hidden">
               <table className="w-full text-xs">
-                <thead className="bg-[#f1f5f9]">
+                <thead className="bg-slate-100">
                   <tr>
                     <th className="px-3 py-2 text-left">Rôle</th>
                     <th className="px-3 py-2 text-left">Attribué à</th>
@@ -65,7 +65,7 @@ export default function CGUPage() {
               </table>
             </div>
 
-            <p className="font-semibold text-[#0f172a] mt-4">3.3 Sécurité du compte</p>
+            <p className="font-semibold text-slate-900 mt-4">3.3 Sécurité du compte</p>
             <p className="mt-1">
               Chaque Utilisateur est responsable de la confidentialité de ses identifiants.
               En cas de compromission suspectée, l&apos;Utilisateur doit immédiatement en informer
@@ -74,7 +74,7 @@ export default function CGUPage() {
           </Section>
 
           <Section title="4. Description du service">
-            <p className="font-semibold text-[#0f172a]">4.1 Pour les ONG Clientes (rôle CLIENT)</p>
+            <p className="font-semibold text-slate-900">4.1 Pour les ONG Clientes (rôle CLIENT)</p>
             <ul className="list-disc pl-5 space-y-1 mt-2">
               <li>Portail client avec KPIs temps réel (adhésions, qualité, attrition)</li>
               <li>Visualisation des campagnes actives et de leur progression</li>
@@ -85,7 +85,7 @@ export default function CGUPage() {
               <li>Suivi de la certification des Partenaires affectés</li>
             </ul>
 
-            <p className="font-semibold text-[#0f172a] mt-4">4.2 Pour les Partenaires (rôles MANAGER et FIELD)</p>
+            <p className="font-semibold text-slate-900 mt-4">4.2 Pour les Partenaires (rôles MANAGER et FIELD)</p>
             <ul className="list-disc pl-5 space-y-1 mt-2">
               <li>Gestion des équipes et des collecteurs</li>
               <li>Planification et suivi des missions terrain</li>
@@ -98,7 +98,7 @@ export default function CGUPage() {
               <li>Visualisation du niveau de certification et de sa progression</li>
             </ul>
 
-            <p className="font-semibold text-[#0f172a] mt-4">4.3 Pour MS Conseils (rôle ADMIN)</p>
+            <p className="font-semibold text-slate-900 mt-4">4.3 Pour MS Conseils (rôle ADMIN)</p>
             <ul className="list-disc pl-5 space-y-1 mt-2">
               <li>Gestion des contrats ONG et de leur attribution aux Partenaires</li>
               <li>Traitement des candidatures de nouveaux Partenaires</li>
@@ -110,7 +110,7 @@ export default function CGUPage() {
           </Section>
 
           <Section title="5. Obligations des Utilisateurs">
-            <p className="font-semibold text-[#0f172a]">5.1 Obligations communes à tous les Utilisateurs</p>
+            <p className="font-semibold text-slate-900">5.1 Obligations communes à tous les Utilisateurs</p>
             <ul className="list-disc pl-5 space-y-1 mt-2">
               <li>Fournir des informations exactes et à jour</li>
               <li>Ne pas partager ses identifiants de connexion</li>
@@ -121,7 +121,7 @@ export default function CGUPage() {
               <li>Respecter la réglementation applicable (RGPD, droit du travail, réglementation de la collecte)</li>
             </ul>
 
-            <p className="font-semibold text-[#0f172a] mt-4">5.2 Obligations spécifiques des Collecteurs (FIELD)</p>
+            <p className="font-semibold text-slate-900 mt-4">5.2 Obligations spécifiques des Collecteurs (FIELD)</p>
             <ul className="list-disc pl-5 space-y-1 mt-2">
               <li>Collecter les données des donateurs avec leur consentement éclairé</li>
               <li>Informer les donateurs de leurs droits (identité du responsable, droit de rétractation, finalités)</li>
@@ -131,7 +131,7 @@ export default function CGUPage() {
               <li>Effectuer les check-in/check-out de manière sincère (pas de fausses géolocalisations)</li>
             </ul>
 
-            <p className="font-semibold text-[#0f172a] mt-4">5.3 Obligations spécifiques des Managers (MANAGER)</p>
+            <p className="font-semibold text-slate-900 mt-4">5.3 Obligations spécifiques des Managers (MANAGER)</p>
             <ul className="list-disc pl-5 space-y-1 mt-2">
               <li>Superviser la qualité des saisies de son équipe</li>
               <li>S&apos;assurer que ses collecteurs sont formés au RGPD et au code de conduite</li>
@@ -260,7 +260,7 @@ export default function CGUPage() {
           </Section>
 
           <Section title="12. Suspension et suppression de compte">
-            <p className="font-semibold text-[#0f172a]">12.1 Suspension</p>
+            <p className="font-semibold text-slate-900">12.1 Suspension</p>
             <p className="mt-1">
               MS Conseils peut suspendre un compte Utilisateur en cas de :
             </p>
@@ -275,7 +275,7 @@ export default function CGUPage() {
               sous 5 jours ouvrés.
             </p>
 
-            <p className="font-semibold text-[#0f172a] mt-4">12.2 Suppression</p>
+            <p className="font-semibold text-slate-900 mt-4">12.2 Suppression</p>
             <p className="mt-1">
               Un compte est supprimé dans les cas suivants :
             </p>
@@ -367,7 +367,7 @@ export default function CGUPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="text-lg font-bold text-[#0f172a] mb-3">{title}</h2>
+      <h2 className="text-lg font-bold text-slate-900 mb-3">{title}</h2>
       <div>{children}</div>
     </div>
   )

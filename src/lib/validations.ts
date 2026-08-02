@@ -7,13 +7,13 @@ export const loginSchema = z.object({
   password: z.string().min(4, "Mot de passe trop court (min 4 caractères)"),
 })
 
-export const registerSchema = z.object({
-  email: z.string().email("Email invalide"),
-  password: z.string().min(8, "Mot de passe trop court (min 8 caractères)"),
-  name: z.string().min(2, "Nom trop court"),
-  role: z.enum(["ADMIN", "MANAGER", "FIELD", "CLIENT"]).optional(),
-  organizationId: z.string().optional(),
-})
+export const registerSchema = z
+  .object({
+    email: z.string().email("Email invalide"),
+    password: z.string().min(8, "Mot de passe trop court (min 8 caractères)"),
+    name: z.string().min(2, "Nom trop court"),
+  })
+  .strict()
 
 // ─── ORGANIZATIONS ───────────────────────────────────────────────────────────────
 
@@ -35,7 +35,10 @@ export const updateOrganizationSchema = createOrganizationSchema.partial()
 export const createTeamSchema = z.object({
   name: z.string().min(2, "Nom requis (min 2 caractères)"),
   organizationId: z.string().min(1, "Organisation requise"),
-  capacity: z.number().int("La capacité doit être un entier").positive("La capacité doit être un entier positif supérieur à zéro"),
+  capacity: z
+    .number()
+    .int("La capacité doit être un entier")
+    .positive("La capacité doit être un entier positif supérieur à zéro"),
   memberIds: z.array(z.string()).optional(),
 })
 
@@ -55,11 +58,17 @@ export const createCampaignSchema = z.object({
 // ─── MISSIONS ────────────────────────────────────────────────────────────────────
 
 export const createMissionSchema = z.object({
-  date: z.string().min(10, "Date requise"),
+  date: z.string().min(10, "Date requise").regex(
+    /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?(\.\d+)?([+-]\d{2}:\d{2}|Z)?)?$/,
+    "Format date ISO invalide (attendu: YYYY-MM-DD)"
+  ),
   location: z.string().min(2, "Lieu requis"),
   teamId: z.string().min(1, "Équipe requise"),
   campaignId: z.string().min(1, "Campagne requise"),
-  capacity: z.number().int("La capacité doit être un entier").positive("La capacité doit être un entier positif supérieur à zéro"),
+  capacity: z
+    .number()
+    .int("La capacité doit être un entier")
+    .positive("La capacité doit être un entier positif supérieur à zéro"),
 })
 
 export const updateMissionSchema = createMissionSchema.partial()
@@ -79,10 +88,18 @@ export const createAdhesionSchema = z.object({
   donorCity: z.string().min(2, "Ville requise").optional(),
   donorCountry: z.string().length(2, "Code pays ISO 2 lettres").default("FR").optional(),
   donorBirthDate: z.string().min(10, "Date de naissance requise").optional(),
-  iban: z.string().min(15, "IBAN invalide").max(34, "IBAN trop long"),
+  iban: z
+    .string()
+    .min(15, "IBAN invalide")
+    .max(34, "IBAN trop long")
+    .regex(/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/, "Format IBAN invalide (ex: FR7630006000011234567890189)"),
   bic: z.string().min(8, "BIC requis (8 ou 11 caractères)").max(11, "BIC invalide").optional(),
   monthlyAmount: z.number().positive("Montant doit être positif").min(5, "Minimum 5€"),
   customFields: z.string().optional(),
+  signature: z
+    .string()
+    .regex(/^data:image\/png;base64,/, "Signature PNG requise")
+    .max(1_500_000, "Signature trop volumineuse"),
 })
 
 // ─── INVOICES ────────────────────────────────────────────────────────────────────
@@ -107,9 +124,10 @@ export type CreateAdhesionInput = z.infer<typeof createAdhesionSchema>
  * Validate input against a zod schema.
  * Returns { success: true, data } or { success: false, error: string }
  */
-export function validate<T>(schema: z.ZodSchema<T>, data: unknown):
-  | { success: true; data: T }
-  | { success: false; error: string } {
+export function validate<T>(
+  schema: z.ZodSchema<T>,
+  data: unknown
+): { success: true; data: T } | { success: false; error: string } {
   const result = schema.safeParse(data)
   if (result.success) {
     return { success: true, data: result.data }

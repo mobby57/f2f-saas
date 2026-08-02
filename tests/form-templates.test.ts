@@ -36,6 +36,30 @@ describe("Form Templates", () => {
       expect(amountField!.type).toBe("number")
     })
 
+    it("requires an acknowledgement of the privacy information before signature", () => {
+      const privacyField = DEFAULT_FORM_TEMPLATE.fields.find(
+        (f) => f.id === "privacyNoticeAcknowledged"
+      )
+      expect(privacyField).toMatchObject({
+        mapping: "custom",
+        step: 4,
+        type: "checkbox",
+        required: true,
+      })
+    })
+
+    it("keeps marketing communications optional", () => {
+      const marketingField = DEFAULT_FORM_TEMPLATE.fields.find(
+        (f) => f.id === "marketingConsent"
+      )
+      expect(marketingField).toMatchObject({
+        mapping: "custom",
+        step: 4,
+        type: "checkbox",
+        required: false,
+      })
+    })
+
     it("has fields distributed across steps", () => {
       const step1 = DEFAULT_FORM_TEMPLATE.fields.filter((f) => f.step === 1)
       const step2 = DEFAULT_FORM_TEMPLATE.fields.filter((f) => f.step === 2)

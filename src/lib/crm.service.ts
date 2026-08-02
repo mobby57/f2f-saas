@@ -1,19 +1,20 @@
 /**
  * CRM Integration Service
- * 
+ *
  * Synchronisation bidirectionnelle avec Salesforce et HubSpot.
- * 
+ *
  * PUSH (F2F Manager → CRM) :
  * - Nouvelle adhésion validée → Créer contact + don dans le CRM
  * - Annulation → Mettre à jour le statut dans le CRM
  * - Qualité (checkpoint) → Mettre à jour les champs custom
- * 
+ *
  * PULL (CRM → F2F Manager) :
  * - Webhook entrant : annulation, changement de coordonnées, RIB
  * - Sync planifiée : récupérer les statuts de prélèvement
  */
 
 import { prisma } from "./prisma"
+import { z } from "zod"
 
 // ─── TYPES ──────────────────────────────────────────────────────────────────
 
@@ -85,6 +86,57 @@ export interface CRMSyncResult {
   timestamp: Date
 }
 
+const crmConfigSchema = z.object({
+  id: z.string().min(1),
+  organizationId: z.string().min(1),
+  provider: z.enum(["salesforce", "hubspot", "custom"]),
+  active: z.boolean(),
+  apiUrl: z.string().url(),
+  clientId: z.string().optional(),
+  clientSecret: z.string().optional(),
+  accessToken: z.string().optional(),
+  refreshToken: z.string().optional(),
+  tokenExpiresAt: z.coerce.date().optional(),
+  fieldMapping: z.object({
+    contact: z.object({
+      firstName: z.string(),
+      lastName: z.string(),
+      email: z.string(),
+      phone: z.string(),
+      address: z.string(),
+      birthDate: z.string(),
+      iban: z.string().optional(),
+    }),
+    donation: z.object({
+      amount: z.string(),
+      frequency: z.string(),
+      startDate: z.string(),
+      status: z.string(),
+      source: z.string(),
+      campaignRef: z.string(),
+      recruiterRef: z.string(),
+    }),
+    custom: z.record(z.string(), z.string()),
+  }),
+  syncDirection: z.enum(["push", "pull", "bidirectional"]),
+  syncEvents: z.array(
+    z.enum([
+      "adhesion.validated",
+      "adhesion.cancelled",
+      "checkpoint.m1",
+      "checkpoint.m3",
+      "checkpoint.m6",
+      "checkpoint.m12",
+      "debit.success",
+      "debit.failed",
+    ])
+  ),
+  batchSize: z.number().int().positive(),
+  retryCount: z.number().int().nonnegative(),
+})
+
+const crmConfigsSchema = z.array(crmConfigSchema)
+
 // ─── SALESFORCE ADAPTER ─────────────────────────────────────────────────────
 
 export class SalesforceAdapter {
@@ -149,12 +201,24 @@ export class SalesforceAdapter {
 
       if (!response.ok && response.status !== 201 && response.status !== 204) {
         const err = await response.text()
-        return { success: false, provider: "salesforce", operation: "update", error: err, timestamp: new Date() }
+        return {
+          success: false,
+          provider: "salesforce",
+          operation: "update",
+          error: err,
+          timestamp: new Date(),
+        }
       }
 
       return { success: true, provider: "salesforce", operation: "update", timestamp: new Date() }
     } catch (error) {
-      return { success: false, provider: "salesforce", operation: "create", error: String(error), timestamp: new Date() }
+      return {
+        success: false,
+        provider: "salesforce",
+        operation: "create",
+        error: String(error),
+        timestamp: new Date(),
+      }
     }
   }
 
@@ -194,17 +258,39 @@ export class SalesforceAdapter {
       const result = await response.json()
 
       if (!response.ok) {
-        return { success: false, provider: "salesforce", operation: "create", error: JSON.stringify(result), timestamp: new Date() }
+        return {
+          success: false,
+          provider: "salesforce",
+          operation: "create",
+          error: JSON.stringify(result),
+          timestamp: new Date(),
+        }
       }
 
-      return { success: true, provider: "salesforce", operation: "create", externalId: result.id, timestamp: new Date() }
+      return {
+        success: true,
+        provider: "salesforce",
+        operation: "create",
+        externalId: result.id,
+        timestamp: new Date(),
+      }
     } catch (error) {
-      return { success: false, provider: "salesforce", operation: "create", error: String(error), timestamp: new Date() }
+      return {
+        success: false,
+        provider: "salesforce",
+        operation: "create",
+        error: String(error),
+        timestamp: new Date(),
+      }
     }
   }
 
   private async getToken(): Promise<string> {
-    if (this.config.accessToken && this.config.tokenExpiresAt && this.config.tokenExpiresAt > new Date()) {
+    if (
+      this.config.accessToken &&
+      this.config.tokenExpiresAt &&
+      this.config.tokenExpiresAt > new Date()
+    ) {
       return this.config.accessToken
     }
     return this.refreshAccessToken()
@@ -240,20 +326,17 @@ export class HubSpotAdapter {
       }
 
       // Upsert via email
-      const response = await fetch(
-        `https://api.hubapi.com/crm/v3/objects/contacts`,
-        {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            properties,
-            idProperty: "email",
-          }),
-        }
-      )
+      const response = await fetch(`https://api.hubapi.com/crm/v3/objects/contacts`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          properties,
+          idProperty: "email",
+        }),
+      })
 
       // Si le contact existe déjà, faire un PATCH
       if (response.status === 409) {
@@ -271,17 +354,41 @@ export class HubSpotAdapter {
           })
         }
 
-        return { success: true, provider: "hubspot", operation: "update", externalId: contactId, timestamp: new Date() }
+        return {
+          success: true,
+          provider: "hubspot",
+          operation: "update",
+          externalId: contactId,
+          timestamp: new Date(),
+        }
       }
 
       if (!response.ok) {
-        return { success: false, provider: "hubspot", operation: "create", error: await response.text(), timestamp: new Date() }
+        return {
+          success: false,
+          provider: "hubspot",
+          operation: "create",
+          error: await response.text(),
+          timestamp: new Date(),
+        }
       }
 
       const result = await response.json()
-      return { success: true, provider: "hubspot", operation: "create", externalId: result.id, timestamp: new Date() }
+      return {
+        success: true,
+        provider: "hubspot",
+        operation: "create",
+        externalId: result.id,
+        timestamp: new Date(),
+      }
     } catch (error) {
-      return { success: false, provider: "hubspot", operation: "create", error: String(error), timestamp: new Date() }
+      return {
+        success: false,
+        provider: "hubspot",
+        operation: "create",
+        error: String(error),
+        timestamp: new Date(),
+      }
     }
   }
 
@@ -311,13 +418,31 @@ export class HubSpotAdapter {
       })
 
       if (!response.ok) {
-        return { success: false, provider: "hubspot", operation: "create", error: await response.text(), timestamp: new Date() }
+        return {
+          success: false,
+          provider: "hubspot",
+          operation: "create",
+          error: await response.text(),
+          timestamp: new Date(),
+        }
       }
 
       const result = await response.json()
-      return { success: true, provider: "hubspot", operation: "create", externalId: result.id, timestamp: new Date() }
+      return {
+        success: true,
+        provider: "hubspot",
+        operation: "create",
+        externalId: result.id,
+        timestamp: new Date(),
+      }
     } catch (error) {
-      return { success: false, provider: "hubspot", operation: "create", error: String(error), timestamp: new Date() }
+      return {
+        success: false,
+        provider: "hubspot",
+        operation: "create",
+        error: String(error),
+        timestamp: new Date(),
+      }
     }
   }
 }
@@ -340,7 +465,16 @@ export async function syncAdhesionToCRM(
     },
   })
 
-  if (!adhesion) return [{ success: false, provider: "custom", operation: "create", error: "Adhesion not found", timestamp: new Date() }]
+  if (!adhesion)
+    return [
+      {
+        success: false,
+        provider: "custom",
+        operation: "create",
+        error: "Adhesion not found",
+        timestamp: new Date(),
+      },
+    ]
 
   // Trouver les configs CRM actives pour cette org
   // Pour l'instant on simule avec les AuditLog (à terme : table CRMConfig dédiée)
@@ -368,7 +502,13 @@ export async function syncAdhesionToCRM(
         break
       }
       default:
-        result = { success: false, provider: config.provider, operation: "create", error: "Provider not supported", timestamp: new Date() }
+        result = {
+          success: false,
+          provider: config.provider,
+          operation: "create",
+          error: "Provider not supported",
+          timestamp: new Date(),
+        }
     }
 
     results.push(result)
@@ -390,13 +530,28 @@ export async function syncAdhesionToCRM(
 }
 
 /**
- * Récupérer les configurations CRM d'une organisation
- * (À terme : table dédiée. Pour l'instant : webhook config en AuditLog)
+ * Récupérer les configurations CRM fournies par l'environnement de déploiement.
+ * Les identifiants d'accès restent hors de la base de données applicative.
  */
 async function getCRMConfigs(organizationId: string): Promise<CRMConfig[]> {
-  // Placeholder : lire depuis un potentiel champ config de l'org
-  // ou une table dédiée à implémenter
-  return []
+  const rawConfigs = process.env.CRM_CONFIGS_JSON
+  if (!rawConfigs) {
+    return []
+  }
+
+  let parsedConfigs: unknown
+  try {
+    parsedConfigs = JSON.parse(rawConfigs)
+  } catch {
+    throw new Error("CRM_CONFIGS_JSON must contain valid JSON")
+  }
+
+  const result = crmConfigsSchema.safeParse(parsedConfigs)
+  if (!result.success) {
+    throw new Error("CRM_CONFIGS_JSON has an invalid configuration")
+  }
+
+  return result.data.filter((config) => config.organizationId === organizationId)
 }
 
 // ─── HELPERS ────────────────────────────────────────────────────────────────

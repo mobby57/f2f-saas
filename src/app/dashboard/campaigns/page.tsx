@@ -115,10 +115,10 @@ export default async function CampaignsPage() {
 
 function StatusBadge({ status }: { status: string }) {
   const colors: Record<string, string> = {
-    ACTIVE: "bg-green-500/20 text-green-400",
-    DRAFT: "bg-gray-500/20 text-slate-500",
-    PAUSED: "bg-yellow-500/20 text-yellow-400",
-    COMPLETED: "bg-blue-500/20 text-blue-400",
+    ACTIVE: "bg-green-50 text-green-700 border border-green-200",
+    DRAFT: "bg-slate-100 text-slate-600 border border-slate-200",
+    PAUSED: "bg-amber-50 text-amber-700 border border-amber-200",
+    COMPLETED: "bg-blue-50 text-blue-700 border border-blue-200",
   }
   return (
     <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${colors[status] || ""}`}>

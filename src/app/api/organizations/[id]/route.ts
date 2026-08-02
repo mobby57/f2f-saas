@@ -1,6 +1,12 @@
 import { NextResponse } from "next/server"
+import { z } from "zod"
 import { prisma } from "@/lib/prisma"
 import { apiHandler } from "@/lib/api-handler"
+import { DEFAULT_ALLOWED_FORM_FIELD_IDS } from "@/lib/form-data-catalog"
+
+const dataAccessPolicySchema = z.object({
+  allowedFormFieldIds: z.array(z.enum(DEFAULT_ALLOWED_FORM_FIELD_IDS as [string, ...string[]])),
+}).strict()
 
 export const GET = apiHandler({}, async (_request, { session, params }) => {
   const { id } = params
@@ -37,7 +43,21 @@ export const PATCH = apiHandler(
     }
 
     const body = await request.json()
-    const org = await prisma.organization.update({ where: { id }, data: body })
+    const validation = dataAccessPolicySchema.safeParse(body)
+    if (!validation.success) {
+      return NextResponse.json({ error: "Politique d'accès aux données invalide" }, { status: 400 })
+    }
+    if (!validation.data.allowedFormFieldIds.includes("email") || !validation.data.allowedFormFieldIds.includes("iban")) {
+      return NextResponse.json(
+        { error: "Les données Email et IBAN sont requises pour un formulaire d'adhésion." },
+        { status: 400 }
+      )
+    }
+
+    const org = await prisma.organization.update({
+      where: { id },
+      data: { allowedFormFieldIds: JSON.stringify([...new Set(validation.data.allowedFormFieldIds)]) },
+    })
 
     return NextResponse.json(org)
   }

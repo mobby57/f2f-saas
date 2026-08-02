@@ -68,9 +68,9 @@ export function HeroSection() {
 
         {/* Hero visual — Dashboard mockup */}
         <div className="mt-20 relative">
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0d14] via-transparent to-transparent z-10 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent z-10 pointer-events-none" />
           <div className="rounded-2xl border border-slate-200 bg-white p-1 shadow-2xl shadow-blue-900/10">
-            <div className="rounded-xl bg-[#0f1219] p-6 min-h-[300px]">
+            <div className="rounded-xl bg-slate-900 p-6 min-h-[300px]">
               {/* Fake dashboard preview */}
               <div className="flex items-center gap-2 mb-6">
                 <div className="w-3 h-3 rounded-full bg-red-400/60" />

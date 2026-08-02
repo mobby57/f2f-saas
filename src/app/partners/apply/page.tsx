@@ -26,22 +26,30 @@ export default function PartnerApplyPage() {
       teamSize: form.get("teamSize") ? Number(form.get("teamSize")) : undefined,
       zones: form.get("zones") ? (form.get("zones") as string).split(",").map((z) => z.trim()) : undefined,
       motivation: form.get("motivation") || undefined,
+      kbisUrl: form.get("kbisUrl") || undefined,
+      insuranceUrl: form.get("insuranceUrl") || undefined,
+      referencesUrl: form.get("referencesUrl") || undefined,
     }
 
-    const res = await fetch("/api/partners/applications", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    })
+    try {
+      const res = await fetch("/api/partners/applications", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      })
 
-    if (!res.ok) {
-      const data = await res.json()
-      setError(data.error || "Erreur lors de l'envoi")
+      if (!res.ok) {
+        const data = await res.json()
+        setError(typeof data.error === "string" ? data.error : "Veuillez vérifier les informations renseignées.")
+        return
+      }
+
+      setSubmitted(true)
+    } catch {
+      setError("La candidature n'a pas pu être envoyée. Vérifiez votre connexion et réessayez.")
+    } finally {
       setLoading(false)
-      return
     }
-
-    setSubmitted(true)
   }
 
   if (submitted) {
@@ -55,7 +63,7 @@ export default function PartnerApplyPage() {
             sous 48h ouvrées.
           </p>
           <p className="text-sm text-slate-400">
-            Vous recevrez un email de confirmation à l'adresse indiquée.
+            Vous recevrez un email de confirmation à l&apos;adresse indiquée.
           </p>
         </div>
       </div>
@@ -70,9 +78,9 @@ export default function PartnerApplyPage() {
           <h1 className="text-3xl font-bold text-slate-800">
             Rejoignez le réseau MS Conseil
           </h1>
-          <p className="text-lg text-slate-600 max-w-lg mx-auto">
-            Vous êtes une PME de collecte ou vous souhaitez vous lancer sur le marché du
-            face-à-face ? Nous vous accompagnons.
+          <p className="text-lg text-slate-600 max-w-xl mx-auto">
+            Déposez votre dossier de préqualification. Nous évaluons la solidité juridique,
+            la capacité terrain et l&apos;adéquation de votre projet avec le réseau.
           </p>
         </div>
 
@@ -91,57 +99,86 @@ export default function PartnerApplyPage() {
 
           <fieldset className="space-y-4">
             <legend className="text-sm font-semibold text-slate-700 uppercase tracking-wide mb-2">
-              Votre entreprise
+              1. Identité juridique
             </legend>
             <div className="grid grid-cols-2 gap-4">
-              <Field label="Nom de l'entreprise *" name="companyName" required />
-              <Field label="SIRET" name="siret" placeholder="123 456 789 00001" />
-              <Field label="Forme juridique" name="legalForm" placeholder="SAS, SARL, EI..." />
-              <Field label="Adresse" name="address" />
+              <Field label="Nom de l&apos;entreprise *" name="companyName" required />
+              <Field label="SIRET *" name="siret" placeholder="123 456 789 00001" required />
+              <div>
+                <label htmlFor="legalForm" className="block text-sm text-slate-600 mb-1">Forme juridique *</label>
+                <select id="legalForm" name="legalForm" required className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="">Sélectionner</option>
+                  {["SAS", "SASU", "SARL", "EURL", "SA", "EI", "Association", "Autre"].map((legalForm) => (
+                    <option key={legalForm} value={legalForm}>{legalForm}</option>
+                  ))}
+                </select>
+              </div>
+              <Field label="Adresse du siège *" name="address" required />
               <Field label="Site web" name="website" type="url" placeholder="https://..." />
             </div>
           </fieldset>
 
           <fieldset className="space-y-4">
             <legend className="text-sm font-semibold text-slate-700 uppercase tracking-wide mb-2">
-              Contact principal
+              2. Contact décisionnaire
             </legend>
             <div className="grid grid-cols-2 gap-4">
               <Field label="Nom complet *" name="contactName" required />
               <Field label="Email *" name="contactEmail" type="email" required />
-              <Field label="Téléphone" name="contactPhone" type="tel" />
+              <Field label="Téléphone direct *" name="contactPhone" type="tel" required />
             </div>
           </fieldset>
 
           <fieldset className="space-y-4">
             <legend className="text-sm font-semibold text-slate-700 uppercase tracking-wide mb-2">
-              Votre projet
+              3. Capacité et projet terrain
             </legend>
             <div className="grid grid-cols-2 gap-4">
-              <Field label="Taille d'équipe prévue" name="teamSize" type="number" placeholder="5" />
-              <Field label="Zones géographiques" name="zones" placeholder="IDF, Lyon, Lille..." />
+              <Field label="Collecteurs mobilisables *" name="teamSize" type="number" placeholder="5" required />
+              <Field label="Zones d'intervention *" name="zones" placeholder="IDF, Lyon, Lille..." required />
             </div>
             <div>
-              <label className="block text-sm text-slate-600 mb-1">
-                Expérience en collecte de fonds
+              <label htmlFor="experience" className="block text-sm text-slate-600 mb-1">
+                Expérience en collecte face-à-face *
               </label>
               <textarea
+                id="experience"
                 name="experience"
                 rows={3}
-                placeholder="Décrivez votre expérience dans le secteur (ou indiquez si vous débutez)"
+                required
+                minLength={40}
+                placeholder="Décrivez vos campagnes, donneurs d'ordre, volumes, méthodes de supervision et résultats."
                 className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
             <div>
-              <label className="block text-sm text-slate-600 mb-1">
-                Motivation
+              <label htmlFor="motivation" className="block text-sm text-slate-600 mb-1">
+                Projet avec le réseau *
               </label>
               <textarea
+                id="motivation"
                 name="motivation"
                 rows={3}
-                placeholder="Pourquoi souhaitez-vous rejoindre le réseau MS Conseil ?"
+                required
+                minLength={40}
+                placeholder="Précisez votre calendrier de démarrage, vos objectifs et les besoins d'accompagnement identifiés."
                 className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
+            </div>
+          </fieldset>
+
+          <fieldset className="space-y-4">
+            <legend className="text-sm font-semibold text-slate-700 uppercase tracking-wide mb-2">
+              4. Pièces de préqualification
+            </legend>
+            <p className="text-xs text-slate-500">
+              Facultatif à ce stade. Partagez des liens sécurisés vers les documents disponibles ;
+              les pièces manquantes seront demandées après le premier échange.
+            </p>
+            <div className="grid grid-cols-1 gap-4">
+              <Field label="Extrait Kbis ou justificatif d'immatriculation" name="kbisUrl" type="url" placeholder="https://..." />
+              <Field label="Attestation d'assurance responsabilité civile professionnelle" name="insuranceUrl" type="url" placeholder="https://..." />
+              <Field label="Références, présentation ou portfolio" name="referencesUrl" type="url" placeholder="https://..." />
             </div>
           </fieldset>
 
@@ -154,8 +191,8 @@ export default function PartnerApplyPage() {
           </button>
 
           <p className="text-xs text-slate-400 text-center">
-            En soumettant ce formulaire, vous acceptez que MS Conseil traite vos données pour
-            étudier votre candidature.{" "}
+            Les champs marqués d&apos;un * sont requis pour l&apos;étude du dossier. En soumettant ce
+            formulaire, vous acceptez que MS Conseil traite vos données pour étudier votre candidature.{" "}
             <a href="/legal/privacy" className="underline">
               Politique de confidentialité
             </a>

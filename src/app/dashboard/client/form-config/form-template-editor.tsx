@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { FormFieldConfig, FieldType, FormTemplateConfig, DEFAULT_FORM_TEMPLATE } from '@/lib/form-templates/types'
+import type { FormDataField } from '@/lib/form-data-catalog'
 
 interface Template {
   id: string
@@ -25,9 +26,10 @@ interface Campaign {
 interface Props {
   templates: Template[]
   campaigns: Campaign[]
+  allowedFields: FormDataField[]
 }
 
-export function FormTemplateEditor({ templates: initialTemplates, campaigns }: Props) {
+export function FormTemplateEditor({ templates: initialTemplates, campaigns, allowedFields }: Props) {
   const [templates, setTemplates] = useState<Template[]>(initialTemplates)
   const [editing, setEditing] = useState<Template | null>(null)
   const [creating, setCreating] = useState(false)
@@ -51,7 +53,7 @@ export function FormTemplateEditor({ templates: initialTemplates, campaigns }: P
     setFormLegalText('')
     setFormPrimaryColor('')
     // Partir du template par défaut comme base
-    setFormFields([...DEFAULT_FORM_TEMPLATE.fields])
+    setFormFields(DEFAULT_FORM_TEMPLATE.fields.filter((field) => allowedFields.some((allowed) => allowed.id === field.id)))
   }
 
   function startEdit(template: Template) {
@@ -75,13 +77,14 @@ export function FormTemplateEditor({ templates: initialTemplates, campaigns }: P
 
   function addField() {
     const newField: FormFieldConfig = {
-      id: `custom_${Date.now()}`,
+      id: `business_${Date.now()}`,
       type: 'text',
-      label: 'Nouveau champ',
+      label: 'Nouveau champ métier',
       required: false,
       order: formFields.length + 1,
       step: 1,
       mapping: 'custom',
+      dataClassification: 'business',
     }
     setFormFields([...formFields, newField])
   }
@@ -119,9 +122,10 @@ export function FormTemplateEditor({ templates: initialTemplates, campaigns }: P
     const config: FormTemplateConfig = {
       fields: formFields,
       steps: {
-        1: { title: 'Informations donateur' },
-        2: { title: 'Paiement' },
-        3: { title: 'Confirmation', description: formLegalText || undefined },
+        1: { title: 'Identité et contact' },
+        2: { title: 'Coordonnées postales' },
+        3: { title: 'Mandat de prélèvement' },
+        4: { title: 'Consentements et signature', description: formLegalText || undefined },
       },
     }
 
@@ -247,7 +251,7 @@ export function FormTemplateEditor({ templates: initialTemplates, campaigns }: P
                 <div className="flex gap-2">
                   <button
                     onClick={() => startEdit(t)}
-                    className="text-xs px-3 py-1.5 rounded border border-slate-200 hover:bg-white/[0.04] transition-colors"
+                    className="text-xs px-3 py-1.5 rounded border border-slate-200 hover:bg-slate-50 transition-colors"
                   >
                     Modifier
                   </button>
@@ -287,7 +291,7 @@ export function FormTemplateEditor({ templates: initialTemplates, campaigns }: P
                 type="text"
                 value={formName}
                 onChange={(e) => setFormName(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-white/[0.06] border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
                 placeholder="Formulaire Greenpeace 2026"
               />
             </div>
@@ -298,7 +302,7 @@ export function FormTemplateEditor({ templates: initialTemplates, campaigns }: P
               <select
                 value={formCampaignId}
                 onChange={(e) => setFormCampaignId(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-white/[0.06] border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
               >
                 <option value="">Toutes les campagnes</option>
                 {campaigns.map((c) => (
@@ -342,6 +346,9 @@ export function FormTemplateEditor({ templates: initialTemplates, campaigns }: P
                 + Ajouter un champ
               </button>
             </div>
+            <p className="mb-3 text-xs text-slate-500">
+              Les champs métier sont libres. Toute donnée sensible doit être activée au préalable par MS Conseil.
+            </p>
 
             <div className="space-y-3">
               {formFields.map((field, index) => (
@@ -367,7 +374,7 @@ export function FormTemplateEditor({ templates: initialTemplates, campaigns }: P
               value={formLegalText}
               onChange={(e) => setFormLegalText(e.target.value)}
               rows={4}
-              className="w-full px-3 py-2 rounded-lg bg-white/[0.06] border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50 resize-y"
+              className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50 resize-y"
               placeholder="Texte spécifique à afficher lors de la confirmation..."
             />
           </div>
@@ -376,7 +383,7 @@ export function FormTemplateEditor({ templates: initialTemplates, campaigns }: P
           <div className="flex gap-3 pt-4 border-t border-slate-200">
             <button
               onClick={cancel}
-              className="flex-1 py-3 rounded-lg border border-slate-200 text-sm font-medium hover:bg-white/[0.04] transition-colors"
+              className="flex-1 py-3 rounded-lg border border-slate-200 text-sm font-medium hover:bg-slate-50 transition-colors"
             >
               Annuler
             </button>
@@ -414,7 +421,7 @@ function FieldEditor({
   const isCore = field.mapping !== 'custom'
 
   return (
-    <div className="p-3 rounded-lg border border-slate-200 bg-white/[0.02]">
+    <div className="p-3 rounded-lg border border-slate-200 bg-white">
       <div className="flex items-center gap-2 mb-2">
         {/* Flèches de réordonnement */}
         <div className="flex flex-col gap-0.5">
@@ -441,7 +448,7 @@ function FieldEditor({
           type="text"
           value={field.label}
           onChange={(e) => onUpdate({ label: e.target.value })}
-          className="flex-1 px-2 py-1 rounded bg-white/[0.06] border border-slate-200 text-sm"
+          className="flex-1 px-2 py-1 rounded bg-slate-50 border border-slate-200 text-sm"
           placeholder="Label du champ"
         />
 
@@ -449,7 +456,7 @@ function FieldEditor({
         <select
           value={field.type}
           onChange={(e) => onUpdate({ type: e.target.value as FieldType })}
-          className="px-2 py-1 rounded bg-white/[0.06] border border-slate-200 text-xs"
+          className="px-2 py-1 rounded bg-slate-50 border border-slate-200 text-xs"
           disabled={isCore}
         >
           <option value="text">Texte</option>
@@ -466,12 +473,13 @@ function FieldEditor({
         {/* Step */}
         <select
           value={field.step}
-          onChange={(e) => onUpdate({ step: parseInt(e.target.value) as 1 | 2 | 3 })}
-          className="px-2 py-1 rounded bg-white/[0.06] border border-slate-200 text-xs"
+          onChange={(e) => onUpdate({ step: parseInt(e.target.value) })}
+          className="px-2 py-1 rounded bg-slate-50 border border-slate-200 text-xs"
         >
           <option value={1}>Étape 1</option>
           <option value={2}>Étape 2</option>
           <option value={3}>Étape 3</option>
+          <option value={4}>Étape 4</option>
         </select>
 
         {/* Required */}
@@ -506,7 +514,7 @@ function FieldEditor({
               onUpdate({ options: e.target.value.split('\n').filter((o) => o.trim()) })
             }
             rows={3}
-            className="w-full mt-1 px-2 py-1 rounded bg-white/[0.06] border border-slate-200 text-xs resize-y"
+            className="w-full mt-1 px-2 py-1 rounded bg-slate-50 border border-slate-200 text-xs resize-y"
             placeholder={"Option 1\nOption 2\nOption 3"}
           />
         </div>

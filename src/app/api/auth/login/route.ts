@@ -47,10 +47,13 @@ export const POST = apiHandler({ public: true }, async (request) => {
       role: true,
       passwordHash: true,
       organizationId: true,
+      updatedAt: true,
     },
   })
 
   if (!user) {
+    // Timing-safe: perform a dummy bcrypt compare to prevent enumeration via timing
+    await compare(password, "$2a$12$000000000000000000000uGByaj7s6cVGEXOcsnPAPBXQlkPaEu6")
     const ctx = auditFromRequest(request, null)
     await audit(ctx, {
       action: AuditActions.LOGIN_FAILED,
@@ -60,6 +63,23 @@ export const POST = apiHandler({ public: true }, async (request) => {
     })
     logger.warn({ ip: ctx.ipAddress }, "Login failed: user not found")
     return NextResponse.json({ error: "Identifiants invalides" }, { status: 401 })
+  }
+
+  // Check if user account is disabled
+  if ((user as any).disabledAt) {
+    const ctx = auditFromRequest(request, null)
+    await audit(
+      { ...ctx, userId: user.id },
+      {
+        action: AuditActions.LOGIN_FAILED,
+        resource: "user",
+        resourceId: user.id,
+        details: { reason: "account_disabled" },
+        status: "DENIED",
+      }
+    )
+    logger.warn({ userId: user.id }, "Login failed: account disabled")
+    return NextResponse.json({ error: "Compte désactivé. Contactez un administrateur." }, { status: 403 })
   }
 
   if (!user.passwordHash) {

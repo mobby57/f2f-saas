@@ -1,10 +1,10 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect } from 'react'
 import { FormTemplateConfig, FormFieldConfig, DEFAULT_FORM_TEMPLATE } from '@/lib/form-templates/types'
 import { DynamicField } from '@/components/DynamicField'
 import { SignaturePad } from '@/components/SignaturePad'
-import { GeolocationCapture, GeoPosition } from '@/components/GeolocationCapture'
+import { GeolocationCapture } from '@/components/GeolocationCapture'
 import { InteractionTimer } from '@/components/InteractionTimer'
 import { saveAdhesionOffline, useOnlineStatus } from '@/lib/offline'
 
@@ -40,7 +40,12 @@ export function AdhesionForm({ campaigns, formTemplate }: Props) {
   const isOnline = useOnlineStatus()
   const [step, setStep] = useState(1)
   const [loading, setLoading] = useState(false)
-  const [result, setResult] = useState<{ success: boolean; error?: string; offline?: boolean } | null>(null)
+  const [result, setResult] = useState<{
+    success: boolean
+    error?: string
+    offline?: boolean
+    copyDelivery?: { donor: boolean; client: boolean }
+  } | null>(null)
 
   // Signature, géolocalisation, timer
   const [signature, setSignature] = useState("")
@@ -116,6 +121,7 @@ export function AdhesionForm({ campaigns, formTemplate }: Props) {
     return fields.every((f) => {
       if (!f.required) return true
       const val = form[f.id]
+      if (f.type === 'checkbox') return val === true
       if (val === undefined || val === '' || val === null) return false
       if (f.type === 'number' && f.validation?.min !== undefined) {
         return (val as number) >= f.validation.min
@@ -193,7 +199,7 @@ export function AdhesionForm({ campaigns, formTemplate }: Props) {
       const data = await res.json()
 
       if (res.ok) {
-        setResult({ success: true })
+        setResult({ success: true, copyDelivery: data.copyDelivery })
         resetAfterDelay(2000)
       } else {
         setResult({ success: false, error: data.error || data.ibanError })
@@ -243,6 +249,13 @@ export function AdhesionForm({ campaigns, formTemplate }: Props) {
             ? 'Sera synchronisée au retour du réseau'
             : 'Prochaine adhésion dans 2s...'}
         </p>
+        {!result.offline && result.copyDelivery && (
+          <p className="text-xs text-slate-500 mt-2">
+            {result.copyDelivery.donor
+              ? 'Une copie a été envoyée au donateur.'
+              : "La copie donateur n'a pas pu être remise immédiatement."}
+          </p>
+        )}
       </div>
     )
   }
@@ -250,6 +263,10 @@ export function AdhesionForm({ campaigns, formTemplate }: Props) {
   // ─── Rendu principal ────────────────────────────────────────────────────────
 
   const lastStep = totalSteps // Dernier step = confirmation
+  const canSubmit =
+    isStepValid(lastStep) &&
+    Boolean(signature) &&
+    Boolean(activeTemplate.legalText?.trim())
 
   return (
     <div className="max-w-lg mx-auto">
@@ -319,7 +336,7 @@ export function AdhesionForm({ campaigns, formTemplate }: Props) {
                 id="campaignId"
                 value={form.campaignId as string}
                 onChange={(e) => update('campaignId', e.target.value)}
-                className="w-full px-3 py-2.5 rounded-lg bg-white/[0.06] border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                className="w-full px-3 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
               >
                 {campaigns.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -344,7 +361,7 @@ export function AdhesionForm({ campaigns, formTemplate }: Props) {
             {step > 1 && (
               <button
                 onClick={() => setStep(step - 1)}
-                className="flex-1 py-3 rounded-lg border border-slate-200 text-sm font-medium hover:bg-white/[0.04] transition-colors"
+                className="flex-1 py-3 rounded-lg border border-slate-200 text-sm font-medium hover:bg-slate-50 transition-colors"
               >
                 ← Retour
               </button>
@@ -367,7 +384,7 @@ export function AdhesionForm({ campaigns, formTemplate }: Props) {
             {activeTemplate.steps[lastStep]?.title || 'Confirmer l\'adhésion'}
           </h2>
 
-          <div className="p-4 rounded-lg bg-white/[0.04] border border-slate-200 space-y-3">
+          <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-3">
             {/* Campagne */}
             <SummaryRow
               label="Campagne"
@@ -396,32 +413,26 @@ export function AdhesionForm({ campaigns, formTemplate }: Props) {
               })}
           </div>
 
-          {/* Mentions légales */}
+          <div className="space-y-4">
+              {fieldsForStep(lastStep).map((field) => (
+                <DynamicField
+                  key={field.id}
+                  config={field}
+                  value={form[field.id] ?? ''}
+                  onChange={update}
+                />
+              ))}
+          </div>
+
+          {/* Mentions légalement validées par l'association */}
           <div className="p-3 rounded-lg bg-blue-500/5 border border-blue-500/20 text-xs text-gray-400 space-y-2">
             <p className="font-semibold text-gray-300">Mandat de prélèvement SEPA</p>
-            {activeTemplate.steps[lastStep]?.description ? (
-              <p>{activeTemplate.steps[lastStep].description}</p>
+            {activeTemplate.legalText ? (
+              <p className="whitespace-pre-wrap">{activeTemplate.legalText}</p>
             ) : (
-              <>
-                <p>
-                  En signant ce mandat, le donateur autorise l&apos;association créancière à envoyer
-                  des instructions à sa banque pour débiter son compte, et sa banque à débiter
-                  son compte conformément aux instructions de l&apos;association créancière.
-                </p>
-                <p>
-                  Le donateur bénéficie d&apos;un droit de remboursement par sa banque selon les
-                  conditions décrites dans la convention de compte. Toute demande de
-                  remboursement doit être présentée dans les 8 semaines suivant la date de débit.
-                </p>
-                <p>
-                  Type de paiement : récurrent. RUM : attribuée automatiquement. ICS : communiqué
-                  par l&apos;association.
-                </p>
-                <p>
-                  Droit de rétractation : 14 jours à compter de la signature (art. L.221-18 du Code
-                  de la consommation).
-                </p>
-              </>
+              <p className="text-red-300">
+                L&apos;association doit publier ses mentions légalement validées avant toute signature.
+              </p>
             )}
           </div>
 
@@ -442,13 +453,13 @@ export function AdhesionForm({ campaigns, formTemplate }: Props) {
           <div className="flex gap-3 mt-4">
             <button
               onClick={() => setStep(step - 1)}
-              className="flex-1 py-3 rounded-lg border border-slate-200 text-sm font-medium hover:bg-white/[0.04] transition-colors"
+              className="flex-1 py-3 rounded-lg border border-slate-200 text-sm font-medium hover:bg-slate-50 transition-colors"
             >
               ← Retour
             </button>
             <button
               onClick={handleSubmit}
-              disabled={loading}
+              disabled={loading || !canSubmit}
               className="flex-1 py-3 rounded-lg bg-green-500 text-slate-800 font-medium text-sm disabled:opacity-60 hover:bg-green-600 transition-colors"
             >
               {loading ? 'Envoi...' : '✓ Valider l\'adhésion'}

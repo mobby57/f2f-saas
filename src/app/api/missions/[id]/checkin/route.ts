@@ -51,6 +51,13 @@ export const POST = apiHandler({}, async (_request, { session, params }) => {
     data: { userId: session.id, missionId, checkInAt: new Date() },
   })
 
+  if (mission.status === "PLANNED") {
+    await prisma.mission.update({
+      where: { id: missionId },
+      data: { status: "IN_PROGRESS" },
+    })
+  }
+
   await checkMissionCapacity(missionId)
 
   return NextResponse.json(checkin, { status: 201 })

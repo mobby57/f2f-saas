@@ -3,6 +3,7 @@ import { getSession } from "@/lib/auth"
 import { redirect } from "next/navigation"
 import { revalidatePath } from "next/cache"
 import Link from "next/link"
+import { SubmitButton } from "@/components/ui/SubmitButton"
 
 export default async function AdhesionDetailPage({
   params,
@@ -119,32 +120,32 @@ export default async function AdhesionDetailPage({
       {canAct && (
         <div className="flex gap-3 p-4 rounded-xl border border-blue-200 bg-blue-50">
           <form action={validateAdhesion}>
-            <button
-              type="submit"
-              className="px-5 py-2.5 rounded-lg bg-green-600 text-white font-medium text-sm hover:bg-green-700 transition-colors"
+            <SubmitButton
+              pendingText="Validation..."
+              className="px-5 py-2.5 rounded-lg bg-green-600 text-white font-medium text-sm hover:bg-green-700 transition-colors disabled:opacity-50"
             >
-              ✓ Valider l'adhésion
-            </button>
+              ✓ Valider l&apos;adhésion
+            </SubmitButton>
           </form>
           <form action={rejectAdhesion}>
-            <button
-              type="submit"
-              className="px-5 py-2.5 rounded-lg bg-red-600 text-white font-medium text-sm hover:bg-red-700 transition-colors"
+            <SubmitButton
+              pendingText="Rejet..."
+              className="px-5 py-2.5 rounded-lg bg-red-600 text-white font-medium text-sm hover:bg-red-700 transition-colors disabled:opacity-50"
             >
               ✗ Rejeter
-            </button>
+            </SubmitButton>
           </form>
         </div>
       )}
       {canCancel && (
         <div className="flex gap-3 p-4 rounded-xl border border-orange-200 bg-orange-50">
           <form action={cancelAdhesion}>
-            <button
-              type="submit"
-              className="px-5 py-2.5 rounded-lg bg-orange-600 text-white font-medium text-sm hover:bg-orange-700 transition-colors"
+            <SubmitButton
+              pendingText="Annulation..."
+              className="px-5 py-2.5 rounded-lg bg-orange-600 text-white font-medium text-sm hover:bg-orange-700 transition-colors disabled:opacity-50"
             >
               Annuler cette adhésion
-            </button>
+            </SubmitButton>
           </form>
           <span className="text-sm text-orange-700 self-center">Attrition manuelle — irréversible</span>
         </div>

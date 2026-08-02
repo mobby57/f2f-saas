@@ -31,7 +31,6 @@ async function main() {
   await prisma.invoice.deleteMany()
   await prisma.mission.deleteMany()
   await prisma.adhesion.deleteMany()
-  await prisma.donation.deleteMany()
   await prisma.formTemplate.deleteMany()
   await prisma.auditLog.deleteMany()
   await prisma.campaign.deleteMany()

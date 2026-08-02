@@ -84,6 +84,7 @@ describe("Adhesion Service", () => {
       donorEmail: "jean@test.com",
       iban: "FR7630006000011234567890189",
       monthlyAmount: 20,
+      signature: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
     }
 
     it("accepts valid adhesion without recruiterId", () => {

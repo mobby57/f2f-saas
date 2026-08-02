@@ -37,6 +37,7 @@ yarn-error.log*
 # local database
 prisma/dev.db
 prisma/dev.db-journal
+prisma/prisma/dev.db
 
 # vercel
 .vercel
@@ -49,3 +50,9 @@ next-env.d.ts
 extract-pdf.js
 gpf-cahier.txt
 build_output.txt
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/

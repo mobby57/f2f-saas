@@ -147,7 +147,7 @@ export default async function OnboardingDashboardPage() {
       </div>
 
       {/* Funnel visuel */}
-      <div className="border border-slate-200 rounded-xl p-6 bg-white/[0.02]">
+      <div className="border border-slate-200 rounded-xl p-6 bg-white">
         <h2 className="text-sm font-medium mb-4">Funnel d&apos;onboarding (30 derniers jours)</h2>
         <FunnelBar
           stages={[
@@ -163,7 +163,7 @@ export default async function OnboardingDashboardPage() {
 
       {/* Liste des onboardings récents */}
       <div className="border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-200 bg-white/[0.02] flex items-center justify-between">
+        <div className="px-4 py-3 border-b border-slate-200 bg-white flex items-center justify-between">
           <h2 className="text-sm font-medium">Onboardings récents</h2>
           <Link
             href="/dashboard/onboarding/list"
@@ -178,7 +178,7 @@ export default async function OnboardingDashboardPage() {
             lors de la validation d&apos;une adhésion.
           </p>
         ) : (
-          <div className="divide-y divide-white/5">
+          <div className="divide-y divide-slate-100">
             {recentOnboardings.map((o) => (
               <div key={o.id} className="px-4 py-3 flex items-center justify-between">
                 <div className="flex-1">

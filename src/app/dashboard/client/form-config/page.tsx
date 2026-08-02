@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma"
 import { getSession } from "@/lib/auth"
 import { redirect } from "next/navigation"
 import { FormTemplateEditor } from "./form-template-editor"
+import { parseAllowedFormFieldIds, FORM_DATA_CATALOG } from "@/lib/form-data-catalog"
 
 export default async function FormConfigPage() {
   const session = await getSession()
@@ -27,6 +28,15 @@ export default async function FormConfigPage() {
       })
     : []
 
+  const organization = session.organizationId
+    ? await prisma.organization.findUnique({
+        where: { id: session.organizationId },
+        select: { allowedFormFieldIds: true },
+      })
+    : null
+  const allowedFieldIds = parseAllowedFormFieldIds(organization?.allowedFormFieldIds)
+  const allowedFields = FORM_DATA_CATALOG.filter((field) => allowedFieldIds.includes(field.id))
+
   const parsedTemplates = templates.map((t) => ({
     ...t,
     fieldsConfig: JSON.parse(t.fieldsConfig),
@@ -43,7 +53,7 @@ export default async function FormConfigPage() {
         </p>
       </div>
 
-      <FormTemplateEditor templates={parsedTemplates} campaigns={campaigns} />
+      <FormTemplateEditor templates={parsedTemplates} campaigns={campaigns} allowedFields={allowedFields} />
     </div>
   )
 }

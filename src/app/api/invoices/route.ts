@@ -22,6 +22,10 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "organizationId requis" }, { status: 400 })
   }
 
+  if (session.role !== "ADMIN" && organizationId !== session.organizationId) {
+    return NextResponse.json({ error: "Accès refusé" }, { status: 403 })
+  }
+
   try {
     const invoices = await listInvoices(organizationId, {
       ...(status && { status }),
@@ -52,17 +56,11 @@ export async function POST(request: NextRequest) {
     const { organizationId, period, referenceDate } = body
 
     if (!organizationId || !period) {
-      return NextResponse.json(
-        { error: "organizationId et period requis" },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: "organizationId et period requis" }, { status: 400 })
     }
 
     if (!["week", "month"].includes(period)) {
-      return NextResponse.json(
-        { error: "period doit être 'week' ou 'month'" },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: "period doit être 'week' ou 'month'" }, { status: 400 })
     }
 
     const result = await generateInvoice(
@@ -79,7 +77,10 @@ export async function POST(request: NextRequest) {
       resourceId: result.invoiceId,
       details: { organizationId, period, adhesionCount: result.adhesionCount },
     })
-    logger.info({ organizationId, period, invoiceId: result.invoiceId, userId: session.id }, "Invoice generated")
+    logger.info(
+      { organizationId, period, invoiceId: result.invoiceId, userId: session.id },
+      "Invoice generated"
+    )
 
     return NextResponse.json(result, { status: 201 })
   } catch (error) {

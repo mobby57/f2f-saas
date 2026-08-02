@@ -33,6 +33,7 @@ export interface FormFieldConfig {
   placeholder?: string
   options?: string[] // For select/radio fields
   helpText?: string // Helper text below field
+  dataClassification?: "business" | "sensitive"
   conditionalOn?: { fieldId: string; value: string | number | boolean }
   validation?: {
     min?: number
@@ -47,6 +48,9 @@ export interface FormTemplateConfig {
   id?: string
   name?: string
   description?: string
+  templateId?: string
+  templateUpdatedAt?: string
+  legalText?: string
   fields: FormFieldConfig[]
   sections?: {
     donor: { title: string; description?: string }
@@ -60,13 +64,13 @@ export interface FormTemplateConfig {
 
 export const DEFAULT_FORM_TEMPLATE: FormTemplateConfig = {
   id: "default",
-  name: "Formulaire standard",
-  description: "Formulaire d'adhésion conforme mandat SEPA",
+  name: "Adhésion terrain - mandat SEPA",
+  description: "Collecte structurée des données utiles au mandat, au suivi donateur et à la conformité.",
   steps: {
-    1: { title: "Identité", description: "Informations personnelles du donateur" },
-    2: { title: "Adresse", description: "Adresse postale complète (obligatoire SEPA)" },
-    3: { title: "Paiement", description: "Coordonnées bancaires et montant" },
-    4: { title: "Confirmation", description: "Vérification et signature du mandat" },
+    1: { title: "Identité et contact", description: "Informations nécessaires au suivi de l'adhésion." },
+    2: { title: "Coordonnées postales", description: "Adresse de correspondance du donateur." },
+    3: { title: "Mandat de prélèvement", description: "Coordonnées bancaires et montant du don régulier." },
+    4: { title: "Consentements et signature", description: "Lecture des informations, choix de communication et signature du mandat." },
   },
   sections: {
     donor: { title: "Donateur", description: "Informations personnelles" },
@@ -167,6 +171,22 @@ export const DEFAULT_FORM_TEMPLATE: FormTemplateConfig = {
       label: "Montant mensuel (€)",
       defaultValue: 15,
       validation: { min: 5, max: 1000 },
+    },
+    {
+      id: "privacyNoticeAcknowledged",
+      mapping: "custom",
+      order: 13, visible: true, section: "custom", step: 4,
+      type: "checkbox", required: true,
+      label: "Le donateur confirme avoir reçu l'information sur le traitement de ses données personnelles.",
+      helpText: "Cette confirmation est requise avant la signature du mandat.",
+    },
+    {
+      id: "marketingConsent",
+      mapping: "custom",
+      order: 14, visible: true, section: "custom", step: 4,
+      type: "checkbox", required: false,
+      label: "Le donateur souhaite recevoir les actualités et appels à soutien de l'association.",
+      helpText: "Facultatif : ce choix n'a aucune incidence sur l'adhésion.",
     },
   ],
 }
