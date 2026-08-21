@@ -98,52 +98,52 @@ export default async function AlertsPage() {
       {/* Header */}
       <div>
         <h1 className="text-xl font-bold">Alertes qualité</h1>
-        <p className="text-sm text-gray-400 mt-0.5">
+        <p className="text-sm text-slate-500 mt-0.5">
           Suivi attrition — adhésions à vérifier
         </p>
       </div>
 
       {/* Résumé alertes */}
       <div className="grid grid-cols-3 gap-4">
-        <div className="p-4 rounded-xl border border-red-500/20 bg-red-500/5">
-          <p className="text-2xl font-bold text-red-400">{highCount}</p>
-          <p className="text-xs text-gray-400 mt-1">Critiques (J+180/365)</p>
+        <div className="p-4 rounded-xl border border-red-200 bg-red-50">
+          <p className="text-2xl font-bold text-red-700">{highCount}</p>
+          <p className="text-xs text-slate-500 mt-1">Critiques (J+180/365)</p>
         </div>
-        <div className="p-4 rounded-xl border border-yellow-500/20 bg-yellow-500/5">
-          <p className="text-2xl font-bold text-yellow-400">{mediumCount}</p>
-          <p className="text-xs text-gray-400 mt-1">Attention (J+90)</p>
+        <div className="p-4 rounded-xl border border-amber-200 bg-amber-50">
+          <p className="text-2xl font-bold text-amber-700">{mediumCount}</p>
+          <p className="text-xs text-slate-500 mt-1">Attention (J+90)</p>
         </div>
-        <div className="p-4 rounded-xl border border-blue-500/20 bg-blue-500/5">
-          <p className="text-2xl font-bold text-blue-400">{lowCount}</p>
-          <p className="text-xs text-gray-400 mt-1">À surveiller (J+30)</p>
+        <div className="p-4 rounded-xl border border-blue-200 bg-blue-50">
+          <p className="text-2xl font-bold text-blue-700">{lowCount}</p>
+          <p className="text-xs text-slate-500 mt-1">À surveiller (J+30)</p>
         </div>
       </div>
 
       {/* Liste alertes */}
-      <div className="border border-white/10 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-white/10 bg-white/[0.02]">
-          <h2 className="text-sm font-medium">{alerts.length} alertes actives</h2>
+      <div className="border border-slate-200 rounded-xl overflow-hidden bg-white">
+        <div className="px-4 py-3 border-b border-slate-200 bg-slate-50">
+          <h2 className="text-sm font-medium text-slate-700">{alerts.length} alertes actives</h2>
         </div>
         {alerts.length === 0 ? (
           <div className="p-8 text-center">
-            <p className="text-green-400 text-sm">✓ Aucune alerte — qualité excellente</p>
+            <p className="text-green-600 text-sm font-medium">✓ Aucune alerte — qualité excellente</p>
           </div>
         ) : (
-          <div className="divide-y divide-white/5">
+          <div className="divide-y divide-slate-100">
             {alerts.map((alert) => (
-              <div key={alert.id} className="px-4 py-3 flex items-center justify-between">
+              <div key={alert.id} className="px-4 py-3 flex items-center justify-between hover:bg-slate-50 transition-colors">
                 <div className="flex items-center gap-3">
                   <SeverityDot severity={alert.severity} />
                   <div>
-                    <p className="text-sm font-medium">{alert.donorName}</p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-sm font-medium text-slate-800">{alert.donorName}</p>
+                    <p className="text-xs text-slate-500">
                       {alert.campaign} · par {alert.recruiter}
                     </p>
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="text-sm font-medium">{alert.checkpoint}</p>
-                  <p className="text-xs text-gray-500">{alert.daysSince} jours</p>
+                  <p className="text-sm font-medium text-slate-700">{alert.checkpoint}</p>
+                  <p className="text-xs text-slate-400">{alert.daysSince} jours</p>
                 </div>
               </div>
             ))}

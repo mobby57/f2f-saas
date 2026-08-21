@@ -27,14 +27,26 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/dashboard/my-day", label: "Ma journée", icon: "📊", roles: ["FIELD"] },
   { href: "/dashboard/my-missions", label: "Mes missions", icon: "📍", roles: ["FIELD"] },
 
-  // Manager
+  // Manager (Partenaire)
+  { href: "/dashboard/partner", label: "Mon réseau", icon: "🤝", roles: ["MANAGER"] },
+  { href: "/dashboard/partner/contracts", label: "Mes contrats", icon: "📄", roles: ["MANAGER"] },
+  { href: "/dashboard/partner/invoices", label: "Mes factures", icon: "💰", roles: ["MANAGER"] },
   { href: "/dashboard/team", label: "Mon équipe", icon: "👥", roles: ["MANAGER"] },
   { href: "/dashboard/missions", label: "Missions", icon: "📍", roles: ["MANAGER", "ADMIN"] },
   { href: "/dashboard/performance", label: "Performance", icon: "📈", roles: ["MANAGER", "ADMIN"] },
+  { href: "/dashboard/quality", label: "Qualité", icon: "✅", roles: ["MANAGER", "ADMIN"] },
+  { href: "/dashboard/certification", label: "Certification", icon: "🏅", roles: ["MANAGER"] },
   { href: "/dashboard/alerts", label: "Alertes", icon: "🔔", roles: ["MANAGER", "ADMIN"] },
   { href: "/dashboard/planning", label: "Planning", icon: "📅", roles: ["MANAGER", "ADMIN"] },
 
-  // Admin
+  // Orchestrateur (Admin = MS Conseil)
+  { href: "/dashboard/orchestrator", label: "Orchestrateur", icon: "🎛️", roles: ["ADMIN"] },
+  { href: "/dashboard/orchestrator/contracts", label: "Contrats ONG", icon: "📄", roles: ["ADMIN"] },
+  { href: "/dashboard/orchestrator/applications", label: "Candidatures", icon: "📋", roles: ["ADMIN"] },
+  { href: "/dashboard/orchestrator/accompaniment", label: "Accompagnement", icon: "🎓", roles: ["ADMIN"] },
+  { href: "/dashboard/orchestrator/partners", label: "Réseau PME", icon: "🤝", roles: ["ADMIN"] },
+
+  // Admin — opérationnel
   { href: "/dashboard/campaigns", label: "Campagnes", icon: "🎯", roles: ["ADMIN", "MANAGER"] },
   { href: "/dashboard/adhesions", label: "Adhésions", icon: "📋", roles: ["ADMIN", "MANAGER"] },
   { href: "/dashboard/billing", label: "Facturation", icon: "💰", roles: ["ADMIN"] },
@@ -44,9 +56,11 @@ const NAV_ITEMS: NavItem[] = [
 
   // Client ONG
   { href: "/dashboard/client/portal", label: "Portail", icon: "🏢", roles: ["CLIENT"] },
+  { href: "/dashboard/client/contracts", label: "Mes contrats", icon: "📄", roles: ["CLIENT"] },
   { href: "/dashboard/client/kpi", label: "Mes KPI", icon: "📊", roles: ["CLIENT"] },
   { href: "/dashboard/client/campaigns", label: "Campagnes", icon: "🎯", roles: ["CLIENT"] },
   { href: "/dashboard/client/reports", label: "Rapports", icon: "📄", roles: ["CLIENT"] },
+  { href: "/dashboard/client/form-config", label: "Formulaires", icon: "📝", roles: ["CLIENT"] },
   { href: "/dashboard/client/audit", label: "Audit RGPD", icon: "🔒", roles: ["CLIENT"] },
 ]
 
@@ -63,15 +77,15 @@ export function Sidebar({ user }: SidebarProps) {
   }
 
   return (
-    <aside className="hidden lg:flex lg:flex-col w-64 border-r border-white/10 bg-white/[0.02]">
+    <aside className="hidden lg:flex lg:flex-col w-64 border-r border-slate-200 bg-slate-900">
       {/* Logo */}
-      <div className="p-5 border-b border-white/10">
+      <div className="p-5 border-b border-slate-200">
         <h1 className="text-lg font-bold tracking-tight">F2F<span className="text-blue-400">OS</span></h1>
         <p className="text-xs text-gray-500 mt-0.5">Field Fundraising Platform</p>
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto p-3 space-y-1" aria-label="Navigation principale">
+      <nav className="flex-1 overflow-y-auto p-3 space-y-0.5" aria-label="Navigation principale">
         {visibleItems.map((item) => {
           const isActive = pathname === item.href ||
             (item.href !== "/dashboard" && pathname.startsWith(item.href))
@@ -82,8 +96,8 @@ export function Sidebar({ user }: SidebarProps) {
               href={item.href}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${
                 isActive
-                  ? "bg-blue-500/10 text-blue-400 font-medium"
-                  : "text-gray-400 hover:text-gray-200 hover:bg-white/[0.04]"
+                  ? "bg-blue-500/15 text-blue-400 font-medium"
+                  : "text-gray-400 hover:text-white hover:bg-slate-50"
               }`}
               aria-current={isActive ? "page" : undefined}
             >
@@ -95,7 +109,7 @@ export function Sidebar({ user }: SidebarProps) {
       </nav>
 
       {/* User info */}
-      <div className="p-4 border-t border-white/10">
+      <div className="p-4 border-t border-slate-200">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center text-sm font-medium text-blue-400">
             {user.name.charAt(0)}

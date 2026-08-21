@@ -1,0 +1,925 @@
+openapi: 3.1.0
+info:
+  title: F2F Manager API
+  version: 1.0.0
+  description: |
+    API de la plateforme F2F Manager — pilotage de la collecte face-à-face.
+    
+    ## Authentification
+    JWT via cookie httpOnly (`f2f-token`). Obtenu via `POST /api/auth/login`.
+    
+    ## Multi-tenancy
+    Toutes les requêtes sont scopées à l'organisation de l'utilisateur connecté.
+    Les ADMIN ont accès cross-tenant.
+    
+    ## Rate Limiting
+    - Auth: 10 req/min
+    - API: 100 req/min  
+    - Export: 5 req/min
+    - PDF: 10 req/min
+    
+    Headers de réponse: `X-RateLimit-Remaining`, `Retry-After` (429)
+  contact:
+    name: MS Conseil
+    email: tech@ms-conseil.fr
+  license:
+    name: Propriétaire
+    identifier: LicenseRef-proprietary
+
+servers:
+  - url: http://localhost:3000
+    description: Développement local
+  - url: https://f2f-manager.vercel.app
+    description: Production
+
+tags:
+  - name: Auth
+    description: Authentification et gestion de session
+  - name: Adhesions
+    description: Gestion des adhésions (core business)
+  - name: Campaigns
+    description: Campagnes de collecte
+  - name: Invoices
+    description: Facturation et cycle de paiement
+  - name: Quality
+    description: Scoring qualité et attrition
+  - name: Onboarding
+    description: Parcours donateur post-signature
+  - name: Organizations
+    description: Gestion des organisations (tenants)
+  - name: Form Templates
+    description: Formulaires dynamiques par association
+  - name: Export
+    description: Export de données (CSV)
+  - name: Audit
+    description: Journal d'audit
+  - name: System
+    description: Santé, crons, webhooks
+
+paths:
+  /api/auth/login:
+    post:
+      tags: [Auth]
+      summary: Connexion
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  minLength: 3
+      responses:
+        '200':
+          description: Connexion réussie
+          headers:
+            Set-Cookie:
+              description: JWT dans cookie httpOnly
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    $ref: '#/components/schemas/SessionUser'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+
+  /api/auth/me:
+    get:
+      tags: [Auth]
+      summary: Utilisateur courant
+      operationId: getMe
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionUser'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/auth/logout:
+    post:
+      tags: [Auth]
+      summary: Déconnexion
+      operationId: logout
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Déconnecté
+
+  /api/adhesions:
+    get:
+      tags: [Adhesions]
+      summary: Lister les adhésions
+      operationId: listAdhesions
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: campaignId
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [PENDING, VALIDATED, REJECTED, CANCELLED]
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Adhesion'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+    post:
+      tags: [Adhesions]
+      summary: Créer une adhésion
+      operationId: createAdhesion
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAdhesionInput'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Adhesion'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  /api/campaigns:
+    get:
+      tags: [Campaigns]
+      summary: Lister les campagnes
+      operationId: listCampaigns
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [DRAFT, ACTIVE, PAUSED, COMPLETED]
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Campaign'
+    post:
+      tags: [Campaigns]
+      summary: Créer une campagne
+      operationId: createCampaign
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCampaignInput'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+
+  /api/invoices:
+    get:
+      tags: [Invoices]
+      summary: Lister les factures
+      operationId: listInvoices
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Invoice'
+    post:
+      tags: [Invoices]
+      summary: Générer une facture
+      operationId: generateInvoice
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [organizationId, period]
+              properties:
+                organizationId:
+                  type: string
+                period:
+                  type: string
+                  description: "Format: YYYY-MM ou YYYY-Www"
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invoice'
+
+  /api/invoices/{id}:
+    patch:
+      tags: [Invoices]
+      summary: Changer le statut d'une facture
+      operationId: updateInvoiceStatus
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status:
+                  type: string
+                  enum: [ISSUED, PAID, CANCELLED]
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invoice'
+
+  /api/quality:
+    get:
+      tags: [Quality]
+      summary: Scoring qualité et prédiction attrition
+      operationId: getQualityStats
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: campaignId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  survivalRates:
+                    type: object
+                  riskDistribution:
+                    type: object
+                  predictions:
+                    type: array
+
+  /api/form-templates:
+    get:
+      tags: [Form Templates]
+      summary: Récupérer le template applicable ou lister tous les templates
+      operationId: getFormTemplates
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: campaignId
+          in: query
+          schema:
+            type: string
+          description: Résoudre le template pour cette campagne
+        - name: list
+          in: query
+          schema:
+            type: string
+            enum: ['true']
+          description: Lister tous les templates de l'org
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FormTemplateConfig'
+    post:
+      tags: [Form Templates]
+      summary: Créer un template de formulaire
+      operationId: createFormTemplate
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, config]
+              properties:
+                name:
+                  type: string
+                config:
+                  $ref: '#/components/schemas/FormTemplateConfig'
+                campaignId:
+                  type: string
+                isDefault:
+                  type: boolean
+                primaryColor:
+                  type: string
+                legalText:
+                  type: string
+      responses:
+        '201':
+          description: Template créé
+
+  /api/form-templates/{id}:
+    get:
+      tags: [Form Templates]
+      summary: Récupérer un template par ID
+      operationId: getFormTemplate
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Template trouvé
+    patch:
+      tags: [Form Templates]
+      summary: Mettre à jour un template
+      operationId: updateFormTemplate
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Template mis à jour
+    delete:
+      tags: [Form Templates]
+      summary: Supprimer un template
+      operationId: deleteFormTemplate
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Template supprimé
+
+  /api/audit:
+    get:
+      tags: [Audit]
+      summary: Consulter les logs d'audit
+      operationId: getAuditLogs
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: resource
+          in: query
+          schema:
+            type: string
+        - name: action
+          in: query
+          schema:
+            type: string
+        - name: userId
+          in: query
+          schema:
+            type: string
+        - name: since
+          in: query
+          schema:
+            type: string
+            format: date-time
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+            maximum: 200
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AuditLog'
+                  pagination:
+                    type: object
+                    properties:
+                      total:
+                        type: integer
+                      limit:
+                        type: integer
+                      offset:
+                        type: integer
+                      hasMore:
+                        type: boolean
+
+  /api/export/adhesions:
+    get:
+      tags: [Export]
+      summary: Export CSV des adhésions
+      operationId: exportAdhesionsCsv
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: campaignId
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Fichier CSV
+          content:
+            text/csv:
+              schema:
+                type: string
+
+  /api/onboarding:
+    get:
+      tags: [Onboarding]
+      summary: Lister les parcours d'onboarding
+      operationId: listOnboardings
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+
+  /api/onboarding/funnel:
+    get:
+      tags: [Onboarding]
+      summary: Funnel de conversion onboarding
+      operationId: getOnboardingFunnel
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /api/onboarding/kpis:
+    get:
+      tags: [Onboarding]
+      summary: KPIs dashboard onboarding
+      operationId: getOnboardingKpis
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /api/health:
+    get:
+      tags: [System]
+      summary: Health check
+      operationId: healthCheck
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [ok]
+                  timestamp:
+                    type: string
+                    format: date-time
+
+  /api/pricing:
+    get:
+      tags: [System]
+      summary: Plans et simulation pricing SaaS
+      operationId: getPricing
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /api/simulation:
+    get:
+      tags: [System]
+      summary: Simulation de marge
+      operationId: getSimulation
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: f2f-token
+
+  responses:
+    Unauthorized:
+      description: Non authentifié
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+                example: "Non authentifié"
+    BadRequest:
+      description: Données invalides
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+    RateLimited:
+      description: Trop de requêtes
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+                example: "Trop de tentatives. Réessayez dans 1 minute."
+
+  schemas:
+    SessionUser:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+          enum: [ADMIN, MANAGER, FIELD, CLIENT]
+        organizationId:
+          type: string
+          nullable: true
+
+    Adhesion:
+      type: object
+      properties:
+        id:
+          type: string
+        campaignId:
+          type: string
+        recruiterId:
+          type: string
+        donorFirstName:
+          type: string
+        donorLastName:
+          type: string
+        donorEmail:
+          type: string
+          format: email
+        donorPhone:
+          type: string
+          nullable: true
+        iban:
+          type: string
+        ibanValid:
+          type: boolean
+        monthlyAmount:
+          type: number
+        status:
+          type: string
+          enum: [PENDING, VALIDATED, REJECTED, CANCELLED]
+        customFields:
+          type: string
+          nullable: true
+          description: JSON string des champs personnalisés
+        oneMonthOk:
+          type: boolean
+          nullable: true
+        threeMonthOk:
+          type: boolean
+          nullable: true
+        sixMonthOk:
+          type: boolean
+          nullable: true
+        twelveMonthOk:
+          type: boolean
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+
+    CreateAdhesionInput:
+      type: object
+      required: [campaignId, donorFirstName, donorLastName, donorEmail, iban, monthlyAmount]
+      properties:
+        campaignId:
+          type: string
+        recruiterId:
+          type: string
+          description: Optionnel — injecté depuis la session si absent
+        donorFirstName:
+          type: string
+          minLength: 2
+        donorLastName:
+          type: string
+          minLength: 2
+        donorEmail:
+          type: string
+          format: email
+        donorPhone:
+          type: string
+        donorAddress:
+          type: string
+        iban:
+          type: string
+          minLength: 15
+          maxLength: 34
+        monthlyAmount:
+          type: number
+          minimum: 5
+        customFields:
+          type: string
+          description: JSON string des champs dynamiques
+
+    Campaign:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        client:
+          type: string
+        budget:
+          type: number
+        startDate:
+          type: string
+          format: date-time
+        endDate:
+          type: string
+          format: date-time
+          nullable: true
+        status:
+          type: string
+          enum: [DRAFT, ACTIVE, PAUSED, COMPLETED]
+        organizationId:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    CreateCampaignInput:
+      type: object
+      required: [name, client, budget, startDate]
+      properties:
+        name:
+          type: string
+        client:
+          type: string
+        budget:
+          type: number
+          minimum: 0
+        startDate:
+          type: string
+          format: date
+        endDate:
+          type: string
+          format: date
+        organizationId:
+          type: string
+
+    Invoice:
+      type: object
+      properties:
+        id:
+          type: string
+        organizationId:
+          type: string
+        number:
+          type: string
+        periodStart:
+          type: string
+          format: date-time
+        periodEnd:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum: [DRAFT, ISSUED, PAID, CANCELLED]
+        totalGross:
+          type: number
+        totalOrgShare:
+          type: number
+        totalAgency:
+          type: number
+        adhesionCount:
+          type: integer
+        pdfUrl:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+
+    FormTemplateConfig:
+      type: object
+      properties:
+        fields:
+          type: array
+          items:
+            $ref: '#/components/schemas/FormFieldConfig'
+        steps:
+          type: object
+          additionalProperties:
+            type: object
+            properties:
+              title:
+                type: string
+              description:
+                type: string
+
+    FormFieldConfig:
+      type: object
+      required: [id, mapping, order, step, label]
+      properties:
+        id:
+          type: string
+        mapping:
+          type: string
+          description: "DB field name or 'custom'"
+        order:
+          type: integer
+        step:
+          type: integer
+        type:
+          type: string
+          enum: [text, email, phone, tel, number, date, select, radio, iban, textarea, checkbox]
+        required:
+          type: boolean
+        label:
+          type: string
+        placeholder:
+          type: string
+        options:
+          type: array
+          items:
+            type: string
+        helpText:
+          type: string
+        defaultValue:
+          oneOf:
+            - type: string
+            - type: number
+            - type: boolean
+        validation:
+          type: object
+          properties:
+            min:
+              type: number
+            max:
+              type: number
+            minLength:
+              type: integer
+            maxLength:
+              type: integer
+            pattern:
+              type: string
+
+    AuditLog:
+      type: object
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+          nullable: true
+        userEmail:
+          type: string
+          nullable: true
+        action:
+          type: string
+        resource:
+          type: string
+        resourceId:
+          type: string
+          nullable: true
+        details:
+          type: string
+          nullable: true
+          description: JSON
+        status:
+          type: string
+          enum: [SUCCESS, FAILURE, DENIED]
+        ipAddress:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+
+    Pagination:
+      type: object
+      properties:
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+        totalPages:
+          type: integer

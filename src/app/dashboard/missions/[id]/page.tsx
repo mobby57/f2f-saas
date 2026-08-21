@@ -51,6 +51,17 @@ export default async function MissionDetailPage({
     const currentSession = await getSession()
     if (!currentSession) return
 
+    // Enforce mission capacity
+    const currentMission = await prisma.mission.findUnique({
+      where: { id },
+      include: { _count: { select: { checkins: true } } },
+    })
+
+    if (!currentMission) return
+    if (currentMission._count.checkins >= currentMission.capacity) {
+      throw new Error(`Mission complète — capacité maximale atteinte (${currentMission.capacity} collecteurs)`)
+    }
+
     await prisma.checkin.create({
       data: {
         userId: currentSession.id,
@@ -91,23 +102,24 @@ export default async function MissionDetailPage({
   const userActiveCheckin = mission.checkins.find(
     (c) => c.user.name === session.name && !c.checkOutAt
   )
+  const missionFull = mission.checkins.length >= mission.capacity
 
   return (
     <div className="space-y-6">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-sm text-gray-400">
-        <Link href="/dashboard/missions" className="hover:text-white transition-colors">
+      <div className="flex items-center gap-2 text-sm text-slate-500">
+        <Link href="/dashboard/missions" className="hover:text-slate-900 transition-colors">
           Missions
         </Link>
         <span>/</span>
-        <span className="text-white">{mission.location}</span>
+        <span className="text-slate-800">{mission.location}</span>
       </div>
 
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">{mission.location}</h1>
-          <p className="text-sm text-gray-400 mt-1">
+          <p className="text-sm text-slate-500 mt-1">
             {new Date(mission.date).toLocaleDateString("fr-FR", {
               weekday: "long",
               day: "numeric",
@@ -116,15 +128,36 @@ export default async function MissionDetailPage({
             })}
           </p>
         </div>
-        <StatusBadge status={mission.status} />
+        <div className="flex items-center gap-3">
+          {isManager && (
+            <Link
+              href={`/dashboard/missions/${mission.id}/edit`}
+              className="px-4 py-2 rounded-lg border border-slate-200 text-sm text-slate-600 hover:bg-slate-50 transition-colors"
+            >
+              Modifier
+            </Link>
+          )}
+          <StatusBadge status={mission.status} />
+        </div>
       </div>
 
       {/* Info cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <InfoCard label="Équipe" value={mission.team.name} />
         <InfoCard label="Campagne" value={`${mission.campaign.name} (${mission.campaign.client})`} />
-        <InfoCard label="Check-ins" value={`${mission.checkins.length} / ${mission.team.members.length}`} />
+        <InfoCard label="Check-ins" value={`${mission.checkins.length} / ${mission.capacity}`} />
+        <InfoCard
+          label="Taux remplissage"
+          value={`${Math.round((mission.checkins.length / mission.capacity) * 100)}%`}
+        />
       </div>
+
+      {/* Capacity warning */}
+      {mission.checkins.length >= mission.capacity && (
+        <div className="px-4 py-3 rounded-lg bg-amber-50 border border-amber-200 text-sm text-amber-800">
+          ⚠️ Mission complète — capacité maximale atteinte ({mission.capacity} collecteurs)
+        </div>
+      )}
 
       {/* Actions */}
       <div className="flex flex-wrap gap-3">
@@ -132,19 +165,25 @@ export default async function MissionDetailPage({
         {mission.status !== "CANCELLED" && mission.status !== "COMPLETED" && (
           <>
             {!userActiveCheckin ? (
-              <form action={checkin}>
-                <button
-                  type="submit"
-                  className="px-4 py-2 rounded-lg bg-green-600 text-sm font-medium text-white hover:bg-green-700 transition-colors"
-                >
-                  ✓ Check-in
-                </button>
-              </form>
+              missionFull ? (
+                <span className="px-4 py-2 rounded-lg bg-slate-100 text-sm text-slate-400 cursor-not-allowed">
+                  Mission complète
+                </span>
+              ) : (
+                <form action={checkin}>
+                  <button
+                    type="submit"
+                    className="px-4 py-2 rounded-lg bg-green-600 text-sm font-medium text-slate-800 hover:bg-green-700 transition-colors"
+                  >
+                    ✓ Check-in
+                  </button>
+                </form>
+              )
             ) : (
               <form action={checkout}>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg bg-orange-600 text-sm font-medium text-white hover:bg-orange-700 transition-colors"
+                  className="px-4 py-2 rounded-lg bg-orange-600 text-sm font-medium text-slate-800 hover:bg-orange-700 transition-colors"
                 >
                   ✕ Check-out
                 </button>
@@ -171,7 +210,7 @@ export default async function MissionDetailPage({
                 type="submit"
                 name="status"
                 value="COMPLETED"
-                className="px-4 py-2 rounded-lg bg-green-600 text-sm font-medium text-white hover:bg-green-700 transition-colors"
+                className="px-4 py-2 rounded-lg bg-green-600 text-sm font-medium text-slate-800 hover:bg-green-700 transition-colors"
               >
                 ✓ Terminer
               </button>
@@ -192,14 +231,14 @@ export default async function MissionDetailPage({
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Check-ins timeline */}
-        <div className="border border-white/10 rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+        <div className="border border-slate-200 rounded-xl overflow-hidden">
+          <div className="px-4 py-3 border-b border-slate-200 bg-white">
             <h2 className="text-sm font-medium">Présences</h2>
           </div>
           {mission.checkins.length === 0 ? (
-            <p className="p-4 text-sm text-gray-500">Aucun check-in enregistré</p>
+            <p className="p-4 text-sm text-slate-400">Aucun check-in enregistré</p>
           ) : (
-            <div className="divide-y divide-white/5">
+            <div className="divide-y divide-slate-100">
               {mission.checkins.map((checkin) => (
                 <div key={checkin.id} className="px-4 py-3 flex items-center justify-between">
                   <div className="flex items-center gap-3">
@@ -208,7 +247,7 @@ export default async function MissionDetailPage({
                     </div>
                     <div>
                       <p className="text-sm font-medium">{checkin.user.name}</p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-slate-400">
                         Arrivée : {new Date(checkin.checkInAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}
                       </p>
                     </div>
@@ -229,13 +268,13 @@ export default async function MissionDetailPage({
         </div>
 
         {/* Team members expected */}
-        <div className="border border-white/10 rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+        <div className="border border-slate-200 rounded-xl overflow-hidden">
+          <div className="px-4 py-3 border-b border-slate-200 bg-white">
             <h2 className="text-sm font-medium">
               Équipe attendue ({mission.team.members.length})
             </h2>
           </div>
-          <div className="divide-y divide-white/5">
+          <div className="divide-y divide-slate-100">
             {mission.team.members.map((member) => {
               const memberCheckin = mission.checkins.find(
                 (c) => c.user.name === member.name
@@ -243,7 +282,7 @@ export default async function MissionDetailPage({
               return (
                 <div key={member.id} className="px-4 py-3 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold">
+                    <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs font-bold">
                       {member.name.charAt(0)}
                     </div>
                     <p className="text-sm">{member.name}</p>
@@ -251,7 +290,7 @@ export default async function MissionDetailPage({
                   {memberCheckin ? (
                     <span className="text-xs text-green-400">✓ Présent</span>
                   ) : (
-                    <span className="text-xs text-gray-500">—</span>
+                    <span className="text-xs text-slate-400">—</span>
                   )}
                 </div>
               )
@@ -265,8 +304,8 @@ export default async function MissionDetailPage({
 
 function InfoCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="p-4 rounded-xl border border-white/10 bg-white/[0.03]">
-      <p className="text-xs text-gray-400">{label}</p>
+    <div className="p-4 rounded-xl border border-slate-200 bg-white">
+      <p className="text-xs text-slate-500">{label}</p>
       <p className="text-sm font-medium mt-1">{value}</p>
     </div>
   )
@@ -274,7 +313,7 @@ function InfoCard({ label, value }: { label: string; value: string }) {
 
 function StatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
-    PLANNED: "bg-gray-500/10 text-gray-400 border-gray-500/20",
+    PLANNED: "bg-gray-500/10 text-slate-500 border-gray-500/20",
     IN_PROGRESS: "bg-blue-500/10 text-blue-400 border-blue-500/20",
     COMPLETED: "bg-green-500/10 text-green-400 border-green-500/20",
     CANCELLED: "bg-red-500/10 text-red-400 border-red-500/20",

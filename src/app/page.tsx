@@ -2,203 +2,305 @@ import Link from "next/link"
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#0b0f19] text-white">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       {/* Header */}
-      <header className="border-b border-white/5">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <span className="text-lg font-bold tracking-tight">F2F Manager</span>
-          <div className="flex items-center gap-4">
+      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-slate-200">
+        <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
+          <h1 className="text-lg font-bold">F2F <span className="text-blue-600">Manager</span></h1>
+          <nav className="hidden md:flex items-center gap-6">
+            <Link href="/partners" className="text-sm text-slate-500 hover:text-slate-900 transition">
+              Réseau
+            </Link>
+            <Link href="/partners/apply" className="text-sm text-slate-500 hover:text-slate-900 transition">
+              Devenir partenaire
+            </Link>
+            <Link href="/api-docs" className="text-sm text-slate-500 hover:text-slate-900 transition">
+              API
+            </Link>
             <Link
               href="/login"
-              className="text-sm text-gray-400 hover:text-white transition"
+              className="px-5 py-2.5 rounded-lg bg-blue-600 text-sm font-semibold text-white hover:bg-blue-700 transition shadow-sm"
             >
               Se connecter
             </Link>
-            <Link
-              href="/login"
-              className="text-sm px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 transition"
-            >
-              Accéder à la plateforme
-            </Link>
-          </div>
+          </nav>
+          {/* Mobile: bouton connexion toujours visible */}
+          <Link
+            href="/login"
+            className="md:hidden px-4 py-2 rounded-lg bg-blue-600 text-sm font-semibold text-white hover:bg-blue-700 transition"
+          >
+            Connexion
+          </Link>
         </div>
       </header>
 
       {/* Hero */}
-      <section className="max-w-6xl mx-auto px-6 pt-24 pb-16">
-        <div className="max-w-3xl">
-          <div className="inline-block px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-medium mb-6">
-            Plateforme SaaS pour le Face-to-Face fundraising
-          </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
-            Pilotez la qualité de vos adhésions,{" "}
-            <span className="text-blue-400">pas juste le volume.</span>
-          </h1>
-          <p className="text-lg text-gray-400 mt-6 max-w-2xl leading-relaxed">
-            F2F Manager est la première plateforme qui combine gestion terrain,
-            scoring qualité et pilotage financier pour les agences de collecte
-            face-to-face et les ONG.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 mt-10">
-            <Link
-              href="/login"
-              className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 font-medium transition"
-            >
-              Démarrer gratuitement
-            </Link>
-            <a
-              href="#fonctionnalites"
-              className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-white/10 hover:bg-white/5 font-medium transition"
-            >
-              Découvrir les fonctionnalités
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Social proof */}
-      <section className="border-y border-white/5 bg-white/[0.01]">
-        <div className="max-w-6xl mx-auto px-6 py-10">
-          <p className="text-sm text-gray-500 text-center mb-6">
-            Conçu pour les professionnels du fundraising terrain
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 text-center">
-            <Metric value="260 €" label="par adhésion" />
-            <Metric value="&lt; 12%" label="attrition 1 mois" />
-            <Metric value="0.78" label="score qualité moyen" />
-            <Metric value="48h" label="onboarding" />
-          </div>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section id="fonctionnalites" className="max-w-6xl mx-auto px-6 py-24">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl font-bold">Tout ce qu&apos;il faut pour piloter le F2F</h2>
-          <p className="text-gray-400 mt-3 max-w-xl mx-auto">
-            Une plateforme unifiée qui remplace vos fichiers Excel, vos emails
-            de reporting et vos outils disparates.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <Feature
-            title="Quality Engine"
-            description="Scoring automatique des adhésions à 1, 3, 6 et 12 mois. Détection précoce de l'attrition."
-            icon="🧠"
-          />
-          <Feature
-            title="Dashboard temps réel"
-            description="KPIs financiers, volume, qualité et performance recruteurs en un coup d'œil."
-            icon="📊"
-          />
-          <Feature
-            title="Gestion des campagnes"
-            description="Multi-campagnes, multi-ONG. Planification des missions et suivi terrain."
-            icon="🎯"
-          />
-          <Feature
-            title="Facturation automatique"
-            description="Génération des factures, suivi des paiements, marge en temps réel."
-            icon="💰"
-          />
-          <Feature
-            title="Conformité RGPD"
-            description="Hébergement France, chiffrement, registre de traitement, consentement intégré."
-            icon="🔒"
-          />
-          <Feature
-            title="Multi-tenant"
-            description="Plusieurs organisations, équipes et rôles. Chaque ONG voit uniquement ses données."
-            icon="🏢"
-          />
-        </div>
-      </section>
-
-      {/* Pricing preview */}
-      <section className="border-t border-white/5 bg-white/[0.01]">
-        <div className="max-w-6xl mx-auto px-6 py-24">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold">Tarification simple et transparente</h2>
-            <p className="text-gray-400 mt-3">
-              Abonnement mensuel + commission à la performance. Pas de surprise.
+      <main className="flex-1">
+        <section className="flex flex-col items-center justify-center px-6 pt-20 pb-16 text-center">
+          <div className="max-w-3xl space-y-6">
+            <p className="text-sm font-semibold text-blue-600 uppercase tracking-wide">
+              Réseau orchestré de collecte face-à-face
             </p>
+            <h2 className="text-4xl sm:text-5xl font-bold tracking-tight leading-tight text-slate-900">
+              La qualité mesurable
+              <br />
+              <span className="text-blue-600">au service du don régulier</span>
+            </h2>
+            <p className="text-lg text-slate-500 max-w-2xl mx-auto">
+              MS Conseil orchestre un réseau de PME de collecte sélectionnées,
+              formées et certifiées. Une plateforme unique pour les ONG, une qualité
+              garantie par les données, pas par les promesses.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+              <Link
+                href="#ong"
+                className="px-6 py-3 rounded-lg bg-blue-600 text-sm font-semibold text-white hover:bg-blue-700 transition w-full sm:w-auto shadow-md shadow-blue-600/20"
+              >
+                Je suis une association →
+              </Link>
+              <Link
+                href="#pme"
+                className="px-6 py-3 rounded-lg border border-slate-200 text-sm font-semibold text-slate-700 hover:border-blue-400 hover:text-blue-600 transition w-full sm:w-auto"
+              >
+                Je veux collecter pour des ONG →
+              </Link>
+            </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <PricingCard
-              name="Starter"
-              price="199"
-              commission="5"
-              features={["10 utilisateurs", "2 campagnes", "Dashboard", "Support email"]}
-            />
-            <PricingCard
-              name="Pro"
-              price="499"
-              commission="3"
-              features={["50 utilisateurs", "10 campagnes", "Quality Engine", "Facturation auto", "API"]}
-              highlighted
-            />
-            <PricingCard
-              name="Enterprise"
-              price="1 499"
-              commission="2"
-              features={["Illimité", "Multi-tenant", "IA prédictive", "SLA 99.9%", "Account manager"]}
-            />
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* CTA */}
-      <section className="max-w-6xl mx-auto px-6 py-24 text-center">
-        <h2 className="text-3xl font-bold">
-          Prêt à transformer votre gestion F2F ?
-        </h2>
-        <p className="text-gray-400 mt-3 max-w-lg mx-auto">
-          Démarrez en 48h. Aucune carte bancaire requise pour l&apos;essai.
-        </p>
-        <Link
-          href="/login"
-          className="inline-flex items-center justify-center mt-8 px-8 py-4 rounded-lg bg-blue-600 hover:bg-blue-500 text-lg font-medium transition"
-        >
-          Commencer maintenant
-        </Link>
-      </section>
+        {/* Le problème */}
+        <section className="px-6 py-16 border-t border-slate-200">
+          <div className="max-w-4xl mx-auto">
+            <h3 className="text-2xl font-bold text-center mb-8 text-slate-900">Le problème du face-à-face</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <ProblemCard
+                icon="🔀"
+                title="Fragmentation"
+                text="Chaque agence a ses outils, ses méthodes, ses indicateurs. Les ONG comparent l'incomparable."
+              />
+              <ProblemCard
+                icon="❓"
+                title="Qualité opaque"
+                text="Le taux de maintien à 6 ou 12 mois est souvent inconnu, tardif ou contestable."
+              />
+              <ProblemCard
+                icon="📊"
+                title="Pas de standard"
+                text="Pas de référentiel commun. Impossible de benchmarker, certifier ou piloter objectivement."
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* La solution */}
+        <section className="px-6 py-16 bg-white border-t border-slate-200">
+          <div className="max-w-4xl mx-auto text-center">
+            <h3 className="text-2xl font-bold mb-3 text-slate-900">Notre solution : un réseau orchestré</h3>
+            <p className="text-slate-500 max-w-2xl mx-auto mb-10">
+              Un interlocuteur unique pour les ONG. Des PME accompagnées et labellisées.
+              Une plateforme qui mesure tout, en temps réel.
+            </p>
+            <div className="bg-slate-100 border border-slate-200 rounded-2xl p-8 text-left">
+              <div className="font-mono text-sm text-slate-700 space-y-3">
+                <p className="text-slate-900 font-semibold">Le flux :</p>
+                <p>
+                  <span className="text-blue-600 font-medium">Association</span>
+                  {" ── contrat unique ──▸ "}
+                  <span className="text-emerald-600 font-medium">MS Conseil</span>
+                  {" ── sous-traitance ──▸ "}
+                  <span className="text-amber-600 font-medium">PME labellisée</span>
+                </p>
+                <p className="text-slate-400 text-xs mt-4">
+                  L'ONG signe un seul contrat. MS Conseil sélectionne les meilleurs partenaires,
+                  supervise la qualité, et garantit la transparence via la plateforme.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Pour les ONG */}
+        <section id="ong" className="px-6 py-16 border-t border-slate-200">
+          <div className="max-w-4xl mx-auto">
+            <div className="flex items-center gap-3 mb-6">
+              <span className="text-3xl">🏛️</span>
+              <h3 className="text-2xl font-bold text-slate-900">Pour les associations</h3>
+            </div>
+            <p className="text-slate-500 mb-8 max-w-2xl">
+              Vous externalisez votre collecte face-à-face sans perdre le contrôle.
+              Un prix par adhésion, une qualité mesurée, une transparence totale.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <BenefitCard icon="📄" title="Un seul contrat" text="Un interlocuteur, un prix (260€/adhésion), zéro complexité multi-prestataire" />
+              <BenefitCard icon="✅" title="Qualité garantie" text="Scoring objectif à M1, M3, M6, M12. Bonus si survie > seuil, malus sinon." />
+              <BenefitCard icon="📊" title="Portail temps réel" text="KPIs, adhésions, qualité, exports — tout visible 24/7 sans demander" />
+              <BenefitCard icon="🏅" title="Partenaires certifiés" text="Vos campagnes sont confiées à des PME notées Bronze → Platinum" />
+              <BenefitCard icon="🔒" title="RGPD intégré" text="DPA, audit trail, isolation des données, notification violations 24h" />
+              <BenefitCard icon="🔄" title="Remplacement garanti" text="Un partenaire décroche ? MS Conseil réattribue sans interruption" />
+            </div>
+            <div className="mt-8 text-center">
+              <Link
+                href="/contact"
+                className="inline-block px-6 py-3 rounded-lg bg-blue-600 text-sm font-semibold text-white hover:bg-blue-700 transition shadow-md shadow-blue-600/20"
+              >
+                Demander une présentation
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Pour les PME */}
+        <section id="pme" className="px-6 py-16 bg-white border-t border-slate-200">
+          <div className="max-w-4xl mx-auto">
+            <div className="flex items-center gap-3 mb-6">
+              <span className="text-3xl">🚀</span>
+              <h3 className="text-2xl font-bold text-slate-900">Pour les PME de collecte</h3>
+            </div>
+            <p className="text-slate-500 mb-8 max-w-2xl">
+              Vous voulez vous lancer ou structurer votre activité ?
+              Rejoignez un réseau qui vous donne accès au marché, vous forme et vous certifie.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <BenefitCard icon="📈" title="Accès aux contrats ONG" text="Dès votre intégration, des campagnes vous sont attribuées selon votre capacité" />
+              <BenefitCard icon="🎓" title="Accompagnement complet" text="12 étapes d'onboarding, formation terrain et outils, mentorat par MS Conseil" />
+              <BenefitCard icon="🏅" title="Label qualité" text="Certification mesurable (Bronze → Platinum). Plus vous performez, plus vous grandissez." />
+              <BenefitCard icon="🛠️" title="Outils pro inclus" text="App terrain offline, scoring, facturation auto, onboarding donateur" />
+              <BenefitCard icon="💰" title="Rétrocession claire" text="230€/adhésion (standard). Bonus qualité en plus. Facturation mensuelle auto." />
+              <BenefitCard icon="🤝" title="Réseau solidaire" text="Pas seul face au marché. Un cadre, des standards, une marque collective." />
+            </div>
+            <div className="mt-8 text-center">
+              <Link
+                href="/partners/apply"
+                className="inline-block px-6 py-3 rounded-lg bg-emerald-600 text-sm font-semibold text-white hover:bg-emerald-700 transition shadow-md shadow-emerald-600/20"
+              >
+                Déposer ma candidature
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Comment ça marche */}
+        <section className="px-6 py-16 border-t border-slate-200">
+          <div className="max-w-4xl mx-auto">
+            <h3 className="text-2xl font-bold text-center mb-10 text-slate-900">Comment ça marche</h3>
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+              <StepCard number="1" title="L'ONG signe" text="Un contrat unique avec MS Conseil (volume, zones, budget)" />
+              <StepCard number="2" title="MS attribue" text="Les meilleures PME du réseau sont affectées selon zone + certif" />
+              <StepCard number="3" title="Les PME collectent" text="Terrain, app mobile, qualité mesurée en temps réel" />
+              <StepCard number="4" title="La qualité monte" text="Scoring, bonus, label. Les meilleurs grandissent." />
+            </div>
+          </div>
+        </section>
+
+        {/* Chiffres */}
+        <section className="px-6 py-16 bg-white border-t border-slate-200">
+          <div className="max-w-3xl mx-auto">
+            <h3 className="text-2xl font-bold text-center mb-8 text-slate-900">La plateforme en chiffres</h3>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <StatCard label="Modèles de données" value="23" />
+              <StatCard label="Routes API" value="72" />
+              <StatCard label="Tests passants" value="704" />
+              <StatCard label="Pages applicatives" value="46" />
+            </div>
+          </div>
+        </section>
+
+        {/* CTA double — pas de prix affiché (évolue selon les garanties) */}
+        <section className="px-6 py-16 border-t border-slate-200">
+          <div className="max-w-3xl mx-auto">
+            <h3 className="text-2xl font-bold text-center mb-3 text-slate-900">Deux façons de travailler avec nous</h3>
+            <p className="text-slate-500 text-center mb-8 max-w-lg mx-auto">
+              Chaque relation est sur-mesure. Contactez-nous pour un devis adapté à vos besoins.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="p-6 rounded-xl border border-slate-200 bg-white flex flex-col">
+                <p className="text-sm font-medium text-slate-500">Associations & Fondations</p>
+                <h4 className="text-xl font-bold text-slate-800 mt-2">Externalisez votre collecte</h4>
+                <ul className="mt-4 space-y-2 flex-1">
+                  {[
+                    "Collecte terrain clé en main",
+                    "Portail client temps réel",
+                    "Qualité garantie contractuellement",
+                    "Partenaires certifiés (Bronze → Platinum)",
+                    "RGPD & conformité intégrés",
+                    "Rapports automatiques",
+                  ].map((f, i) => (
+                    <li key={i} className="text-sm text-slate-600 flex items-center gap-2">
+                      <span className="text-green-600">✓</span>{f}
+                    </li>
+                  ))}
+                </ul>
+                <a href="/contact" className="mt-6 block text-center px-4 py-2.5 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition">
+                  Demander une présentation
+                </a>
+              </div>
+              <div className="p-6 rounded-xl border-2 border-blue-200 bg-blue-50/30 flex flex-col">
+                <p className="text-sm font-medium text-blue-600">PME de collecte</p>
+                <h4 className="text-xl font-bold text-slate-800 mt-2">Rejoignez le réseau</h4>
+                <ul className="mt-4 space-y-2 flex-1">
+                  {[
+                    "Accès aux contrats ONG nationaux",
+                    "Formation & accompagnement complet",
+                    "Outils terrain (app, planning, scoring)",
+                    "Certification qualité automatique",
+                    "Bonus qualité selon performance",
+                    "Facturation automatique mensuelle",
+                  ].map((f, i) => (
+                    <li key={i} className="text-sm text-slate-600 flex items-center gap-2">
+                      <span className="text-green-600">✓</span>{f}
+                    </li>
+                  ))}
+                </ul>
+                <a href="/partners/apply" className="mt-6 block text-center px-4 py-2.5 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition">
+                  Déposer une candidature
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA final */}
+        <section className="px-6 py-20 bg-slate-900 text-white text-center">
+          <div className="max-w-2xl mx-auto space-y-6">
+            <h3 className="text-3xl font-bold">
+              Prêt à structurer la collecte face-à-face ?
+            </h3>
+            <p className="text-gray-400">
+              10 ans d'expertise terrain. Une plateforme construite pour mesurer ce qui compte.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link
+                href="/login"
+                className="px-6 py-3 rounded-lg bg-blue-600 text-sm font-semibold text-white hover:bg-blue-700 transition shadow-md"
+              >
+                Accéder à la plateforme
+              </Link>
+              <Link
+                href="/partners"
+                className="px-6 py-3 rounded-lg border border-white/30 text-sm font-semibold text-white hover:border-blue-400 hover:text-blue-400 transition"
+              >
+                Voir le réseau certifié
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
 
       {/* Footer */}
-      <footer className="border-t border-white/5">
-        <div className="max-w-6xl mx-auto px-6 py-10">
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-8">
-            <div>
-              <p className="font-bold">F2F Manager</p>
-              <p className="text-sm text-gray-500 mt-2">
-                La plateforme de référence pour le Face-to-Face fundraising.
-              </p>
-            </div>
-            <div>
-              <p className="text-sm font-medium text-gray-400 mb-3">Produit</p>
-              <ul className="space-y-2 text-sm text-gray-500">
-                <li><a href="#fonctionnalites" className="hover:text-white transition">Fonctionnalités</a></li>
-                <li><Link href="/login" className="hover:text-white transition">Tarifs</Link></li>
-                <li><Link href="/login" className="hover:text-white transition">Documentation</Link></li>
-              </ul>
-            </div>
-            <div>
-              <p className="text-sm font-medium text-gray-400 mb-3">Légal</p>
-              <ul className="space-y-2 text-sm text-gray-500">
-                <li><Link href="/legal/mentions" className="hover:text-white transition">Mentions légales</Link></li>
-                <li><Link href="/legal/privacy" className="hover:text-white transition">Politique de confidentialité</Link></li>
-                <li><Link href="/legal/cgu" className="hover:text-white transition">CGU</Link></li>
-              </ul>
-            </div>
-            <div>
-              <p className="text-sm font-medium text-gray-400 mb-3">Contact</p>
-              <ul className="space-y-2 text-sm text-gray-500">
-                <li>contact@f2f-manager.fr</li>
-                <li>Paris, France</li>
-              </ul>
-            </div>
+      <footer className="bg-white border-t border-slate-200 px-6 py-8">
+        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <p className="text-sm font-bold text-slate-900">F2F <span className="text-blue-600">Manager</span></p>
+            <p className="text-xs text-slate-400 mt-1">
+              MS Conseils — SIREN 939 086 773 — 11 Rue du Pigeonnier, 57070 Metz
+            </p>
           </div>
-          <div className="border-t border-white/5 mt-8 pt-6 text-center text-xs text-gray-600">
-            © 2027 F2F Manager. Tous droits réservés. Hébergé en France 🇫🇷
+          <div className="flex gap-4 text-xs text-slate-500">
+            <Link href="/legal/cgv" className="hover:text-slate-900 transition">CGV</Link>
+            <Link href="/legal/cgu" className="hover:text-slate-900 transition">CGU</Link>
+            <Link href="/legal/privacy" className="hover:text-slate-900 transition">Confidentialité</Link>
+            <Link href="/legal/dpa" className="hover:text-slate-900 transition">DPA</Link>
+            <Link href="/legal/mentions" className="hover:text-slate-900 transition">Mentions légales</Link>
           </div>
         </div>
       </footer>
@@ -206,63 +308,97 @@ export default function HomePage() {
   )
 }
 
-function Metric({ value, label }: { value: string; label: string }) {
+function ProblemCard({ icon, title, text }: { icon: string; title: string; text: string }) {
   return (
-    <div>
-      <p className="text-2xl font-bold">{value}</p>
-      <p className="text-xs text-gray-500 mt-1">{label}</p>
+    <div className="p-5 rounded-xl border border-red-200 bg-red-50">
+      <span className="text-2xl">{icon}</span>
+      <h4 className="font-semibold text-slate-900 mt-2">{title}</h4>
+      <p className="text-sm text-slate-500 mt-1">{text}</p>
     </div>
   )
 }
 
-function Feature({ title, description, icon }: { title: string; description: string; icon: string }) {
+function BenefitCard({ icon, title, text }: { icon: string; title: string; text: string }) {
   return (
-    <div className="p-6 rounded-xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.04] transition">
-      <span className="text-2xl">{icon}</span>
-      <h3 className="font-bold mt-3">{title}</h3>
-      <p className="text-sm text-gray-400 mt-2">{description}</p>
+    <div className="p-4 rounded-xl border border-slate-200 bg-white flex gap-3 shadow-sm">
+      <span className="text-xl flex-shrink-0">{icon}</span>
+      <div>
+        <h4 className="font-semibold text-slate-900 text-sm">{title}</h4>
+        <p className="text-xs text-slate-500 mt-0.5">{text}</p>
+      </div>
+    </div>
+  )
+}
+
+function StepCard({ number, title, text }: { number: string; title: string; text: string }) {
+  return (
+    <div className="text-center">
+      <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-sm font-bold text-white mx-auto shadow-md shadow-blue-600/20">
+        {number}
+      </div>
+      <h4 className="font-semibold text-slate-900 mt-3 text-sm">{title}</h4>
+      <p className="text-xs text-slate-500 mt-1">{text}</p>
+    </div>
+  )
+}
+
+function StatCard({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="p-4 rounded-xl border border-slate-200 bg-white text-center shadow-sm">
+      <p className="text-2xl font-bold text-blue-600">{value}</p>
+      <p className="text-xs text-slate-400 mt-1">{label}</p>
     </div>
   )
 }
 
 function PricingCard({
-  name,
+  title,
   price,
-  commission,
+  unit,
   features,
+  cta,
+  ctaHref,
   highlighted,
 }: {
-  name: string
+  title: string
   price: string
-  commission: string
+  unit: string
   features: string[]
+  cta: string
+  ctaHref: string
   highlighted?: boolean
 }) {
   return (
     <div
-      className={`p-6 rounded-xl border ${
-        highlighted ? "border-blue-500/50 bg-blue-500/5" : "border-white/10 bg-white/[0.02]"
+      className={`p-6 rounded-xl border text-left flex flex-col shadow-sm ${
+        highlighted
+          ? "border-emerald-300 bg-emerald-50"
+          : "border-slate-200 bg-white"
       }`}
     >
-      {highlighted && (
-        <span className="text-xs bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full">
-          Populaire
-        </span>
-      )}
-      <h3 className="text-lg font-bold mt-2">{name}</h3>
-      <div className="mt-3">
-        <span className="text-3xl font-bold">{price} €</span>
-        <span className="text-gray-400">/mois</span>
-      </div>
-      <p className="text-sm text-gray-400 mt-1">+ {commission} €/adhésion</p>
-      <ul className="mt-5 space-y-2 text-sm">
-        {features.map((f) => (
-          <li key={f} className="flex items-center gap-2">
-            <span className="text-green-400">✓</span>
-            <span className="text-gray-300">{f}</span>
+      <p className="text-sm font-medium text-slate-500">{title}</p>
+      <p className="text-3xl font-bold text-slate-900 mt-2">
+        {price}<span className="text-sm font-normal text-slate-400">€</span>
+      </p>
+      <p className="text-xs text-slate-400">{unit}</p>
+      <ul className="mt-4 space-y-2 flex-1">
+        {features.map((f, i) => (
+          <li key={i} className="text-xs text-slate-500 flex items-center gap-2">
+            <span className="text-emerald-500">✓</span>
+            <span>{f}</span>
           </li>
         ))}
       </ul>
+      <Link
+        href={ctaHref}
+        className={`mt-4 block text-center px-4 py-2.5 rounded-lg text-sm font-semibold transition ${
+          highlighted
+            ? "bg-emerald-600 text-white hover:bg-emerald-700 shadow-md shadow-emerald-600/20"
+            : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+        }`}
+      >
+        {cta}
+      </Link>
     </div>
   )
 }

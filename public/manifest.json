@@ -1,22 +1,42 @@
 {
-  "name": "F2F OS — Field Fundraising Platform",
-  "short_name": "F2F OS",
-  "description": "Pilotage en temps réel du fundraising terrain",
+  "name": "F2F Manager",
+  "short_name": "F2F",
+  "description": "Plateforme de gestion Face-to-Face fundraising",
   "start_url": "/dashboard",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#0b0f19",
-  "theme_color": "#3b82f6",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb",
   "orientation": "portrait-primary",
+  "categories": ["business", "productivity"],
+  "lang": "fr",
   "icons": [
+    { "src": "/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "/icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
     {
-      "src": "/icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
+      "name": "Nouvelle adhésion",
+      "short_name": "Adhésion",
+      "description": "Saisir une nouvelle adhésion terrain",
+      "url": "/dashboard/field/adhesions/new",
+      "icons": [{ "src": "/icon-192.svg", "sizes": "192x192" }]
     },
     {
-      "src": "/icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "name": "Mes missions",
+      "short_name": "Missions",
+      "description": "Voir les missions du jour",
+      "url": "/dashboard/field/missions",
+      "icons": [{ "src": "/icon-192.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Tableau de bord",
+      "short_name": "Dashboard",
+      "description": "Vue d'ensemble",
+      "url": "/dashboard",
+      "icons": [{ "src": "/icon-192.svg", "sizes": "192x192" }]
     }
-  ]
+  ],
+  "screenshots": [],
+  "prefer_related_applications": false
 }

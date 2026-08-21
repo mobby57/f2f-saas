@@ -94,7 +94,7 @@ export default async function OnboardingDashboardPage() {
           <h1 className="text-2xl font-bold tracking-tight">
             Suivi Onboarding Donateurs
           </h1>
-          <p className="text-sm text-gray-400 mt-1">
+          <p className="text-sm text-slate-500 mt-1">
             De l&apos;accord terrain au premier prélèvement réussi
           </p>
         </div>
@@ -147,7 +147,7 @@ export default async function OnboardingDashboardPage() {
       </div>
 
       {/* Funnel visuel */}
-      <div className="border border-white/10 rounded-xl p-6 bg-white/[0.02]">
+      <div className="border border-slate-200 rounded-xl p-6 bg-white">
         <h2 className="text-sm font-medium mb-4">Funnel d&apos;onboarding (30 derniers jours)</h2>
         <FunnelBar
           stages={[
@@ -162,8 +162,8 @@ export default async function OnboardingDashboardPage() {
       </div>
 
       {/* Liste des onboardings récents */}
-      <div className="border border-white/10 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-white/10 bg-white/[0.02] flex items-center justify-between">
+      <div className="border border-slate-200 rounded-xl overflow-hidden">
+        <div className="px-4 py-3 border-b border-slate-200 bg-white flex items-center justify-between">
           <h2 className="text-sm font-medium">Onboardings récents</h2>
           <Link
             href="/dashboard/onboarding/list"
@@ -173,26 +173,26 @@ export default async function OnboardingDashboardPage() {
           </Link>
         </div>
         {recentOnboardings.length === 0 ? (
-          <p className="p-4 text-sm text-gray-500">
+          <p className="p-4 text-sm text-slate-400">
             Aucun onboarding en cours. Les onboardings sont créés automatiquement
             lors de la validation d&apos;une adhésion.
           </p>
         ) : (
-          <div className="divide-y divide-white/5">
+          <div className="divide-y divide-slate-100">
             {recentOnboardings.map((o) => (
               <div key={o.id} className="px-4 py-3 flex items-center justify-between">
                 <div className="flex-1">
                   <p className="text-sm font-medium">
                     {o.adhesion.donorFirstName} {o.adhesion.donorLastName}
                   </p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-slate-400">
                     {o.adhesion.campaign.name} · {o.adhesion.monthlyAmount} €/mois
                     · par {o.adhesion.recruiter.name}
                   </p>
                 </div>
                 <div className="text-right flex items-center gap-3">
                   {o.steps[0] && (
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-slate-400">
                       Prochaine : {formatStepType(o.steps[0].stepType)}
                     </span>
                   )}
@@ -212,7 +212,7 @@ export default async function OnboardingDashboardPage() {
               Actions à traiter maintenant
             </h2>
           </div>
-          <div className="p-4 text-sm text-gray-400">
+          <div className="p-4 text-sm text-slate-500">
             <p>
               {pendingActions} étape{pendingActions > 1 ? "s" : ""} planifiée
               {pendingActions > 1 ? "s" : ""} dont la date est passée.
@@ -252,13 +252,13 @@ function KpiCard({
       : ""
 
   return (
-    <div className="p-4 rounded-xl border border-white/10 bg-white/[0.03]">
+    <div className="p-4 rounded-xl border border-slate-200 bg-white">
       <div className="flex items-center gap-2">
         <span>{icon}</span>
-        <p className="text-xs text-gray-400">{title}</p>
+        <p className="text-xs text-slate-500">{title}</p>
       </div>
       <p className={`text-xl font-bold mt-2 ${valueClass}`}>{value}</p>
-      <p className="text-xs text-gray-500 mt-1">{subtitle}</p>
+      <p className="text-xs text-slate-400 mt-1">{subtitle}</p>
     </div>
   )
 }
@@ -271,7 +271,7 @@ function FunnelBar({
   total: number
 }) {
   if (total === 0) {
-    return <p className="text-sm text-gray-500">Pas de données sur cette période</p>
+    return <p className="text-sm text-slate-400">Pas de données sur cette période</p>
   }
 
   return (
@@ -280,14 +280,14 @@ function FunnelBar({
         const pct = Math.round((stage.count / total) * 100)
         return (
           <div key={stage.label} className="flex items-center gap-3">
-            <span className="text-xs text-gray-400 w-40 shrink-0">{stage.label}</span>
-            <div className="flex-1 h-6 bg-white/5 rounded-full overflow-hidden">
+            <span className="text-xs text-slate-500 w-40 shrink-0">{stage.label}</span>
+            <div className="flex-1 h-6 bg-slate-50 rounded-full overflow-hidden">
               <div
                 className={`h-full ${stage.color} rounded-full transition-all`}
                 style={{ width: `${Math.max(pct, 2)}%` }}
               />
             </div>
-            <span className="text-xs text-gray-400 w-16 text-right">
+            <span className="text-xs text-slate-500 w-16 text-right">
               {stage.count} ({pct}%)
             </span>
           </div>
@@ -312,7 +312,7 @@ function OnboardingStatusBadge({ status }: { status: string }) {
 
   const { label, class: cls } = config[status] ?? {
     label: status,
-    class: "text-gray-400 bg-gray-500/10",
+    class: "text-slate-500 bg-gray-500/10",
   }
 
   return (

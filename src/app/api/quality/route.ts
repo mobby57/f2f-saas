@@ -1,12 +1,17 @@
-import { NextRequest, NextResponse } from "next/server"
+import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
+import { apiHandler } from "@/lib/api-handler"
 
-export async function GET(request: NextRequest) {
+export const GET = apiHandler({}, async (request, { session }) => {
   const { searchParams } = new URL(request.url)
   const campaignId = searchParams.get("campaignId")
 
+  // Tenant isolation
   const where: Record<string, unknown> = { status: "VALIDATED" }
   if (campaignId) where.campaignId = campaignId
+  if (session.role !== "ADMIN") {
+    where.campaign = { organizationId: session.organizationId }
+  }
 
   const adhesions = await prisma.adhesion.findMany({
     where,
@@ -23,15 +28,12 @@ export async function GET(request: NextRequest) {
     },
   })
 
-  // Compute quality metrics
   const scored = adhesions.map((a) => {
     const milestones = [a.oneMonthOk, a.threeMonthOk, a.sixMonthOk, a.twelveMonthOk]
     const passed = milestones.filter((m) => m === true).length
     const survivalRate = passed / 4
     const risk = survivalRate < 0.5 ? "HIGH" : survivalRate < 0.75 ? "MEDIUM" : "LOW"
     const adjustedCost = 260 / Math.max(0.5, survivalRate)
-
-    // Attrition prediction (simple logistic model)
     const attritionScore = predictAttrition(a)
 
     return {
@@ -52,7 +54,6 @@ export async function GET(request: NextRequest) {
     }
   })
 
-  // Aggregate
   const totalScored = scored.length
   const avgSurvival = totalScored > 0
     ? scored.reduce((s, x) => s + x.survivalRate, 0) / totalScored
@@ -65,7 +66,6 @@ export async function GET(request: NextRequest) {
     ? scored.reduce((s, x) => s + x.attritionScore, 0) / totalScored
     : 0
 
-  // Per-recruiter performance
   const recruiterMap = new Map<string, { name: string; count: number; totalSurvival: number }>()
   scored.forEach((s) => {
     const existing = recruiterMap.get(s.recruiter) || { name: s.recruiter, count: 0, totalSurvival: 0 }
@@ -90,17 +90,8 @@ export async function GET(request: NextRequest) {
     recruiterPerformance,
     adhesions: scored,
   })
-}
+})
 
-/**
- * Simple logistic attrition prediction model.
- * Returns a score 0–1 where higher = more likely to churn.
- *
- * Features:
- * - milestone progression (negative = good)
- * - monthly amount (lower amounts = higher churn)
- * - pattern detection (early failure signals)
- */
 function predictAttrition(adhesion: {
   oneMonthOk: boolean | null
   threeMonthOk: boolean | null
@@ -108,9 +99,7 @@ function predictAttrition(adhesion: {
   twelveMonthOk: boolean | null
   monthlyAmount: number
 }): number {
-  let score = 0.5 // baseline
-
-  // Milestone progression (each passed milestone reduces risk)
+  let score = 0.5
   if (adhesion.oneMonthOk === true) score -= 0.1
   if (adhesion.oneMonthOk === false) score += 0.2
   if (adhesion.threeMonthOk === true) score -= 0.12
@@ -119,15 +108,8 @@ function predictAttrition(adhesion: {
   if (adhesion.sixMonthOk === false) score += 0.15
   if (adhesion.twelveMonthOk === true) score -= 0.13
   if (adhesion.twelveMonthOk === false) score += 0.1
-
-  // Amount factor (< 15€ = higher risk)
   if (adhesion.monthlyAmount < 15) score += 0.08
   if (adhesion.monthlyAmount >= 25) score -= 0.05
-
-  // Early failure pattern (1M fail = strong signal)
-  if (adhesion.oneMonthOk === false && adhesion.threeMonthOk === null) {
-    score += 0.1 // likely already lost
-  }
-
+  if (adhesion.oneMonthOk === false && adhesion.threeMonthOk === null) score += 0.1
   return Math.max(0, Math.min(1, score))
 }

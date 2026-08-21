@@ -33,33 +33,33 @@ export default async function ClientReportsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-xl font-bold">Rapports</h1>
-        <p className="text-sm text-gray-400 mt-0.5">Rapports automatiques hebdomadaires</p>
+        <p className="text-sm text-slate-500 mt-0.5">Rapports automatiques hebdomadaires</p>
       </div>
 
       {/* Info */}
-      <div className="p-4 rounded-xl border border-blue-500/20 bg-blue-500/5">
-        <p className="text-sm text-blue-300">
+      <div className="p-4 rounded-xl border border-blue-200 bg-blue-50">
+        <p className="text-sm text-blue-700">
           📧 Les rapports sont envoyés automatiquement chaque lundi à l&apos;adresse de votre organisation.
         </p>
       </div>
 
       {/* Liste rapports */}
-      <div className="border border-white/10 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+      <div className="border border-slate-200 rounded-xl overflow-hidden">
+        <div className="px-4 py-3 border-b border-slate-200 bg-white">
           <h2 className="text-sm font-medium">Rapports disponibles</h2>
         </div>
-        <div className="divide-y divide-white/5">
+        <div className="divide-y divide-slate-100">
           {reports.map((report) => (
             <div key={report.id} className="px-4 py-3 flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium">Rapport hebdomadaire</p>
-                <p className="text-xs text-gray-500">{report.period}</p>
+                <p className="text-xs text-slate-400">{report.period}</p>
               </div>
               <div className="flex items-center gap-2">
-                <button className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/[0.06] border border-white/10 hover:bg-white/[0.1] transition-colors">
+                <button className="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-50 border border-slate-200 hover:bg-slate-100 transition-colors">
                   📄 PDF
                 </button>
-                <button className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/[0.06] border border-white/10 hover:bg-white/[0.1] transition-colors">
+                <button className="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-50 border border-slate-200 hover:bg-slate-100 transition-colors">
                   📊 CSV
                 </button>
               </div>
@@ -69,11 +69,11 @@ export default async function ClientReportsPage() {
       </div>
 
       {/* Campagnes couvertes */}
-      <div className="p-4 rounded-xl border border-white/10 bg-white/[0.03]">
+      <div className="p-4 rounded-xl border border-slate-200 bg-white">
         <h3 className="text-sm font-medium mb-2">Campagnes incluses dans les rapports</h3>
         <div className="flex flex-wrap gap-2">
           {campaigns.map((c) => (
-            <span key={c.id} className="px-2 py-1 rounded-full text-xs bg-white/[0.06] border border-white/10 text-gray-300">
+            <span key={c.id} className="px-2 py-1 rounded-full text-xs bg-slate-50 border border-slate-200 text-slate-600">
               {c.name}
             </span>
           ))}

@@ -1,7 +1,7 @@
 import { getSession } from "@/lib/auth"
 import { redirect } from "next/navigation"
 import { prisma } from "@/lib/prisma"
-import Link from "next/link"
+import { MissionForm } from "./mission-form"
 
 export default async function NewMissionPage() {
   const session = await getSession()
@@ -10,145 +10,24 @@ export default async function NewMissionPage() {
   }
 
   const [teams, campaigns] = await Promise.all([
-    prisma.team.findMany({ orderBy: { name: "asc" } }),
+    prisma.team.findMany({ orderBy: { name: "asc" }, select: { id: true, name: true } }),
     prisma.campaign.findMany({
       where: { status: "ACTIVE" },
       orderBy: { name: "asc" },
+      select: { id: true, name: true, client: true },
     }),
   ])
-
-  async function createMission(formData: FormData) {
-    "use server"
-
-    const date = formData.get("date") as string
-    const location = formData.get("location") as string
-    const teamId = formData.get("teamId") as string
-    const campaignId = formData.get("campaignId") as string
-
-    if (!date || !location || !teamId || !campaignId) return
-
-    await prisma.mission.create({
-      data: {
-        date: new Date(date),
-        location,
-        teamId,
-        campaignId,
-        status: "PLANNED",
-      },
-    })
-
-    redirect("/dashboard/missions")
-  }
-
-  // Generate next 7 days for quick date selection
-  const nextDays = Array.from({ length: 14 }, (_, i) => {
-    const d = new Date()
-    d.setDate(d.getDate() + i)
-    return d
-  })
 
   return (
     <div className="max-w-2xl space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Nouvelle mission</h1>
-        <p className="text-sm text-gray-400 mt-1">
+        <p className="text-sm text-slate-500 mt-1">
           Planifiez une sortie terrain pour une équipe
         </p>
       </div>
 
-      <form action={createMission} className="space-y-6">
-        {/* Date & Location */}
-        <div className="space-y-4 p-6 rounded-xl border border-white/10 bg-white/[0.02]">
-          <h2 className="text-sm font-medium text-gray-300">Quand & Où</h2>
-
-          <div className="space-y-2">
-            <label htmlFor="date" className="block text-sm text-gray-400">Date</label>
-            <input
-              id="date"
-              name="date"
-              type="date"
-              required
-              className="w-full px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
-            />
-            {/* Quick date chips */}
-            <div className="flex flex-wrap gap-2 mt-2">
-              {nextDays.slice(0, 7).map((d) => (
-                <button
-                  key={d.toISOString()}
-                  type="button"
-                  className="px-2 py-1 text-xs rounded-md bg-white/[0.05] border border-white/10 text-gray-400 hover:text-white hover:border-blue-500/30 transition-colors"
-                  onClick={undefined}
-                  data-date={d.toISOString().split("T")[0]}
-                >
-                  {d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric" })}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <label htmlFor="location" className="block text-sm text-gray-400">Lieu</label>
-            <input
-              id="location"
-              name="location"
-              type="text"
-              required
-              placeholder="ex: Centre commercial Les Halles, Paris"
-              className="w-full px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
-            />
-          </div>
-        </div>
-
-        {/* Team & Campaign */}
-        <div className="space-y-4 p-6 rounded-xl border border-white/10 bg-white/[0.02]">
-          <h2 className="text-sm font-medium text-gray-300">Affectation</h2>
-
-          <div className="space-y-2">
-            <label htmlFor="teamId" className="block text-sm text-gray-400">Équipe</label>
-            <select
-              id="teamId"
-              name="teamId"
-              required
-              className="w-full px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
-            >
-              <option value="">Sélectionner une équipe...</option>
-              {teams.map((team) => (
-                <option key={team.id} value={team.id}>{team.name}</option>
-              ))}
-            </select>
-          </div>
-
-          <div className="space-y-2">
-            <label htmlFor="campaignId" className="block text-sm text-gray-400">Campagne</label>
-            <select
-              id="campaignId"
-              name="campaignId"
-              required
-              className="w-full px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
-            >
-              <option value="">Sélectionner une campagne...</option>
-              {campaigns.map((c) => (
-                <option key={c.id} value={c.id}>{c.name} ({c.client})</option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <button
-            type="submit"
-            className="px-5 py-2.5 rounded-lg bg-blue-600 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
-          >
-            Planifier la mission
-          </button>
-          <Link
-            href="/dashboard/missions"
-            className="px-5 py-2.5 rounded-lg border border-white/10 text-sm text-gray-300 hover:bg-white/[0.05] transition-colors"
-          >
-            Annuler
-          </Link>
-        </div>
-      </form>
+      <MissionForm teams={teams} campaigns={campaigns} />
     </div>
   )
 }

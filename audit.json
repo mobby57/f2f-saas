@@ -1,0 +1,556 @@
+{
+  "meta": {
+    "project": null,
+    "generated_at": "2026-07-19T03:42:17.211+02:00",
+    "format": "json",
+    "includes_score_and_roadmap": true,
+    "notes": "Chaque question a id, domaine, type, poids (1-5), methode_de_notation, action_recommandee."
+  },
+  "scoring": {
+    "domain_weights": {
+      "Produit": 5,
+      "Fonctionnalites": 4,
+      "Code": 5,
+      "Architecture": 5,
+      "Base_de_donnees": 4,
+      "API": 4,
+      "Interface": 3,
+      "Parcours_utilisateur": 4,
+      "Performance": 3,
+      "Securite": 5,
+      "Qualite": 4,
+      "Observabilite": 4,
+      "Documentation": 3,
+      "Deploiement": 4,
+      "Dette_technique": 3,
+      "Risques": 3,
+      "Vision_long_terme": 3
+    },
+    "question_scoring": {
+      "yes_no": { "oui": 1, "non": 0 },
+      "scale_1_5": { "value": "value" },
+      "text": { "manual": true },
+      "list": { "manual": true }
+    },
+    "aggregate": "Score par domaine = (somme des (note_question * poids_question)) / (somme des poids) ; Normaliser 0-100"
+  },
+  "roadmap_template": {
+    "sections": ["Critique", "Important", "Amelioration", "Idees"],
+    "item": {
+      "titre": "",
+      "domaine": "",
+      "description": "",
+      "estimation": "",
+      "priorite": "",
+      "owner": "",
+      "due": "",
+      "score_impact": 0
+    }
+  },
+  "questions": [
+    {
+      "id": "p-01",
+      "domaine": "Produit",
+      "question": "Quel probleme principal l'application resol-t-elle ?",
+      "type": "text",
+      "poids": 5,
+      "methode_de_notation": "manuelle",
+      "action_recommandee": "Formuler en une phrase valeur client"
+    },
+    {
+      "id": "p-02",
+      "domaine": "Produit",
+      "question": "Pour qui (utilisateurs cibles) ?",
+      "type": "text",
+      "poids": 4,
+      "methode_de_notation": "manuelle",
+      "action_recommandee": "Lister personas prioritaires"
+    },
+    {
+      "id": "p-03",
+      "domaine": "Produit",
+      "question": "Quelle est la proposition de valeur unique (UVP) ?",
+      "type": "text",
+      "poids": 5,
+      "methode_de_notation": "manuelle",
+      "action_recommandee": "Rediger l'UVP"
+    },
+    {
+      "id": "p-04",
+      "domaine": "Produit",
+      "question": "Quel est le MVP minimal pour livrer de la valeur ?",
+      "type": "text",
+      "poids": 5,
+      "methode_de_notation": "manuelle",
+      "action_recommandee": "Lister fonctionnalites MVP"
+    },
+    {
+      "id": "p-05",
+      "domaine": "Produit",
+      "question": "Les indicateurs de succes (KPI) sont-ils definis ?",
+      "type": "yes_no",
+      "poids": 3,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Definir 3 KPI cles"
+    },
+    {
+      "id": "f-01",
+      "domaine": "Fonctionnalites",
+      "question": "Liste complete des fonctionnalites existantes documentee ?",
+      "type": "yes_no",
+      "poids": 3,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Creer inventaire si absent"
+    },
+    {
+      "id": "f-02",
+      "domaine": "Fonctionnalites",
+      "question": "Quelles fonctionnalites sont indispensables vs confort ?",
+      "type": "text",
+      "poids": 4,
+      "methode_de_notation": "manuelle",
+      "action_recommandee": "Classer par valeur-effort"
+    },
+    {
+      "id": "f-03",
+      "domaine": "Fonctionnalites",
+      "question": "Y a-t-il fonctionnalites incompletes ou dormantes ?",
+      "type": "yes_no",
+      "poids": 3,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Marquer et prioriser"
+    },
+    {
+      "id": "f-04",
+      "domaine": "Fonctionnalites",
+      "question": "Les fonctionnalites sont-elles mesurees (usage) ?",
+      "type": "yes_no",
+      "poids": 3,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Activer tracking"
+    },
+    {
+      "id": "c-01",
+      "domaine": "Code",
+      "question": "Le code est-il globalement lisible ?",
+      "type": "scale_1_5",
+      "poids": 5,
+      "methode_de_notation": "scale_1_5",
+      "action_recommandee": "Refactoriser zones low score"
+    },
+    {
+      "id": "c-02",
+      "domaine": "Code",
+      "question": "Y a-t-il duplication significative ?",
+      "type": "yes_no",
+      "poids": 4,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Factoriser modules communs"
+    },
+    {
+      "id": "c-03",
+      "domaine": "Code",
+      "question": "Les noms (variables/fichiers) sont-ils coherents ?",
+      "type": "scale_1_5",
+      "poids": 3,
+      "methode_de_notation": "scale_1_5",
+      "action_recommandee": "Standardiser conventions"
+    },
+    {
+      "id": "c-04",
+      "domaine": "Code",
+      "question": "Fichiers/Classes trop longs a decouper ?",
+      "type": "yes_no",
+      "poids": 3,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Decouper composants"
+    },
+    {
+      "id": "a-01",
+      "domaine": "Architecture",
+      "question": "Architecture claire (couches separees) ?",
+      "type": "scale_1_5",
+      "poids": 5,
+      "methode_de_notation": "scale_1_5",
+      "action_recommandee": "Documenter diagramme"
+    },
+    {
+      "id": "a-02",
+      "domaine": "Architecture",
+      "question": "Couplage fort entre modules ?",
+      "type": "yes_no",
+      "poids": 5,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Identifier points de decouplage"
+    },
+    {
+      "id": "a-03",
+      "domaine": "Architecture",
+      "question": "Dependencies inutiles ou obsoletes ?",
+      "type": "yes_no",
+      "poids": 4,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Supprimer/mettre a jour dependencies"
+    },
+    {
+      "id": "a-04",
+      "domaine": "Architecture",
+      "question": "Pattern d'architecture adapte (hexagonal/clean) ?",
+      "type": "scale_1_5",
+      "poids": 4,
+      "methode_de_notation": "scale_1_5",
+      "action_recommandee": "Aligner vers un pattern"
+    },
+    {
+      "id": "db-01",
+      "domaine": "Base_de_donnees",
+      "question": "Schema documente et a jour ?",
+      "type": "yes_no",
+      "poids": 4,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Generer diagramme ER"
+    },
+    {
+      "id": "db-02",
+      "domaine": "Base_de_donnees",
+      "question": "Presence d'indexes pour requetes critiques ?",
+      "type": "yes_no",
+      "poids": 4,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Analyser slow queries"
+    },
+    {
+      "id": "db-03",
+      "domaine": "Base_de_donnees",
+      "question": "Colonnes/tables inutilisees existantes ?",
+      "type": "yes_no",
+      "poids": 3,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Archiver/supprimer apres verif"
+    },
+    {
+      "id": "db-04",
+      "domaine": "Base_de_donnees",
+      "question": "Migrations gerees et reproductibles ?",
+      "type": "yes_no",
+      "poids": 4,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Standardiser migrations"
+    },
+    {
+      "id": "api-01",
+      "domaine": "API",
+      "question": "Liste complete des routes disponible ?",
+      "type": "yes_no",
+      "poids": 4,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Generer OpenAPI/Swagger"
+    },
+    {
+      "id": "api-02",
+      "domaine": "API",
+      "question": "Chaque route est-elle utilisee et necessaire ?",
+      "type": "scale_1_5",
+      "poids": 3,
+      "methode_de_notation": "scale_1_5",
+      "action_recommandee": "Supprimer routes orphelines"
+    },
+    {
+      "id": "api-03",
+      "domaine": "API",
+      "question": "Routes documentees et versionnees ?",
+      "type": "yes_no",
+      "poids": 4,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Ajouter versioning/docs"
+    },
+    {
+      "id": "api-04",
+      "domaine": "API",
+      "question": "Tests d'API existants (integration) ?",
+      "type": "yes_no",
+      "poids": 4,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Ajouter tests essentiels"
+    },
+    {
+      "id": "ui-01",
+      "domaine": "Interface",
+      "question": "Design coherent entre ecrans ?",
+      "type": "scale_1_5",
+      "poids": 3,
+      "methode_de_notation": "scale_1_5",
+      "action_recommandee": "Appliquer style guide"
+    },
+    {
+      "id": "ui-02",
+      "domaine": "Interface",
+      "question": "Responsive sur tailles majeures ?",
+      "type": "yes_no",
+      "poids": 3,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Corriger points non responsive"
+    },
+    {
+      "id": "ui-03",
+      "domaine": "Interface",
+      "question": "Accessibilite (labels, contrastes) verifiee ?",
+      "type": "yes_no",
+      "poids": 3,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Corriger WCAG critiques"
+    },
+    {
+      "id": "ux-01",
+      "domaine": "Parcours_utilisateur",
+      "question": "Un nouvel utilisateur peut-il creer un compte facilement ?",
+      "type": "yes_no",
+      "poids": 4,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Simplifier onboarding si non"
+    },
+    {
+      "id": "ux-02",
+      "domaine": "Parcours_utilisateur",
+      "question": "Flux cles (inscription, transaction) testes manuellement ?",
+      "type": "yes_no",
+      "poids": 4,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Documenter steps et erreurs courantes"
+    },
+    {
+      "id": "ux-03",
+      "domaine": "Parcours_utilisateur",
+      "question": "Il existe des points de friction identifies ?",
+      "type": "text",
+      "poids": 3,
+      "methode_de_notation": "manuelle",
+      "action_recommandee": "Prioriser fixes"
+    },
+    {
+      "id": "perf-01",
+      "domaine": "Performance",
+      "question": "Temps de chargement initial acceptable (<3s) ?",
+      "type": "yes_no",
+      "poids": 3,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Optimiser assets/SSR"
+    },
+    {
+      "id": "perf-02",
+      "domaine": "Performance",
+      "question": "Requetes API frequemment lourdes ?",
+      "type": "yes_no",
+      "poids": 3,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Profiler et optimiser"
+    },
+    {
+      "id": "perf-03",
+      "domaine": "Performance",
+      "question": "Taille des bundles JS optimisee ?",
+      "type": "scale_1_5",
+      "poids": 2,
+      "methode_de_notation": "scale_1_5",
+      "action_recommandee": "Splitter/treeshake"
+    },
+    {
+      "id": "sec-01",
+      "domaine": "Securite",
+      "question": "Authentification solide (hash, tokens) ?",
+      "type": "yes_no",
+      "poids": 5,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Verifier stockage mots de passe"
+    },
+    {
+      "id": "sec-02",
+      "domaine": "Securite",
+      "question": "Controles d'autorisation en place ?",
+      "type": "scale_1_5",
+      "poids": 5,
+      "methode_de_notation": "scale_1_5",
+      "action_recommandee": "Auditer roles/permissions"
+    },
+    {
+      "id": "sec-03",
+      "domaine": "Securite",
+      "question": "Protection contre XSS/SQL injection verifiee ?",
+      "type": "yes_no",
+      "poids": 5,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Scanner/rewriter points faibles"
+    },
+    {
+      "id": "sec-04",
+      "domaine": "Securite",
+      "question": "Secrets et configuration hors du code ?",
+      "type": "yes_no",
+      "poids": 4,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Utiliser vault/vars d'environnement"
+    },
+    {
+      "id": "qual-01",
+      "domaine": "Qualite",
+      "question": "Couverture de tests unitaires suffisante pour le core ?",
+      "type": "scale_1_5",
+      "poids": 4,
+      "methode_de_notation": "scale_1_5",
+      "action_recommandee": "Ajouter tests critiques"
+    },
+    {
+      "id": "qual-02",
+      "domaine": "Qualite",
+      "question": "CI execute tests et lint automatiquement ?",
+      "type": "yes_no",
+      "poids": 4,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Configurer pipeline si absent"
+    },
+    {
+      "id": "qual-03",
+      "domaine": "Qualite",
+      "question": "Lint et formatter appliques au repo ?",
+      "type": "yes_no",
+      "poids": 3,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Ajouter/pre-commit hooks"
+    },
+    {
+      "id": "qual-04",
+      "domaine": "Qualite",
+      "question": "Tests end-to-end pour flux critiques ?",
+      "type": "yes_no",
+      "poids": 4,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Ecrire scenarios E2E"
+    },
+    {
+      "id": "obs-01",
+      "domaine": "Observabilite",
+      "question": "Logs structurés presents en production ?",
+      "type": "yes_no",
+      "poids": 4,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Standardiser format logs"
+    },
+    {
+      "id": "obs-02",
+      "domaine": "Observabilite",
+      "question": "Alerting sur erreurs/crashes configure ?",
+      "type": "yes_no",
+      "poids": 4,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Ajouter alertes critiques"
+    },
+    {
+      "id": "obs-03",
+      "domaine": "Observabilite",
+      "question": "Metriques d'usage collectees (MAU, actions) ?",
+      "type": "yes_no",
+      "poids": 3,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Activer suivi produit"
+    },
+    {
+      "id": "doc-01",
+      "domaine": "Documentation",
+      "question": "README permet d'installer et lancer le projet ?",
+      "type": "yes_no",
+      "poids": 3,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Completer guide d'installation"
+    },
+    {
+      "id": "doc-02",
+      "domaine": "Documentation",
+      "question": "Docs API / architecture disponibles ?",
+      "type": "yes_no",
+      "poids": 3,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Generer OpenAPI/diagramme"
+    },
+    {
+      "id": "deploy-01",
+      "domaine": "Deploiement",
+      "question": "Build et deploiement automatises ?",
+      "type": "yes_no",
+      "poids": 4,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Script/CI/CD si absent"
+    },
+    {
+      "id": "deploy-02",
+      "domaine": "Deploiement",
+      "question": "Rollback et migrations surs ?",
+      "type": "yes_no",
+      "poids": 4,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Plan rollback/migrations idempotentes"
+    },
+    {
+      "id": "deploy-03",
+      "domaine": "Deploiement",
+      "question": "Backups et restauration testes ?",
+      "type": "yes_no",
+      "poids": 4,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Automatiser et tester backups"
+    },
+    {
+      "id": "debt-01",
+      "domaine": "Dette_technique",
+      "question": "Existence d'un inventaire des dettes techniques (TODO) ?",
+      "type": "yes_no",
+      "poids": 3,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Creer issue list priorisee"
+    },
+    {
+      "id": "debt-02",
+      "domaine": "Dette_technique",
+      "question": "Dettes bloquantes identifiees ?",
+      "type": "text",
+      "poids": 3,
+      "methode_de_notation": "manuelle",
+      "action_recommandee": "Plan d'atténuation"
+    },
+    {
+      "id": "risk-01",
+      "domaine": "Risques",
+      "question": "Risques de perte de donnees identifies ?",
+      "type": "yes_no",
+      "poids": 3,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Prioriser sauvegardes"
+    },
+    {
+      "id": "risk-02",
+      "domaine": "Risques",
+      "question": "Dependances externes critiques et SLA connus ?",
+      "type": "yes_no",
+      "poids": 3,
+      "methode_de_notation": "yes_no",
+      "action_recommandee": "Documenter alternatives"
+    },
+    {
+      "id": "vision-01",
+      "domaine": "Vision_long_terme",
+      "question": "Le projet supporte-t-il 10 000 utilisateurs sans refonte ?",
+      "type": "scale_1_5",
+      "poids": 4,
+      "methode_de_notation": "scale_1_5",
+      "action_recommandee": "Scalability plan"
+    },
+    {
+      "id": "vision-02",
+      "domaine": "Vision_long_terme",
+      "question": "Un nouveau dev peut-il reprendre le projet en 1 semaine ?",
+      "type": "scale_1_5",
+      "poids": 4,
+      "methode_de_notation": "scale_1_5",
+      "action_recommandee": "Onboarding docs & commentaires"
+    }
+  ]
+}

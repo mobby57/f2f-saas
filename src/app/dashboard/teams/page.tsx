@@ -21,7 +21,7 @@ export default async function TeamsPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Équipes</h1>
-          <p className="text-sm text-gray-400 mt-1">
+          <p className="text-sm text-slate-500 mt-1">
             Gérez vos équipes terrain et leurs affectations
           </p>
         </div>
@@ -57,13 +57,13 @@ export default async function TeamsPage() {
             <Link
               key={team.id}
               href={`/dashboard/teams/${team.id}`}
-              className="p-5 rounded-xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.04] transition-colors group"
+              className="p-5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-colors group"
             >
               <div className="flex items-center justify-between mb-3">
                 <h3 className="font-semibold group-hover:text-blue-400 transition-colors">
                   {team.name}
                 </h3>
-                <span className="text-xs text-gray-500">
+                <span className="text-xs text-slate-400">
                   {team._count.missions} missions
                 </span>
               </div>
@@ -71,7 +71,7 @@ export default async function TeamsPage() {
               {/* Members */}
               <div className="space-y-2">
                 {team.members.length === 0 ? (
-                  <p className="text-xs text-gray-500">Aucun membre</p>
+                  <p className="text-xs text-slate-400">Aucun membre</p>
                 ) : (
                   <>
                     <div className="flex -space-x-2">
@@ -85,14 +85,26 @@ export default async function TeamsPage() {
                         </div>
                       ))}
                       {team.members.length > 5 && (
-                        <div className="w-7 h-7 rounded-full bg-white/10 border-2 border-[var(--background)] flex items-center justify-center text-[10px] text-gray-400">
+                        <div className="w-7 h-7 rounded-full bg-slate-100 border-2 border-[var(--background)] flex items-center justify-center text-[10px] text-slate-500">
                           +{team.members.length - 5}
                         </div>
                       )}
                     </div>
-                    <p className="text-xs text-gray-500">
-                      {team.members.length} membre{team.members.length > 1 ? "s" : ""}
+                    <p className="text-xs text-slate-400">
+                      {team.members.length}/{team.capacity} membre{team.members.length > 1 ? "s" : ""}
                     </p>
+                    <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-1">
+                      <div
+                        className={`h-full rounded-full transition-all ${
+                          team.members.length >= team.capacity
+                            ? "bg-amber-500"
+                            : team.members.length >= team.capacity * 0.8
+                            ? "bg-yellow-400"
+                            : "bg-blue-500"
+                        }`}
+                        style={{ width: `${Math.min(100, (team.members.length / team.capacity) * 100)}%` }}
+                      />
+                    </div>
                   </>
                 )}
               </div>
@@ -106,8 +118,8 @@ export default async function TeamsPage() {
 
 function StatCard({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="p-4 rounded-xl border border-white/10 bg-white/[0.03]">
-      <p className="text-xs text-gray-400">{label}</p>
+    <div className="p-4 rounded-xl border border-slate-200 bg-white">
+      <p className="text-xs text-slate-500">{label}</p>
       <p className="text-xl font-bold mt-1">{String(value)}</p>
     </div>
   )
@@ -115,9 +127,9 @@ function StatCard({ label, value }: { label: string; value: string | number }) {
 
 function EmptyState() {
   return (
-    <div className="text-center py-12 border border-dashed border-white/10 rounded-xl">
-      <p className="text-gray-400">Aucune équipe pour le moment</p>
-      <p className="text-sm text-gray-500 mt-1">
+    <div className="text-center py-12 border border-dashed border-slate-200 rounded-xl">
+      <p className="text-slate-500">Aucune équipe pour le moment</p>
+      <p className="text-sm text-slate-400 mt-1">
         Créez votre première équipe pour organiser le terrain
       </p>
     </div>

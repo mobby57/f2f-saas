@@ -1,15 +1,17 @@
-import { NextRequest, NextResponse } from "next/server"
+import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
+import { apiHandler } from "@/lib/api-handler"
 
-export async function GET(request: NextRequest) {
+export const GET = apiHandler({}, async (request, { session }) => {
   const { searchParams } = new URL(request.url)
-  const organizationId = searchParams.get("organizationId")
   const campaignId = searchParams.get("campaignId")
-  const period = searchParams.get("period") // "month" | "quarter" | "year"
 
-  // Get validated adhesions for revenue calculation
+  // Build tenant-scoped query
   const where: Record<string, unknown> = { status: "VALIDATED" }
   if (campaignId) where.campaignId = campaignId
+  if (session.role !== "ADMIN" && session.organizationId) {
+    where.campaign = { organizationId: session.organizationId }
+  }
 
   const adhesions = await prisma.adhesion.findMany({
     where,
@@ -37,13 +39,7 @@ export async function GET(request: NextRequest) {
     },
   })
 
-  // Filter by org if needed
-  const filtered = organizationId
-    ? adhesions.filter((a) => a.campaign.organizationId === organizationId)
-    : adhesions
-
   // Calculate financials
-  const totalAdhesions = filtered.length
   const defaultPricing = { revenuePerAdhesion: 260, orgShare: 230, agencyShare: 30 }
 
   let totalRevenue = 0
@@ -51,7 +47,7 @@ export async function GET(request: NextRequest) {
   let totalMargin = 0
   let totalMonthlyRecurring = 0
 
-  filtered.forEach((a) => {
+  adhesions.forEach((a) => {
     const pricing = a.campaign.organization || defaultPricing
     totalRevenue += pricing.revenuePerAdhesion
     totalOrgCost += pricing.orgShare
@@ -61,7 +57,7 @@ export async function GET(request: NextRequest) {
 
   // Attrition-adjusted revenue (quality-weighted)
   let qualityAdjustedRevenue = 0
-  filtered.forEach((a) => {
+  adhesions.forEach((a) => {
     const milestones = [a.oneMonthOk, a.threeMonthOk, a.sixMonthOk, a.twelveMonthOk]
     const passed = milestones.filter((m) => m === true).length
     const survivalRate = Math.max(0.25, passed / 4)
@@ -71,7 +67,7 @@ export async function GET(request: NextRequest) {
 
   // Per-campaign breakdown
   const campaignMap = new Map<string, { name: string; count: number; revenue: number; margin: number }>()
-  filtered.forEach((a) => {
+  adhesions.forEach((a) => {
     const key = a.campaign.name
     const pricing = a.campaign.organization || defaultPricing
     const existing = campaignMap.get(key) || { name: key, count: 0, revenue: 0, margin: 0 }
@@ -83,7 +79,7 @@ export async function GET(request: NextRequest) {
 
   return NextResponse.json({
     summary: {
-      totalAdhesions,
+      totalAdhesions: adhesions.length,
       totalRevenue,
       totalOrgCost,
       totalMargin,
@@ -93,4 +89,4 @@ export async function GET(request: NextRequest) {
     },
     campaigns: Array.from(campaignMap.values()),
   })
-}
+})

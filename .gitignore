@@ -32,10 +32,12 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # local database
 prisma/dev.db
 prisma/dev.db-journal
+prisma/prisma/dev.db
 
 # vercel
 .vercel
@@ -43,3 +45,14 @@ prisma/dev.db-journal
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local work files
+extract-pdf.js
+gpf-cahier.txt
+build_output.txt
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/

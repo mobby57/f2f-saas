@@ -137,8 +137,9 @@ async function main() {
     by: ["status"],
     _count: { id: true },
   })
+  type OnboardingStatusGroup = (typeof statuses)[number]
   console.log(`\n📈 Pipeline actuel:`)
-  for (const s of statuses.sort((a, b) => a.status.localeCompare(b.status))) {
+  for (const s of statuses.sort((a: OnboardingStatusGroup, b: OnboardingStatusGroup) => a.status.localeCompare(b.status))) {
     const bar = "█".repeat(s._count.id * 2)
     console.log(`   ${s.status.padEnd(22)} ${bar} ${s._count.id}`)
   }

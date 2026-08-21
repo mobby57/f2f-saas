@@ -41,19 +41,19 @@ export default async function CampaignDetailPage({
   return (
     <div className="space-y-6">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-sm text-gray-400">
-        <Link href="/dashboard/campaigns" className="hover:text-white transition-colors">
+      <div className="flex items-center gap-2 text-sm text-slate-500">
+        <Link href="/dashboard/campaigns" className="hover:text-slate-900 transition-colors">
           Campagnes
         </Link>
         <span>/</span>
-        <span className="text-white">{campaign.name}</span>
+        <span className="text-slate-800">{campaign.name}</span>
       </div>
 
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">{campaign.name}</h1>
-          <p className="text-sm text-gray-400 mt-1">
+          <p className="text-sm text-slate-500 mt-1">
             Client : {campaign.client} · Budget : {campaign.budget.toLocaleString("fr-FR")} €
           </p>
         </div>
@@ -71,22 +71,22 @@ export default async function CampaignDetailPage({
       {/* Content grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Recent adhesions */}
-        <div className="border border-white/10 rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-white/10 bg-white/[0.02] flex items-center justify-between">
+        <div className="border border-slate-200 rounded-xl overflow-hidden">
+          <div className="px-4 py-3 border-b border-slate-200 bg-white flex items-center justify-between">
             <h2 className="text-sm font-medium">Dernières adhésions</h2>
-            <span className="text-xs text-gray-500">{campaign._count.adhesions} total</span>
+            <span className="text-xs text-slate-400">{campaign._count.adhesions} total</span>
           </div>
           {campaign.adhesions.length === 0 ? (
-            <p className="p-4 text-sm text-gray-500">Aucune adhésion</p>
+            <p className="p-4 text-sm text-slate-400">Aucune adhésion</p>
           ) : (
-            <div className="divide-y divide-white/5">
+            <div className="divide-y divide-slate-100">
               {campaign.adhesions.map((adhesion) => (
                 <div key={adhesion.id} className="px-4 py-3 flex items-center justify-between">
                   <div>
                     <p className="text-sm font-medium">
                       {adhesion.donorFirstName} {adhesion.donorLastName}
                     </p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-slate-400">
                       par {adhesion.recruiter.name} · {adhesion.monthlyAmount} €/mois
                     </p>
                   </div>
@@ -98,20 +98,20 @@ export default async function CampaignDetailPage({
         </div>
 
         {/* Recent missions */}
-        <div className="border border-white/10 rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-white/10 bg-white/[0.02] flex items-center justify-between">
+        <div className="border border-slate-200 rounded-xl overflow-hidden">
+          <div className="px-4 py-3 border-b border-slate-200 bg-white flex items-center justify-between">
             <h2 className="text-sm font-medium">Dernières missions</h2>
-            <span className="text-xs text-gray-500">{campaign._count.missions} total</span>
+            <span className="text-xs text-slate-400">{campaign._count.missions} total</span>
           </div>
           {campaign.missions.length === 0 ? (
-            <p className="p-4 text-sm text-gray-500">Aucune mission planifiée</p>
+            <p className="p-4 text-sm text-slate-400">Aucune mission planifiée</p>
           ) : (
-            <div className="divide-y divide-white/5">
+            <div className="divide-y divide-slate-100">
               {campaign.missions.map((mission) => (
                 <div key={mission.id} className="px-4 py-3 flex items-center justify-between">
                   <div>
                     <p className="text-sm font-medium">{mission.location}</p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-slate-400">
                       {new Date(mission.date).toLocaleDateString("fr-FR")} · {mission.team.name}
                     </p>
                   </div>
@@ -124,7 +124,7 @@ export default async function CampaignDetailPage({
       </div>
 
       {/* Dates */}
-      <div className="p-4 rounded-xl border border-white/10 bg-white/[0.02] text-sm text-gray-400">
+      <div className="p-4 rounded-xl border border-slate-200 bg-white text-sm text-slate-500">
         <p>
           Début : {new Date(campaign.startDate).toLocaleDateString("fr-FR")}
           {campaign.endDate && ` · Fin : ${new Date(campaign.endDate).toLocaleDateString("fr-FR")}`}
@@ -139,8 +139,8 @@ export default async function CampaignDetailPage({
 
 function KpiCard({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="p-4 rounded-xl border border-white/10 bg-white/[0.03]">
-      <p className="text-xs text-gray-400">{label}</p>
+    <div className="p-4 rounded-xl border border-slate-200 bg-white">
+      <p className="text-xs text-slate-500">{label}</p>
       <p className="text-lg font-bold mt-1">{String(value)}</p>
     </div>
   )
@@ -149,7 +149,7 @@ function KpiCard({ label, value }: { label: string; value: string | number }) {
 function StatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
     ACTIVE: "bg-green-500/10 text-green-400 border-green-500/20",
-    DRAFT: "bg-gray-500/10 text-gray-400 border-gray-500/20",
+    DRAFT: "bg-gray-500/10 text-slate-500 border-gray-500/20",
     PAUSED: "bg-yellow-500/10 text-yellow-400 border-yellow-500/20",
     COMPLETED: "bg-blue-500/10 text-blue-400 border-blue-500/20",
   }
@@ -165,17 +165,17 @@ function AdhesionStatusBadge({ status }: { status: string }) {
     VALIDATED: "text-green-400",
     PENDING: "text-yellow-400",
     REJECTED: "text-red-400",
-    CANCELLED: "text-gray-400",
+    CANCELLED: "text-slate-500",
   }
-  return <span className={`text-xs font-medium ${styles[status] || "text-gray-400"}`}>{status}</span>
+  return <span className={`text-xs font-medium ${styles[status] || "text-slate-500"}`}>{status}</span>
 }
 
 function MissionStatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
     COMPLETED: "text-green-400",
     IN_PROGRESS: "text-blue-400",
-    PLANNED: "text-gray-400",
+    PLANNED: "text-slate-500",
     CANCELLED: "text-red-400",
   }
-  return <span className={`text-xs font-medium ${styles[status] || "text-gray-400"}`}>{status}</span>
+  return <span className={`text-xs font-medium ${styles[status] || "text-slate-500"}`}>{status}</span>
 }

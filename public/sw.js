@@ -1,26 +1,11 @@
-/// <reference lib="webworker" />
-
-const CACHE_NAME = "f2f-os-v1"
-const OFFLINE_URL = "/offline"
-
-// Assets to pre-cache
-const PRECACHE_ASSETS = [
-  "/",
-  "/offline",
-  "/dashboard",
-  "/dashboard/adhesions/new",
-  "/dashboard/my-day",
-]
-
-declare const self: ServiceWorkerGlobalScope
+const CACHE_NAME = "f2f-manager-v3"
+const STATIC_ASSETS = ["/offline", "/manifest.json"]
 
 // ─── INSTALL ────────────────────────────────────────────────────────────────
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(PRECACHE_ASSETS)
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
   )
   self.skipWaiting()
 })
@@ -29,135 +14,165 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
-      )
-    })
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
   )
   self.clients.claim()
 })
 
-// ─── FETCH ──────────────────────────────────────────────────────────────────
+// ─── FETCH — network first, cache fallback ──────────────────────────────────
 
 self.addEventListener("fetch", (event) => {
   const { request } = event
-  const url = new URL(request.url)
-
-  // Skip non-GET requests (POST adhesions handled by sync)
   if (request.method !== "GET") return
+  if (request.url.includes("/api/")) return
 
-  // API calls: network first, no cache
-  if (url.pathname.startsWith("/api/")) return
-
-  // Page navigations: network first, fallback cache
-  if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          // Cache successful navigations
-          const clone = response.clone()
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone))
-          return response
-        })
-        .catch(() => {
-          return caches.match(request).then((cached) => {
-            return cached || caches.match(OFFLINE_URL) || new Response("Offline", { status: 503 })
-          })
-        })
-    )
-    return
-  }
-
-  // Static assets: cache first
   event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) return cached
-      return fetch(request).then((response) => {
-        if (response.ok) {
-          const clone = response.clone()
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone))
+    fetch(request)
+      .then((response) => {
+        if (response.ok && response.headers.get("content-type")?.includes("text/html")) {
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()))
         }
         return response
       })
-    })
+      .catch(() =>
+        caches.match(request).then((cached) => {
+          if (cached) return cached
+          if (request.mode === "navigate") return caches.match("/offline")
+          return new Response("Offline", { status: 503 })
+        })
+      )
   )
 })
 
+// ─── INDEXEDDB HELPERS ──────────────────────────────────────────────────────
+
+const DB_NAME = "f2f-offline"
+const STORE_NAME = "pending-adhesions"
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1)
+    req.onupgradeneeded = () => {
+      const db = req.result
+      if (!db.objectStoreNames.contains(STORE_NAME)) {
+        db.createObjectStore(STORE_NAME, { keyPath: "id" })
+      }
+    }
+    req.onsuccess = () => resolve(req.result)
+    req.onerror = () => reject(req.error)
+  })
+}
+
+async function getAllPending() {
+  const db = await openDB()
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, "readonly")
+    const req = tx.objectStore(STORE_NAME).getAll()
+    req.onsuccess = () => resolve(req.result.filter((i) => !i.synced))
+    req.onerror = () => reject(req.error)
+  })
+}
+
+async function markSynced(id) {
+  const db = await openDB()
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, "readwrite")
+    const store = tx.objectStore(STORE_NAME)
+    const getReq = store.get(id)
+    getReq.onsuccess = () => {
+      const entry = getReq.result
+      if (entry) { entry.synced = true; store.put(entry) }
+      resolve()
+    }
+    getReq.onerror = () => reject(getReq.error)
+  })
+}
+
+async function removeEntry(id) {
+  const db = await openDB()
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, "readwrite")
+    const req = tx.objectStore(STORE_NAME).delete(id)
+    req.onsuccess = () => resolve()
+    req.onerror = () => reject(req.error)
+  })
+}
+
 // ─── BACKGROUND SYNC ────────────────────────────────────────────────────────
 
-self.addEventListener("sync", (event) => {
-  if (event.tag === "sync-adhesions") {
-    event.waitUntil(syncPendingAdhesions())
-  }
-})
+async function syncAdhesions() {
+  const pending = await getAllPending()
+  let synced = 0
+  let failed = 0
 
-async function syncPendingAdhesions() {
-  // Read from IndexedDB and POST to server
-  // This is triggered when connectivity returns
-  const pending = await getPendingFromIDB()
-
-  for (const adhesion of pending) {
+  for (const entry of pending) {
     try {
       const response = await fetch("/api/adhesions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(adhesion.data),
+        body: JSON.stringify(entry.data),
       })
-
       if (response.ok) {
-        await removePendingFromIDB(adhesion.id)
-        // Notify the client
-        const clients = await self.clients.matchAll()
-        for (const client of clients) {
-          client.postMessage({
-            type: "SYNC_SUCCESS",
-            adhesionId: adhesion.id,
-          })
-        }
+        await removeEntry(entry.id)
+        synced++
+      } else if (response.status >= 400 && response.status < 500) {
+        await markSynced(entry.id)
+        failed++
       }
     } catch {
-      // Will retry on next sync event
+      break
     }
   }
+
+  const clients = await self.clients.matchAll({ type: "window" })
+  for (const client of clients) {
+    client.postMessage({ type: "SYNC_SUCCESS", synced, failed, remaining: pending.length - synced - failed })
+  }
+
+  if (synced + failed < pending.length) throw new Error("Sync incomplete — will retry")
 }
 
-// ─── IDB HELPERS (minimal) ──────────────────────────────────────────────────
+self.addEventListener("sync", (event) => {
+  if (event.tag === "sync-adhesions") event.waitUntil(syncAdhesions())
+})
 
-function openIDB(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open("f2f-offline", 1)
-    request.onupgradeneeded = () => {
-      const db = request.result
-      if (!db.objectStoreNames.contains("pending-adhesions")) {
-        db.createObjectStore("pending-adhesions", { keyPath: "id" })
-      }
-    }
-    request.onsuccess = () => resolve(request.result)
-    request.onerror = () => reject(request.error)
-  })
-}
+// ─── WEB PUSH (VAPID) ───────────────────────────────────────────────────────
 
-async function getPendingFromIDB(): Promise<{ id: string; data: unknown }[]> {
-  const db = await openIDB()
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction("pending-adhesions", "readonly")
-    const store = tx.objectStore("pending-adhesions")
-    const request = store.getAll()
-    request.onsuccess = () => resolve(request.result)
-    request.onerror = () => reject(request.error)
-  })
-}
+self.addEventListener("push", (event) => {
+  if (!event.data) return
 
-async function removePendingFromIDB(id: string): Promise<void> {
-  const db = await openIDB()
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction("pending-adhesions", "readwrite")
-    const store = tx.objectStore("pending-adhesions")
-    const request = store.delete(id)
-    request.onsuccess = () => resolve()
-    request.onerror = () => reject(request.error)
-  })
-}
+  let payload
+  try { payload = event.data.json() } catch { payload = { title: "F2F Manager", body: event.data.text() } }
+
+  const { title = "F2F Manager", body = "", icon = "/icon-192.svg", badge = "/icon-192.svg", url = "/dashboard", tag, data } = payload
+
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body,
+      icon,
+      badge,
+      tag: tag || "f2f-notification",
+      data: { url, ...data },
+      actions: [
+        { action: "open", title: "Ouvrir" },
+        { action: "dismiss", title: "Ignorer" },
+      ],
+    })
+  )
+})
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close()
+  if (event.action === "dismiss") return
+
+  const url = event.notification.data?.url || "/dashboard"
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clients) => {
+      const existing = clients.find((c) => c.url.includes(self.location.origin))
+      if (existing) return existing.focus().then((c) => c.navigate(url))
+      return self.clients.openWindow(url)
+    })
+  )
+})

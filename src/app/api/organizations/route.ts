@@ -1,13 +1,10 @@
-import { NextRequest, NextResponse } from "next/server"
+import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { createOrganizationSchema, validate } from "@/lib/validations"
-import { getSession } from "@/lib/auth"
+import { apiHandler, parsePagination, paginatedResponse } from "@/lib/api-handler"
 
-export async function GET() {
-  const session = await getSession()
-  if (!session) {
-    return NextResponse.json({ error: "Non authentifié" }, { status: 401 })
-  }
+export const GET = apiHandler({}, async (request, { session }) => {
+  const pagination = parsePagination(request)
 
   // ADMIN sees all, others see only their org
   const where = session.role === "ADMIN"
@@ -16,35 +13,36 @@ export async function GET() {
       ? { id: session.organizationId }
       : {}
 
-  const organizations = await prisma.organization.findMany({
-    where,
-    include: {
-      _count: {
-        select: { users: true, campaigns: true },
+  const [organizations, total] = await Promise.all([
+    prisma.organization.findMany({
+      where,
+      include: {
+        _count: { select: { users: true, campaigns: true } },
       },
-    },
-    orderBy: { createdAt: "desc" },
-  })
+      orderBy: { createdAt: "desc" },
+      skip: pagination.skip,
+      take: pagination.take,
+    }),
+    prisma.organization.count({ where }),
+  ])
 
-  return NextResponse.json(organizations)
-}
+  return paginatedResponse(organizations, total, pagination)
+})
 
-export async function POST(request: NextRequest) {
-  const session = await getSession()
-  if (!session || session.role !== "ADMIN") {
-    return NextResponse.json({ error: "Accès refusé" }, { status: 403 })
+export const POST = apiHandler(
+  { roles: ["ADMIN"] },
+  async (request) => {
+    const body = await request.json()
+
+    const validation = validate(createOrganizationSchema, body)
+    if (!validation.success) {
+      return NextResponse.json({ error: validation.error }, { status: 400 })
+    }
+
+    const org = await prisma.organization.create({
+      data: validation.data,
+    })
+
+    return NextResponse.json(org, { status: 201 })
   }
-
-  const body = await request.json()
-
-  const validation = validate(createOrganizationSchema, body)
-  if (!validation.success) {
-    return NextResponse.json({ error: validation.error }, { status: 400 })
-  }
-
-  const org = await prisma.organization.create({
-    data: validation.data,
-  })
-
-  return NextResponse.json(org, { status: 201 })
-}
+)

@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server"
 import { getSession } from "@/lib/auth"
 import { generateInvoice, listInvoices } from "@/lib/billing"
+import { audit, auditFromRequest, AuditActions } from "@/lib/audit"
+import { logger } from "@/lib/logger"
 
 /**
  * GET /api/invoices — Liste les factures de l'organisation
@@ -20,13 +22,18 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "organizationId requis" }, { status: 400 })
   }
 
+  if (session.role !== "ADMIN" && organizationId !== session.organizationId) {
+    return NextResponse.json({ error: "Accès refusé" }, { status: 403 })
+  }
+
   try {
     const invoices = await listInvoices(organizationId, {
       ...(status && { status }),
       limit: 50,
     })
     return NextResponse.json({ invoices })
-  } catch (_error) {
+  } catch (error) {
+    logger.error({ error, organizationId }, "Failed to list invoices")
     return NextResponse.json(
       { error: "Erreur lors de la récupération des factures" },
       { status: 500 }
@@ -49,17 +56,11 @@ export async function POST(request: NextRequest) {
     const { organizationId, period, referenceDate } = body
 
     if (!organizationId || !period) {
-      return NextResponse.json(
-        { error: "organizationId et period requis" },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: "organizationId et period requis" }, { status: 400 })
     }
 
     if (!["week", "month"].includes(period)) {
-      return NextResponse.json(
-        { error: "period doit être 'week' ou 'month'" },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: "period doit être 'week' ou 'month'" }, { status: 400 })
     }
 
     const result = await generateInvoice(
@@ -68,9 +69,23 @@ export async function POST(request: NextRequest) {
       referenceDate ? new Date(referenceDate) : undefined
     )
 
+    // Audit invoice generation
+    const ctx = auditFromRequest(request, session)
+    await audit(ctx, {
+      action: AuditActions.INVOICE_GENERATE,
+      resource: "invoice",
+      resourceId: result.invoiceId,
+      details: { organizationId, period, adhesionCount: result.adhesionCount },
+    })
+    logger.info(
+      { organizationId, period, invoiceId: result.invoiceId, userId: session.id },
+      "Invoice generated"
+    )
+
     return NextResponse.json(result, { status: 201 })
   } catch (error) {
     const message = error instanceof Error ? error.message : "Erreur interne"
+    logger.error({ error, userId: session.id }, "Invoice generation failed")
     return NextResponse.json({ error: message }, { status: 500 })
   }
 }

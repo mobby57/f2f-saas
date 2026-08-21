@@ -18,19 +18,38 @@ export class OnboardingAutomation {
   /**
    * Traite toutes les étapes en attente dont la date est passée.
    * À appeler toutes les 5-15 minutes via un cron.
+   * 
+   * @param organizationId - Si fourni, ne traite que les steps de cette org (tenant isolation)
    */
-  static async processScheduledSteps() {
+  static async processScheduledSteps(organizationId?: string) {
     const now = new Date()
 
+    const where: Record<string, unknown> = {
+      status: "SCHEDULED",
+      scheduledAt: { lte: now },
+    }
+
+    // Tenant isolation: filter by organization if provided
+    if (organizationId) {
+      where.onboarding = {
+        adhesion: {
+          campaign: {
+            organizationId,
+          },
+        },
+      }
+    }
+
     const pendingSteps = await prisma.onboardingStep.findMany({
-      where: {
-        status: "SCHEDULED",
-        scheduledAt: { lte: now },
-      },
+      where,
       include: {
         onboarding: {
           include: {
-            adhesion: true,
+            adhesion: {
+              include: {
+                campaign: { select: { organizationId: true } },
+              },
+            },
           },
         },
       },

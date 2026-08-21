@@ -4,6 +4,7 @@ generator client {
 
 datasource db {
   provider = "sqlite"
+  url      = "file:./prisma/dev.db"
 }
 
 // ─── ORGANISATIONS (MULTI-TENANCY) ─────────────────────────────────────────
@@ -16,10 +17,25 @@ model Organization {
   email       String?
   phone       String?
 
+  // Branding (customisation interface client)
+  logoUrl     String?  // URL du logo (ex: /uploads/greenpeace-logo.svg)
+  primaryColor String? // Couleur principale hex (ex: #00b33c)
+  accentColor  String? // Couleur secondaire hex (ex: #1a1a2e)
+  allowedFormFieldIds String? // JSON : catalogue de champs activés par MS Conseil
+
+  // Multi-currency / multi-pays
+  currency    String  @default("EUR") // EUR | GBP | CHF | CAD
+  country     String  @default("FR")  // ISO 3166-1 alpha-2
+
   users       User[]
   campaigns   Campaign[]
   teams       Team[]
   invoices    Invoice[]
+  addons      Addon[]
+  
+  // Relations orchestrateur
+  contractAssignments ContractAssignment[]
+  accompanimentPlans  AccompanimentPlan[]
 
   // Pricing config
   revenuePerAdhesion Float @default(260)
@@ -48,6 +64,9 @@ model User {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([organizationId])
+  @@index([teamId])
 }
 
 enum Role {
@@ -62,6 +81,7 @@ enum Role {
 model Team {
   id             String @id @default(cuid())
   name           String
+  capacity       Int    @default(10) // Max members allowed in this team
   organizationId String
   organization   Organization @relation(fields: [organizationId], references: [id])
   managerId      String?
@@ -71,6 +91,8 @@ model Team {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([organizationId])
 }
 
 // ─── CAMPAIGNS ──────────────────────────────────────────────────────────────
@@ -86,11 +108,18 @@ model Campaign {
   organizationId String?
   organization   Organization? @relation(fields: [organizationId], references: [id])
 
+  // Lien avec le module orchestrateur
+  contractId     String?
+  assignmentId   String?  // ContractAssignment qui a généré cette campagne
+
   adhesions Adhesion[]
   missions  Mission[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([organizationId])
+  @@index([status])
 }
 
 enum CampaignStatus {
@@ -106,16 +135,36 @@ model Mission {
   id         String   @id @default(cuid())
   date       DateTime
   location   String
+  capacity   Int      @default(8) // Max field agents on this mission
   teamId     String
   team       Team     @relation(fields: [teamId], references: [id])
   campaignId String
   campaign   Campaign @relation(fields: [campaignId], references: [id])
   status     MissionStatus @default(PLANNED)
 
+  // Métadonnées opérationnelles (CDC Greenpeace)
+  missionType  MissionType @default(STREET)
+  region       String?     // IDF, Province, DROM-COM
+  weekNumber   Int?        // Semaine dans la mission
+  totalWeeks   Int?        // Durée totale prévue (4-6 semaines)
+
   checkins Checkin[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([campaignId])
+  @@index([teamId])
+  @@index([status])
+  @@index([date])
+}
+
+enum MissionType {
+  STREET          // Fixe rue
+  DOOR_TO_DOOR    // Porte à porte
+  ITINERANT       // Itinérante province
+  PRIVATE_SITE    // Sites privés
+  EVENT           // Événementiel
 }
 
 enum MissionStatus {
@@ -156,6 +205,8 @@ model Adhesion {
   donorEmail     String
   donorPhone     String?
   donorAddress   String?
+  donorBirthDate DateTime?  // Date de naissance (requis pour scoring âge)
+  donorAge       Int?       // Âge calculé à la signature
 
   // Paiement
   iban           String
@@ -169,20 +220,55 @@ model Adhesion {
   cancelledAt    DateTime?
   cancellationReason String?
 
+  // Champs SEPA complémentaires
+  donorStreet    String?   // Rue (ex: "12 rue de la Paix")
+  donorZip       String?   // Code postal (ex: "75001")
+  donorCity      String?   // Ville (ex: "Paris")
+  donorCountry   String?   @default("FR") // ISO 3166-1 alpha-2
+  bic            String?   // BIC/SWIFT (ex: "BNPAFRPPXXX")
+
   // Tracking attrition
   oneMonthOk     Boolean?
   threeMonthOk   Boolean?
   sixMonthOk     Boolean?
   twelveMonthOk  Boolean?
 
+  // Champs personnalisés (réponses aux champs dynamiques du FormTemplate)
+  customFields   String?  // JSON: { "fieldId": "valeur", ... }
+
   // Facturation
   invoiceLineId  String?
 
   // Onboarding
   onboarding     DonorOnboarding?
+  evidence       AdhesionEvidence?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([campaignId])
+  @@index([recruiterId])
+  @@index([status])
+  @@index([donorEmail])
+  @@index([createdAt])
+}
+
+// Immutable evidence captured at the time the donor signs a bulletin.
+// The association remains responsible for supplying the legally approved text.
+model AdhesionEvidence {
+  id                  String   @id @default(cuid())
+  adhesionId          String   @unique
+  adhesion            Adhesion @relation(fields: [adhesionId], references: [id], onDelete: Restrict)
+  templateId          String?
+  templateVersionHash String
+  legalTextSnapshot   String
+  consentSnapshot     String
+  signatureDataUrl    String
+  signatureHash       String
+  signedAt            DateTime @default(now())
+  donorCopySentAt     DateTime?
+  clientCopySentAt    DateTime?
+  createdAt           DateTime @default(now())
 }
 
 enum AdhesionStatus {
@@ -203,6 +289,10 @@ model Invoice {
   periodEnd      DateTime
   status         InvoiceStatus @default(DRAFT)
 
+  // Lien orchestrateur
+  contractId     String?  // Contrat ONG associé (pour facturation ONG)
+  type           InvoiceType @default(AGENCY)
+
   // Montants
   totalGross     Float    // Total brut (260 × nb adhésions)
   totalOrgShare  Float    // Part ONG (230 × nb)
@@ -217,6 +307,15 @@ model Invoice {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([organizationId])
+  @@index([status])
+}
+
+enum InvoiceType {
+  AGENCY       // Facture de rétrocession vers le Partenaire
+  CLIENT       // Facture vers l'ONG Cliente
+  PLATFORM     // Facture SaaS (abonnement plateforme)
 }
 
 enum InvoiceStatus {
@@ -243,6 +342,8 @@ enum InvoiceLineType {
   ADHESION_REVENUE
   ORG_SHARE
   AGENCY_MARGIN
+  QUALITY_BONUS
+  QUALITY_PENALTY
 }
 
 // ─── DONOR ONBOARDING (SUIVI ACCORD → 1ER PRÉLÈVEMENT) ─────────────────────
@@ -370,26 +471,570 @@ model AutomationTemplate {
   updatedAt DateTime @updatedAt
 }
 
-// ─── LEGACY COMPAT (à migrer) ───────────────────────────────────────────────
+// ─── CONTRATS ONG (ORCHESTRATEUR) ───────────────────────────────────────────
 
-model Donation {
-  id         String   @id @default(cuid())
-  campaignId String
-  amount     Float
-  status     DonationStatus @default(PENDING)
-  signedAt   DateTime?
-  oneMonthAt   DateTime?
-  threeMonthAt DateTime?
-  sixMonthAt   DateTime?
-  twelveMonthAt DateTime?
+model Contract {
+  id               String   @id @default(cuid())
+  
+  // ONG (client)
+  clientName       String   // Nom de l'association
+  clientSiret      String?
+  clientContact    String?  // Nom du contact principal
+  clientEmail      String?
+  clientPhone      String?
+  
+  // Périmètre
+  reference        String   @unique // REF interne ex: "CTR-2026-001"
+  description      String?
+  zones            String?  // JSON: ["IDF", "Lyon", "Marseille"]
+  volumeTarget     Int      // Objectif d'adhésions sur la période
+  monthlyTarget    Int?     // Objectif mensuel
+  
+  // Financier
+  pricePerAdhesion Float    @default(260)  // Prix facturé à l'ONG
+  retrocession     Float    @default(230)  // Rétrocédé au partenaire
+  msMargin         Float    @default(30)   // Marge MS Conseil
+  
+  // Durée
+  startDate        DateTime
+  endDate          DateTime?
+  renewalDate      DateTime?  // Date de renouvellement prévu
+  
+  // Statut
+  status           ContractStatus @default(DRAFT)
+  signedAt         DateTime?
+  terminatedAt     DateTime?
+  terminationReason String?
+  
+  // Relations
+  assignments      ContractAssignment[]
+  
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
 
+enum ContractStatus {
+  DRAFT        // En cours de rédaction
+  PROPOSED     // Envoyé à l'ONG
+  SIGNED       // Signé, actif
+  IN_PROGRESS  // Collecte en cours
+  COMPLETED    // Terminé (objectif atteint ou fin de période)
+  TERMINATED   // Résilié
+  RENEWED      // Renouvelé (lien vers nouveau contrat)
+}
+
+model ContractAssignment {
+  id               String   @id @default(cuid())
+  contractId       String
+  contract         Contract @relation(fields: [contractId], references: [id])
+  organizationId   String   // PME partenaire assignée
+  organization     Organization @relation(fields: [organizationId], references: [id])
+  
+  // Part attribuée
+  volumeAssigned   Int      // Nombre d'adhésions confiées à ce partenaire
+  zonesAssigned    String?  // JSON: zones spécifiques pour ce partenaire
+  
+  // Performance
+  volumeRealized   Int      @default(0) // Adhésions réalisées
+  qualityScore     Float?   // Score qualité moyen sur cette attribution
+  
+  // Statut
+  status           AssignmentStatus @default(PENDING)
+  startDate        DateTime?
+  endDate          DateTime?
+  
+  // Feedback
+  notes            String?
+  
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([contractId])
+  @@index([organizationId])
+  @@index([status])
+}
+
+enum AssignmentStatus {
+  PENDING      // Proposé au partenaire
+  ACCEPTED     // Partenaire a accepté
+  ACTIVE       // En cours de réalisation
+  PAUSED       // Suspendu (problème qualité, etc.)
+  COMPLETED    // Terminé
+  REVOKED      // Retiré au partenaire
+}
+
+// ─── CANDIDATURE PARTENAIRE (ONBOARDING PME) ────────────────────────────────
+
+model PartnerApplication {
+  id               String   @id @default(cuid())
+  
+  // Infos entreprise
+  companyName      String
+  siret            String?
+  legalForm        String?  // SARL, SAS, EI...
+  address          String?
+  website          String?
+  
+  // Contact
+  contactName      String
+  contactEmail     String
+  contactPhone     String?
+  
+  // Profil
+  experience       String?  // Description de l'expérience en collecte
+  teamSize         Int?     // Nombre de collecteurs prévus
+  zones            String?  // JSON: zones géographiques visées
+  motivation       String?  // Pourquoi rejoindre le réseau
+  
+  // Documents
+  kbisUrl          String?
+  insuranceUrl     String?
+  referencesUrl    String?
+  
+  // Workflow
+  status           ApplicationStatus @default(SUBMITTED)
+  reviewedBy       String?  // userId de l'admin qui a traité
+  reviewNotes      String?
+  rejectionReason  String?
+  
+  // Lien post-validation
+  organizationId   String?  // Créé après approbation
+  
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+enum ApplicationStatus {
+  SUBMITTED    // Candidature déposée
+  UNDER_REVIEW // En cours d'examen
+  INTERVIEW    // Entretien planifié
+  APPROVED     // Validée → onboarding en cours
+  REJECTED     // Refusée
+  ACTIVE       // Partenaire actif dans le réseau
+}
+
+// ─── ACCOMPAGNEMENT PARTENAIRE ──────────────────────────────────────────────
+
+model AccompanimentPlan {
+  id               String   @id @default(cuid())
+  organizationId   String
+  organization     Organization @relation(fields: [organizationId], references: [id])
+  
+  // Phase
+  phase            AccompanimentPhase @default(ONBOARDING)
+  startDate        DateTime @default(now())
+  targetDate       DateTime? // Date objectif autonomie
+  
+  // Progression
+  steps            AccompanimentStep[]
+  overallProgress  Float    @default(0) // 0-100%
+  comments         PlanComment[]
+  
+  // Mentor
+  mentorId         String?  // userId du mentor MS Conseil
+  notes            String?
+  
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([organizationId])
+}
+
+enum AccompanimentPhase {
+  ONBOARDING       // Intégration initiale (1-2 semaines)
+  TRAINING         // Formation terrain + outils (2-4 semaines)
+  SUPERVISED       // Premières missions supervisées (1-2 mois)
+  AUTONOMOUS       // Autonome mais suivi (3-6 mois)
+  CERTIFIED        // Certifié, suivi standard
+}
+
+model AccompanimentStep {
+  id                 String   @id @default(cuid())
+  planId             String
+  plan               AccompanimentPlan @relation(fields: [planId], references: [id])
+  
+  title              String   // Ex: "Formation outil terrain"
+  description        String?
+  category           String?  // "legal", "training", "quality", "commercial"
+  order              Int      @default(0)
+  
+  // Statut
+  status             StepCompletionStatus @default(TODO)
+  completedAt        DateTime?
+  validatedBy        String?  // userId qui a validé
+  
+  // Ressources
+  resourceUrl        String?  // Lien vers doc/vidéo/guide
+  documents          StepDocument[]
+  
+  createdAt          DateTime @default(now())
+}
+
+enum StepCompletionStatus {
+  TODO
+  IN_PROGRESS
+  DONE
+  SKIPPED
+}
+
+// ─── DOCUMENTS PAR ÉTAPE D'ACCOMPAGNEMENT ───────────────────────────────────
+
+model StepDocument {
+  id          String   @id @default(cuid())
+  stepId      String
+  step        AccompanimentStep @relation(fields: [stepId], references: [id], onDelete: Cascade)
+
+  name        String   // Nom affiché
+  url         String   // URL ou chemin
+  type        String?  // "kbis", "contrat", "attestation", "bilan", "autre"
+  status      DocStatus @default(PENDING)
+  uploadedBy  String?  // userId
+  validatedBy String?  // userId admin
+  validatedAt DateTime?
+  notes       String?
+
+  createdAt   DateTime @default(now())
+}
+
+enum DocStatus {
+  PENDING    // Déposé, en attente de validation
+  VALIDATED  // Validé par l'admin
+  REJECTED   // Refusé
+}
+
+// ─── MESSAGERIE PLAN D'ACCOMPAGNEMENT ───────────────────────────────────────
+
+model PlanComment {
+  id        String   @id @default(cuid())
+  planId    String
+  plan      AccompanimentPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  authorId  String
+  authorName String
+  authorRole String   // "ADMIN" | "MANAGER"
+  body      String
+
+  createdAt DateTime @default(now())
+}
+
+// ─── ADDONS / MARKETPLACE ──────────────────────────────────────────────────
+
+model Addon {
+  id             String   @id @default(cuid())
+  slug           String   // ex: "geo-intelligence", "crm-sync"
+  name           String
+  description    String?
+  price          Float    @default(0)
+  active         Boolean  @default(false)
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([slug, organizationId])
+}
+
+// ─── CERTIFICATION PARTENAIRES ──────────────────────────────────────────────
+
+model Certification {
+  id               String   @id @default(cuid())
+  organizationId   String
+  level            CertificationLevel @default(BRONZE)
+  previousLevel    CertificationLevel?
+  
+  // KPIs au moment de l'évaluation
+  survivalM3       Float?   // Taux de survie à 3 mois
+  survivalM6       Float?   // Taux de survie à 6 mois
+  survivalM12      Float?   // Taux de survie à 12 mois
+  complianceRate   Float?   // Taux de conformité administrative
+  auditScore       Float?   // Score audit terrain (/100)
+  
+  // Métadonnées
+  evaluatedAt      DateTime @default(now())
+  validUntil       DateTime // Date d'expiration (12 mois)
+  evaluatedBy      String?  // ID du user ayant évalué
+  notes            String?  // Commentaire libre
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([organizationId])
+}
+
+enum CertificationLevel {
+  BRONZE
+  SILVER
+  GOLD
+  PLATINUM
+}
+
+// ─── BONUS / MALUS QUALITÉ ──────────────────────────────────────────────────
+
+model QualityAdjustment {
+  id               String   @id @default(cuid())
+  organizationId   String
+  invoiceId        String?  // Lié à la facture si appliqué
+  period           String   // Format "2026-07" (mois)
+  type             AdjustmentType
+  
+  // Détail du calcul
+  adhesionCount    Int      // Nombre d'adhésions concernées
+  eligibleCount    Int      // Nombre dépassant le seuil (bonus ou malus)
+  rateUsed         Float    // Taux de survie mesuré
+  thresholdUsed    Float    // Seuil déclencheur
+  amountPerUnit    Float    // Montant par adhésion éligible
+  totalAmount      Float    // Montant total (positif = bonus, négatif = malus)
+  
+  // Statut
+  status           AdjustmentStatus @default(CALCULATED)
+  appliedAt        DateTime?
+  
+  createdAt DateTime @default(now())
+
+  @@index([organizationId])
+  @@index([status])
+  @@index([period])
+}
+
+enum AdjustmentType {
+  BONUS_M3
+  BONUS_M6
+  BONUS_M12
+  PENALTY_M1
+  PENALTY_M3
+  PENALTY_M6
+}
+
+enum AdjustmentStatus {
+  CALCULATED   // Calculé, en attente de validation
+  APPROVED     // Validé, sera inclus dans la prochaine facture
+  APPLIED      // Appliqué sur une facture
+  CONTESTED    // Contesté par le partenaire
+  CANCELLED    // Annulé
+}
+
+// ─── AUDIT LOG (QUI A FAIT QUOI, QUAND) ─────────────────────────────────────
+
+model AuditLog {
+  id             String   @id @default(cuid())
+  
+  // Qui
+  userId         String?  // null = système (cron, webhook)
+  userEmail      String?
+  userRole       String?
+  organizationId String?
+  
+  // Quoi
+  action         String   // ex: "adhesion.create", "invoice.issue", "user.login"
+  resource       String   // ex: "adhesion", "invoice", "user", "campaign"
+  resourceId     String?  // ID de la ressource concernée
+  
+  // Détails
+  details        String?  // JSON: changements, payload, contexte
+  
+  // Contexte requête
+  ipAddress      String?
+  userAgent      String?
+  requestId      String?
+  
+  // Résultat
+  status         AuditStatus @default(SUCCESS)
+  errorMessage   String?
+  
+  createdAt      DateTime @default(now())
+
+  @@index([userId])
+  @@index([organizationId])
+  @@index([action])
+  @@index([createdAt])
+}
+
+enum AuditStatus {
+  SUCCESS
+  FAILURE
+  DENIED
+}
+
+// ─── FORMULAIRES DYNAMIQUES PAR ASSOCIATION ─────────────────────────────────
+
+model FormTemplate {
+  id             String   @id @default(cuid())
+  organizationId String?  // null = template par défaut global
+  campaignId     String?  // null = toutes les campagnes de l'org
+  name           String   // ex: "Formulaire Greenpeace 2026"
+  isDefault      Boolean  @default(false)
+  
+  // Configuration des champs (JSON structuré)
+  // Format: [{ id, type, label, placeholder, required, order, step, options, validation, mapping }]
+  fieldsConfig   String   // JSON stocké en texte (SQLite compat)
+  
+  // Personnalisation visuelle
+  logoUrl        String?
+  primaryColor   String?  // couleur principale de l'association
+  legalText      String?  // mentions légales spécifiques au formulaire
+  
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
-enum DonationStatus {
-  PENDING
-  VALIDATED
-  REJECTED
-  CANCELLED
+// ─── AUTOMATION TRIGGERS (configurable, persistés) ──────────────────────────
+
+model AutomationTrigger {
+  id             String   @id @default(cuid())
+  organizationId String?  // null = trigger global (toutes les orgs)
+  
+  // Matching
+  eventType      String   // ex: "adhesion.created", "quality.threshold_exceeded"
+  label          String   // Description humaine
+  active         Boolean  @default(true)
+  
+  // Condition (JSON, optionnel)
+  // Format: { "field": "attritionRate", "operator": ">", "value": 0.2 }
+  condition      String?  // JSON nullable
+  
+  // Actions à exécuter (JSON array)
+  // Format: [{ "type": "email"|"notification"|"webhook", "config": {...} }]
+  actions        String   // JSON array stocké en texte
+  
+  // Metadata
+  priority       Int      @default(0)  // Ordre d'exécution
+  cooldownMs     Int      @default(0)  // Délai minimum entre deux exécutions (0 = pas de cooldown)
+  
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+// ─── APP SETTINGS (key-value JSON) ──────────────────────────────────────────
+
+model AppSetting {
+  key       String   @id
+  value     String   // JSON
+  updatedAt DateTime @updatedAt
+}
+
+// ─── TEMPLATES DE CONTRATS (MODULABLE) ──────────────────────────────────────
+
+model ContractTemplate {
+  id          String   @id @default(cuid())
+  name        String   // Ex: "Convention de collecte F2F — Standard"
+  slug        String   @unique // "convention-collecte-standard"
+  description String?
+  type        ContractDocType @default(CONVENTION_ONG)
+  version     Int      @default(1)
+  isActive    Boolean  @default(true)
+  
+  // Clauses du template (ordonnées)
+  clauses     ContractTemplateClause[]
+  
+  // Documents générés à partir de ce template
+  documents   ContractDocument[]
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum ContractDocType {
+  CONVENTION_ONG         // Convention MS Conseil ↔ ONG
+  PARTENARIAT_PME        // Convention MS Conseil ↔ PME partenaire
+  AVENANT                // Avenant à un contrat existant
+  DPA                    // Data Processing Agreement
+  MANDAT_EXCLUSIVITE     // Mandat d'exclusivité zonale
+}
+
+model ContractTemplateClause {
+  id          String   @id @default(cuid())
+  templateId  String
+  template    ContractTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  
+  // Identification
+  code        String   // Ex: "ART-01", "PREAM-01", "ANNEX-TARIF"
+  title       String   // Ex: "Objet de la convention"
+  category    ClauseCategory
+  order       Int      @default(0)
+  
+  // Contenu
+  body        String   // Texte de la clause (supports {{variables}})
+  
+  // Configurabilité
+  isRequired  Boolean  @default(true)  // Obligatoire ou optionnelle
+  isEditable  Boolean  @default(false) // L'admin peut modifier le texte
+  variables   String?  // JSON: [{ key, label, type, default }]
+  
+  // Conditions d'inclusion
+  condition   String?  // JSON: { field, operator, value } — clause incluse si condition remplie
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([templateId])
+  @@unique([templateId, code])
+}
+
+enum ClauseCategory {
+  PREAMBULE
+  OBJET
+  DUREE
+  OBLIGATIONS_PRESTATAIRE
+  OBLIGATIONS_CLIENT
+  QUALITE
+  FINANCIER
+  RETROCESSION
+  CONFIDENTIALITE
+  DONNEES_PERSONNELLES
+  RESPONSABILITE
+  RESILIATION
+  LITIGE
+  DIVERS
+  ANNEXE
+}
+
+model ContractDocument {
+  id          String   @id @default(cuid())
+  contractId  String   // Lien vers le Contract existant
+  templateId  String?
+  template    ContractTemplate? @relation(fields: [templateId], references: [id])
+  
+  // Versioning
+  version     Int      @default(1)
+  status      DocGenStatus @default(DRAFT)
+  title       String   // "Convention de collecte F2F — Greenpeace France"
+  
+  // Contenu figé (snapshot des clauses au moment de la génération)
+  clausesSnapshot String // JSON: clauses résolues avec variables remplacées
+  variablesUsed   String // JSON: { key: value } des variables utilisées
+  
+  // PDF
+  pdfUrl      String?
+  pdfGeneratedAt DateTime?
+  
+  // Signature
+  signatureRequestId String? // ID de la demande chez le provider de signature
+  signedAt    DateTime?
+  signedByClient String?  // Nom du signataire ONG
+  signedByMs     String?  // Nom du signataire MS Conseil
+  
+  // Workflow
+  validatedBy String?  // userId qui a validé
+  validatedAt DateTime?
+  sentAt      DateTime? // Date d'envoi en signature
+  
+  // Notes / révisions
+  notes       String?
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([contractId])
+  @@index([status])
+}
+
+enum DocGenStatus {
+  DRAFT           // Brouillon en cours d'édition
+  PENDING_REVIEW  // En attente de validation juridique
+  VALIDATED       // Validé, prêt pour signature
+  SENT            // Envoyé en signature
+  SIGNED          // Signé par toutes les parties
+  REJECTED        // Refusé / à réviser
+  ARCHIVED        // Archivé (avenant le remplace)
 }

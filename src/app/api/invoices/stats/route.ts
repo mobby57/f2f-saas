@@ -19,10 +19,15 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "organizationId requis" }, { status: 400 })
   }
 
+  // Tenant isolation: non-ADMIN can only access their own org stats
+  if (session.role !== "ADMIN" && organizationId !== session.organizationId) {
+    return NextResponse.json({ error: "Accès refusé" }, { status: 403 })
+  }
+
   try {
     const stats = await getBillingStats(organizationId)
     return NextResponse.json(stats)
-  } catch (_error) {
+  } catch {
     return NextResponse.json({ error: "Erreur stats" }, { status: 500 })
   }
 }

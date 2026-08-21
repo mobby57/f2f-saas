@@ -28,7 +28,7 @@ export default async function InvoicesPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-bold">Facturation</h1>
-          <p className="text-sm text-gray-400 mt-0.5">Gestion des factures et revenus</p>
+          <p className="text-sm text-slate-500 mt-0.5">Gestion des factures et revenus</p>
         </div>
         <GenerateInvoiceButton />
       </div>
@@ -51,39 +51,39 @@ export default async function InvoicesPage() {
           label="Brouillons"
           value={totalDraft._sum.totalAgency ?? 0}
           count={totalDraft._count}
-          color="text-gray-400"
+          color="text-slate-500"
         />
       </div>
 
       {/* Liste factures */}
-      <div className="border border-white/10 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+      <div className="border border-slate-200 rounded-xl overflow-hidden">
+        <div className="px-4 py-3 border-b border-slate-200 bg-white">
           <h2 className="text-sm font-medium">Factures récentes</h2>
         </div>
         {invoices.length === 0 ? (
           <div className="p-8 text-center">
-            <p className="text-gray-500 text-sm">Aucune facture générée</p>
+            <p className="text-slate-400 text-sm">Aucune facture générée</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-white/5">
-                  <th className="px-4 py-2 text-left text-gray-500 font-medium">N°</th>
-                  <th className="px-4 py-2 text-left text-gray-500 font-medium">Organisation</th>
-                  <th className="px-4 py-2 text-center text-gray-500 font-medium">Période</th>
-                  <th className="px-4 py-2 text-center text-gray-500 font-medium">Adhésions</th>
-                  <th className="px-4 py-2 text-right text-gray-500 font-medium">Total brut</th>
-                  <th className="px-4 py-2 text-right text-gray-500 font-medium">Marge</th>
-                  <th className="px-4 py-2 text-center text-gray-500 font-medium">Statut</th>
+                <tr className="border-b border-slate-100">
+                  <th className="px-4 py-2 text-left text-slate-400 font-medium">N°</th>
+                  <th className="px-4 py-2 text-left text-slate-400 font-medium">Organisation</th>
+                  <th className="px-4 py-2 text-center text-slate-400 font-medium">Période</th>
+                  <th className="px-4 py-2 text-center text-slate-400 font-medium">Adhésions</th>
+                  <th className="px-4 py-2 text-right text-slate-400 font-medium">Total brut</th>
+                  <th className="px-4 py-2 text-right text-slate-400 font-medium">Marge</th>
+                  <th className="px-4 py-2 text-center text-slate-400 font-medium">Statut</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-slate-100">
                 {invoices.map((inv) => (
-                  <tr key={inv.id} className="hover:bg-white/[0.02]">
+                  <tr key={inv.id} className="hover:bg-white">
                     <td className="px-4 py-3 font-mono text-xs">{inv.number}</td>
                     <td className="px-4 py-3">{inv.organization.name}</td>
-                    <td className="px-4 py-3 text-center text-xs text-gray-400">
+                    <td className="px-4 py-3 text-center text-xs text-slate-500">
                       {new Date(inv.periodStart).toLocaleDateString("fr-FR")} — {new Date(inv.periodEnd).toLocaleDateString("fr-FR")}
                     </td>
                     <td className="px-4 py-3 text-center">{inv.adhesionCount}</td>
@@ -115,17 +115,17 @@ function FinanceCard({
   color: string
 }) {
   return (
-    <div className="p-5 rounded-xl border border-white/10 bg-white/[0.03]">
-      <p className="text-sm text-gray-400">{label}</p>
+    <div className="p-5 rounded-xl border border-slate-200 bg-white">
+      <p className="text-sm text-slate-500">{label}</p>
       <p className={`text-2xl font-bold mt-1 ${color}`}>{value.toLocaleString("fr-FR")} €</p>
-      <p className="text-xs text-gray-500 mt-1">{count} facture{count > 1 ? "s" : ""}</p>
+      <p className="text-xs text-slate-400 mt-1">{count} facture{count > 1 ? "s" : ""}</p>
     </div>
   )
 }
 
 function InvoiceStatusBadge({ status }: { status: string }) {
   const config: Record<string, { bg: string; text: string; label: string }> = {
-    DRAFT: { bg: "bg-gray-500/10", text: "text-gray-400", label: "Brouillon" },
+    DRAFT: { bg: "bg-gray-500/10", text: "text-slate-500", label: "Brouillon" },
     ISSUED: { bg: "bg-yellow-500/10", text: "text-yellow-400", label: "Émise" },
     PAID: { bg: "bg-green-500/10", text: "text-green-400", label: "Payée" },
     CANCELLED: { bg: "bg-red-500/10", text: "text-red-400", label: "Annulée" },
@@ -143,7 +143,7 @@ function GenerateInvoiceButton() {
     <form action="/api/invoices" method="POST">
       <button
         type="button"
-        className="px-4 py-2.5 rounded-lg bg-blue-500 text-white text-sm font-medium hover:bg-blue-600 transition-colors"
+        className="px-4 py-2.5 rounded-lg bg-blue-500 text-slate-800 text-sm font-medium hover:bg-blue-600 transition-colors"
       >
         Générer facture
       </button>
