@@ -27,12 +27,12 @@ F2F Manager est le socle technologique d'un réseau orchestré d'entreprises par
 
 ## Pour qui
 
-| Partie prenante | Ce que F2F Manager lui apporte |
-|-----------------|-------------------------------|
-| **Associations** | Un interlocuteur unique, une qualité mesurable, une transparence totale |
+| Partie prenante         | Ce que F2F Manager lui apporte                                                      |
+| ----------------------- | ----------------------------------------------------------------------------------- |
+| **Associations**        | Un interlocuteur unique, une qualité mesurable, une transparence totale             |
 | **Agences partenaires** | Des outils de pilotage, un accès au marché, une reconnaissance par la certification |
-| **Équipes terrain** | Une app moderne, des objectifs qualité (pas seulement volume), un cadre responsable |
-| **Investisseurs** | Un SaaS B2B récurrent + commission par adhésion, effet réseau, marché international |
+| **Équipes terrain**     | Une app moderne, des objectifs qualité (pas seulement volume), un cadre responsable |
+| **Investisseurs**       | Un SaaS B2B récurrent + commission par adhésion, effet réseau, marché international |
 
 ---
 
@@ -65,32 +65,32 @@ Les standards de conception, securite, operations, qualite et les regles destine
 
 ### Ce qui est construit (v1 — opérationnel)
 
-| Module | Statut | Détail |
-|--------|--------|--------|
-| Multi-tenancy & RBAC | ✅ Production-ready | 4 rôles, isolation systématique, interfaces séparées par rôle |
-| Quality Engine | ✅ Production-ready | Scoring survie, risque, coût ajusté, agrégation multi-niveaux |
-| Orchestrateur réseau | ✅ Production-ready | Contrats ONG, attribution auto 6 critères, règle 40%, matching intelligent |
+| Module                       | Statut              | Détail                                                                     |
+| ---------------------------- | ------------------- | -------------------------------------------------------------------------- |
+| Multi-tenancy & RBAC         | ✅ Production-ready | 4 rôles, isolation systématique, interfaces séparées par rôle              |
+| Quality Engine               | ✅ Production-ready | Scoring survie, risque, coût ajusté, agrégation multi-niveaux              |
+| Orchestrateur réseau         | ✅ Production-ready | Contrats ONG, attribution auto 6 critères, règle 40%, matching intelligent |
 | Donor Retention Intelligence | ✅ Production-ready | Score risque continu, Engage & Retain, upgrade/downgrade, impact reporting |
-| Facturation Factur-X | ✅ Production-ready | EN 16931, rétrocession progressive, bonus/malus auto, contract billing |
-| Onboarding adaptatif | ✅ Production-ready | 8 facteurs de risque, 3 parcours (LOW/MEDIUM/HIGH) |
-| Early Warning System | ✅ Production-ready | 4 indicateurs, escalade auto, détection 4 semaines à l'avance |
-| Certification automatique | ✅ Production-ready | Bronze→Platinum, réévaluation mensuelle, notifications |
-| Non-conformités | ✅ Production-ready | 4 niveaux, SLA, escalade auto, suspension CRITICAL |
-| Bonus/Malus qualité | ✅ Production-ready | Calcul auto, contestation 15j, intégration facture |
-| Recovery donateur | ✅ Production-ready | Séquence 21 jours, 6 étapes, récupération 25-35% |
-| Auto-assignment | ✅ Production-ready | 6 critères, rotation, création campagne auto |
-| Géo-intelligence | ✅ Production-ready | Zones performantes, scoring horaire, recommandations |
-| Notifications réseau | ✅ Production-ready | 15 types, email auto HIGH/CRITICAL, marquer lu |
-| Portail client (ONG) | ✅ Production-ready | KPIs, qualité, contrats, branding custom (logo+couleurs) |
-| Portail partenaire (PME) | ✅ Production-ready | Contrats, factures, certification, objectifs terrain |
-| Reporting automatique | ✅ Production-ready | Mensuel partenaire + réseau, benchmark, PDF |
-| Intégrations CRM | ✅ Production-ready | Salesforce + HubSpot bidirectionnel, webhooks |
-| Signature électronique | ✅ Production-ready | eIDAS, Yousign, DocuSign, contrats + conventions |
-| API publique | ✅ Production-ready | OpenAPI 3.1, Swagger UI, 25+ endpoints documentés |
-| PWA & offline | ✅ Production-ready | Service Worker, IndexedDB sync queue |
-| i18n FR/EN | ✅ Production-ready | 290+ clés, système extensible |
-| Design System | ✅ Production-ready | Tokens CSS, zéro !important, 4 sidebars par rôle |
-| Documents légaux | ✅ Production-ready | CGV, CGU, DPA, Privacy — conformes modèle orchestrateur |
+| Facturation Factur-X         | ✅ Production-ready | EN 16931, rétrocession progressive, bonus/malus auto, contract billing     |
+| Onboarding adaptatif         | ✅ Production-ready | 8 facteurs de risque, 3 parcours (LOW/MEDIUM/HIGH)                         |
+| Early Warning System         | ✅ Production-ready | 4 indicateurs, escalade auto, détection 4 semaines à l'avance              |
+| Certification automatique    | ✅ Production-ready | Bronze→Platinum, réévaluation mensuelle, notifications                     |
+| Non-conformités              | ✅ Production-ready | 4 niveaux, SLA, escalade auto, suspension CRITICAL                         |
+| Bonus/Malus qualité          | ✅ Production-ready | Calcul auto, contestation 15j, intégration facture                         |
+| Recovery donateur            | ✅ Production-ready | Séquence 21 jours, 6 étapes, récupération 25-35%                           |
+| Auto-assignment              | ✅ Production-ready | 6 critères, rotation, création campagne auto                               |
+| Géo-intelligence             | ✅ Production-ready | Zones performantes, scoring horaire, recommandations                       |
+| Notifications réseau         | ✅ Production-ready | 15 types, email auto HIGH/CRITICAL, marquer lu                             |
+| Portail client (ONG)         | ✅ Production-ready | KPIs, qualité, contrats, branding custom (logo+couleurs)                   |
+| Portail partenaire (PME)     | ✅ Production-ready | Contrats, factures, certification, objectifs terrain                       |
+| Reporting automatique        | ✅ Production-ready | Mensuel partenaire + réseau, benchmark, PDF                                |
+| Intégrations CRM             | ✅ Production-ready | Salesforce + HubSpot bidirectionnel, webhooks                              |
+| Signature électronique       | ✅ Production-ready | eIDAS, Yousign, DocuSign, contrats + conventions                           |
+| API publique                 | ✅ Production-ready | OpenAPI 3.1, Swagger UI, 25+ endpoints documentés                          |
+| PWA & offline                | ✅ Production-ready | Service Worker, IndexedDB sync queue                                       |
+| i18n FR/EN                   | ✅ Production-ready | 290+ clés, système extensible                                              |
+| Design System                | ✅ Production-ready | Tokens CSS, zéro !important, 4 sidebars par rôle                           |
+| Documents légaux             | ✅ Production-ready | CGV, CGU, DPA, Privacy — conformes modèle orchestrateur                    |
 
 ### Ce qui vient ensuite (v2 — 6-12 mois)
 
@@ -105,18 +105,18 @@ Les standards de conception, securite, operations, qualite et les regles destine
 
 ## Stack technique
 
-| Couche | Technologie | Pourquoi |
-|--------|-------------|----------|
-| Framework | Next.js 16 (App Router, Turbopack) | SSR + SPA, performance, écosystème React |
-| Langage | TypeScript 5 end-to-end | Type-safety du schéma à l'UI |
-| Base de données | SQLite (dev) / PostgreSQL (prod) via Prisma 7 | Simplicité locale, robustesse production |
-| Auth | JWT (jose) + bcrypt (cost 12) | Stateless, scalable, sécurisé |
-| Validation | Zod | Schémas partagés client/serveur |
-| Styling | Tailwind CSS 4 | Productivité, cohérence |
-| Tests | Vitest — 138 tests, 13 suites | Rapide, TypeScript natif |
-| PWA | Service Worker + IndexedDB | Terrain offline-first |
-| CI/CD | GitHub Actions | Automatisation complète |
-| Deploy | Docker / Vercel | Flexibilité cloud ou on-premise |
+| Couche          | Technologie                                   | Pourquoi                                                   |
+| --------------- | --------------------------------------------- | ---------------------------------------------------------- |
+| Framework       | Next.js 16 (App Router, Turbopack)            | SSR + SPA, performance, écosystème React                   |
+| Langage         | TypeScript 5 end-to-end                       | Type-safety du schéma à l'UI                               |
+| Base de données | SQLite (dev) / Turso libSQL (prod) via Prisma | Simplicité locale et déploiement distribué                 |
+| Auth            | JWT (jose) + bcrypt (cost 12)                 | Stateless, scalable, sécurisé                              |
+| Validation      | Zod                                           | Schémas partagés client/serveur                            |
+| Styling         | Tailwind CSS 4                                | Productivité, cohérence                                    |
+| Tests           | Vitest — 138 tests, 13 suites                 | Rapide, TypeScript natif                                   |
+| PWA             | Service Worker + IndexedDB                    | Terrain offline-first                                      |
+| CI/CD           | GitHub Actions                                | Automatisation complète                                    |
+| Deploy          | Docker / Render                               | Déploiement gratuit pour démonstration ou auto-hébergement |
 
 ---
 
@@ -148,54 +148,54 @@ src/
 
 ### Base de données (13 modèles)
 
-| Modèle | Rôle |
-|--------|------|
-| Organization | Tenant racine (config pricing par org) |
-| User | Auth + RBAC (ADMIN, MANAGER, FIELD, CLIENT) |
-| Team | Équipe terrain |
-| Campaign | Campagne de collecte pour une association |
-| Mission | Sortie terrain planifiée |
-| Checkin | Pointage géolocalisé |
-| Adhesion | Core business : mandat de don signé |
-| Invoice / InvoiceLine | Facturation détaillée (3 types de lignes) |
-| DonorOnboarding / OnboardingStep | Parcours post-signature automatisé |
-| AutomationTemplate | Séquences configurables (JSON) |
-| Donation | Modèle legacy (migration en cours) |
+| Modèle                           | Rôle                                        |
+| -------------------------------- | ------------------------------------------- |
+| Organization                     | Tenant racine (config pricing par org)      |
+| User                             | Auth + RBAC (ADMIN, MANAGER, FIELD, CLIENT) |
+| Team                             | Équipe terrain                              |
+| Campaign                         | Campagne de collecte pour une association   |
+| Mission                          | Sortie terrain planifiée                    |
+| Checkin                          | Pointage géolocalisé                        |
+| Adhesion                         | Core business : mandat de don signé         |
+| Invoice / InvoiceLine            | Facturation détaillée (3 types de lignes)   |
+| DonorOnboarding / OnboardingStep | Parcours post-signature automatisé          |
+| AutomationTemplate               | Séquences configurables (JSON)              |
+| Donation                         | Modèle legacy (migration en cours)          |
 
 ---
 
 ## Sécurité
 
-| Couche | Mesure |
-|--------|--------|
-| Authentification | JWT HS256, 8h expiration, cookies httpOnly/Secure/SameSite=Strict |
-| Mots de passe | bcrypt cost 12 |
-| Rate limiting | 4 presets (auth 10/min, api 100/min, export 5/min, pdf 10/min) |
-| Inputs | Validation Zod systématique |
-| Isolation | `tenantWhere()` sur chaque requête Prisma — architectural, pas optionnel |
-| Headers | X-Frame-Options, HSTS, X-Content-Type-Options, Permissions-Policy |
-| Webhooks | Vérification signature Stripe (timing-safe comparison) |
-| Secrets | Env-based uniquement, jamais dans le code |
+| Couche           | Mesure                                                                   |
+| ---------------- | ------------------------------------------------------------------------ |
+| Authentification | JWT HS256, 8h expiration, cookies httpOnly/Secure/SameSite=Strict        |
+| Mots de passe    | bcrypt cost 12                                                           |
+| Rate limiting    | 4 presets (auth 10/min, api 100/min, export 5/min, pdf 10/min)           |
+| Inputs           | Validation Zod systématique                                              |
+| Isolation        | `tenantWhere()` sur chaque requête Prisma — architectural, pas optionnel |
+| Headers          | X-Frame-Options, HSTS, X-Content-Type-Options, Permissions-Policy        |
+| Webhooks         | Vérification signature Stripe (timing-safe comparison)                   |
+| Secrets          | Env-based uniquement, jamais dans le code                                |
 
 ---
 
 ## API (33 endpoints)
 
-| Domaine | Routes |
-|---------|--------|
-| Auth | `POST /login`, `/register`, `GET /me`, `POST /logout` |
-| Organizations | CRUD complet |
-| Campaigns | GET/POST |
-| Adhesions | GET/POST |
-| Quality | GET (scoring + prédiction attrition) |
-| Billing | GET |
-| Invoices | GET/POST, PATCH status, GET PDF, GET stats |
-| Export | CSV adhésions, campagnes, format iRaiser |
-| Onboarding | CRUD + funnel + KPIs + cron |
-| Webhooks | Stripe + onboarding events |
-| Pricing / Simulation | GET |
-| Health | GET |
-| Cron | attrition, daily-emails, weekly-report, mission-reminders |
+| Domaine              | Routes                                                    |
+| -------------------- | --------------------------------------------------------- |
+| Auth                 | `POST /login`, `/register`, `GET /me`, `POST /logout`     |
+| Organizations        | CRUD complet                                              |
+| Campaigns            | GET/POST                                                  |
+| Adhesions            | GET/POST                                                  |
+| Quality              | GET (scoring + prédiction attrition)                      |
+| Billing              | GET                                                       |
+| Invoices             | GET/POST, PATCH status, GET PDF, GET stats                |
+| Export               | CSV adhésions, campagnes, format iRaiser                  |
+| Onboarding           | CRUD + funnel + KPIs + cron                               |
+| Webhooks             | Stripe + onboarding events                                |
+| Pricing / Simulation | GET                                                       |
+| Health               | GET                                                       |
+| Cron                 | attrition, daily-emails, weekly-report, mission-reminders |
 
 ---
 
@@ -206,21 +206,21 @@ npm test           # 138 tests, 13 suites
 npm run test:watch # Watch mode
 ```
 
-| Suite | Tests | Couverture fonctionnelle |
-|-------|------:|--------------------------|
-| tenant | 14 | Isolation multi-tenant, tous les rôles |
-| accessibility | 17 | ARIA, contrastes, clavier, headers sécurité |
-| validations | 16 | Tous les schémas Zod |
-| rateLimit | 12 | Limites, presets, extraction IP |
-| quality-engine | 11 | Scoring étendu, risque, coût ajusté |
-| auth-flow | 10 | JWT lifecycle, rate limiting, tenant |
-| pricing | 9 | Plans, simulation, métriques SaaS |
-| margeSimulation | 9 | P&L, break-even, risque |
-| email | 9 | Templates, contenu |
-| iban-validation | 8 | Checksum mod-97, edge cases |
-| qualityEngine | 6 | Scoring de base, agrégation |
-| onboarding-sequences | 5 | Configuration séquences |
-| automation | 4 | Events, triggers, seuils |
+| Suite                | Tests | Couverture fonctionnelle                    |
+| -------------------- | ----: | ------------------------------------------- |
+| tenant               |    14 | Isolation multi-tenant, tous les rôles      |
+| accessibility        |    17 | ARIA, contrastes, clavier, headers sécurité |
+| validations          |    16 | Tous les schémas Zod                        |
+| rateLimit            |    12 | Limites, presets, extraction IP             |
+| quality-engine       |    11 | Scoring étendu, risque, coût ajusté         |
+| auth-flow            |    10 | JWT lifecycle, rate limiting, tenant        |
+| pricing              |     9 | Plans, simulation, métriques SaaS           |
+| margeSimulation      |     9 | P&L, break-even, risque                     |
+| email                |     9 | Templates, contenu                          |
+| iban-validation      |     8 | Checksum mod-97, edge cases                 |
+| qualityEngine        |     6 | Scoring de base, agrégation                 |
+| onboarding-sequences |     5 | Configuration séquences                     |
+| automation           |     4 | Events, triggers, seuils                    |
 
 ---
 
@@ -241,23 +241,34 @@ npm run dev
 
 ### Variables d'environnement
 
-| Variable | Requis | Description |
-|----------|--------|-------------|
-| `DATABASE_URL` | Oui | Connexion BDD |
-| `AUTH_SECRET` | Oui | Secret JWT (min 32 chars) |
-| `NEXT_PUBLIC_APP_URL` | Oui | URL publique |
-| `EMAIL_API_KEY` | Non | Clé API Brevo/Resend |
-| `EMAIL_FROM` | Non | Adresse expéditeur |
-| `TWILIO_SID` | Non | Twilio account SID |
-| `TWILIO_AUTH_TOKEN` | Non | Twilio auth token |
-| `TWILIO_PHONE` | Non | Numéro Twilio |
-| `STRIPE_WEBHOOK_SECRET` | Non | Secret webhook Stripe |
+| Variable                | Requis         | Description                                     |
+| ----------------------- | -------------- | ----------------------------------------------- |
+| `DATABASE_URL`          | Oui            | Connexion BDD                                   |
+| `DATABASE_AUTH_TOKEN`   | Oui avec Turso | Jeton d'accès à la base libSQL                  |
+| `AUTH_SECRET`           | Oui            | Secret JWT (min 32 chars)                       |
+| `NEXT_PUBLIC_APP_URL`   | Oui            | URL publique                                    |
+| `ENCRYPTION_KEY`        | Oui            | Clé de chiffrement des données sensibles        |
+| `CRON_SECRET`           | Oui            | Secret d'authentification des tâches planifiées |
+| `RESEND_API_KEY`        | Non            | Clé API d'envoi d'e-mails                       |
+| `EMAIL_FROM`            | Non            | Adresse expéditeur                              |
+| `TWILIO_SID`            | Non            | Twilio account SID                              |
+| `TWILIO_AUTH_TOKEN`     | Non            | Twilio auth token                               |
+| `TWILIO_PHONE`          | Non            | Numéro Twilio                                   |
+| `STRIPE_WEBHOOK_SECRET` | Non            | Secret webhook Stripe                           |
 
 ### Déploiement
 
+Le dépôt fournit un blueprint `render.yaml` pour Render. Créez une base Turso,
+connectez le dépôt dans Render via **New > Blueprint**, puis renseignez les
+variables listées dans `.env.example`. Les secrets de webhook sont générés par
+Render ; renseignez aussi l'URL et le jeton Turso, ainsi que l'expéditeur
+d'e-mail si cette fonctionnalité est activée.
+
 ```bash
-# Vercel
-vercel --prod
+# Render + Turso
+# 1. Créer une base Turso et récupérer DATABASE_URL / DATABASE_AUTH_TOKEN.
+# 2. Dans Render : New > Blueprint > sélectionner ce dépôt.
+# 3. Appliquer le blueprint après avoir renseigné les variables demandées.
 
 # Docker
 docker build -t f2f-manager .
@@ -268,18 +279,18 @@ docker run -p 3000:3000 --env-file .env f2f-manager
 
 ## Chiffres
 
-| Métrique | Valeur |
-|----------|--------|
-| Routes API | 76 |
-| Pages applicatives | 65 |
-| Tests | 704 (39 suites) |
-| Services métier | 29 |
-| Crons automatiques | 15 |
-| Modèles BDD | 23 |
-| Lignes de code | ~33 000 |
-| Erreurs TypeScript | 0 |
-| Build | ✅ Production-ready |
-| Automation | ~85% des process métier |
+| Métrique           | Valeur                  |
+| ------------------ | ----------------------- |
+| Routes API         | 76                      |
+| Pages applicatives | 65                      |
+| Tests              | 704 (39 suites)         |
+| Services métier    | 29                      |
+| Crons automatiques | 15                      |
+| Modèles BDD        | 23                      |
+| Lignes de code     | ~33 000                 |
+| Erreurs TypeScript | 0                       |
+| Build              | ✅ Production-ready     |
+| Automation         | ~85% des process métier |
 
 ---
 
